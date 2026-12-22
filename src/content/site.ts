@@ -18,10 +18,6 @@ export const site = {
     subline: 'Creating opportunities that help people move forward.',
   },
   motto: ['Show up', 'Build things', 'Bring people together', 'Keep growing'],
-  location: 'Parañaque, Philippines',
-  locationShort: 'Parañaque, PH',
-  timezone: 'Asia/Manila',
-  timezoneLabel: 'GMT+8',
   status: 'Open to collaborations',
   email: 'revojalandoni5@gmail.com',
   portrait: '/portrait.webp',
@@ -33,7 +29,7 @@ export const site = {
   seo: {
     title: 'Revo Jalandoni — Aspiring technologist, front-end developer & community builder',
     description:
-      'Portfolio of Revo Marcial Jalandoni — BSIT student, front-end developer, and community builder from Parañaque, Philippines. Projects, leadership, events, and creative work.',
+      'Portfolio of Revo Marcial Jalandoni — BSIT student, front-end developer, and community builder. Projects, leadership, events, and creative work.',
   },
 } as const
 

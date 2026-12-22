@@ -21,6 +21,9 @@ npm run lint     # ESLint
 `Header → Hero → motto marquee → 01 Projects → 02 Experience & Leadership → 03 Events → 04 Creative Work → 05 About & Toolkit → 06 Contact / inline footer`
 
 - **Projects** expand inline and deep-link to `#work/<slug>` (e.g. `#work/terrawindow`). Only one sheet is open at a time.
+- **Slideshows** (campaign, roles, events, portraits) are manual only — no autoplay. They have Prev/Next buttons, a counter, `←`/`→` keys when focused, and touch swipe. Non-featured events expand their photos inline via a **Photos** toggle.
+- **Certifications** render as a gallery of certificate images grouped by issuer; selecting one opens an accessible lightbox (Esc to close, arrows to browse, focus trap, focus returns to the card).
+- **Location and time are not displayed** — no local clock, timezone, or home city in the hero, menu, or footer. Event venues and school/organization names stay as factual context.
 - **Custom cursor** follows the pointer on fine-pointer devices, types labels next to project rows and external links, flips to Cream over `[data-cursor-invert]` blocks, and steps aside for the native I-beam over selectable text. Disabled on touch and under `prefers-reduced-motion`.
 - **Motion** is limited to the marquee, section reveals, sheet open, and small hover transitions, and is disabled or reduced under `prefers-reduced-motion`.
 - **Palette** (60 / 30 / 10): Cream `#F5ECE0`, Sand `#E3D2BC`, Espresso `#4A2C1D`, Caramel `#B9794A`, Sage `#8A9A74`, Charcoal `#2B2420`. Signal vermilion `#D63A18` is reserved for the cursor square only.
@@ -34,16 +37,16 @@ src/
 ├─ components/
 │  ├─ layout/            Header, Section + Container
 │  ├─ sections/          Hero, Marquee, Projects, Experience, Events, Creative, About, Contact
-│  └─ ui/                SiteCursor, Badge + Pending, Portrait, LocalTime
+│  └─ ui/                SiteCursor, Badge + Pending, Portrait, Slideshow, CertificateGallery
 ├─ content/              ← all copy and data live here (see docs/CONTENT.md)
 │  ├─ site.ts            name, roles, hero, status, email, portrait, CV, socials, nav
 │  ├─ projects.ts        5 featured projects + "More projects" strip
 │  ├─ experience.ts      featured NESCAFÉ campaign + grouped roles and leadership
 │  ├─ events.ts          featured events + "also in the room" list
 │  ├─ creative.ts        pull quote + creative tiles
-│  ├─ about.ts           bio, values, education, toolkit groups, certifications
+│  ├─ about.ts           bio, portraits, values, education, toolkit groups, certifications
 │  └─ types.ts           shared content types
-├─ hooks/                useSiteCursor, useHashOpen, useActiveSection, useReveal, useLocalTime
+├─ hooks/                useSiteCursor, useHashOpen, useActiveSection, useReveal
 ├─ lib/cn.ts             tiny className joiner
 ├─ index.css             Tailwind v4 theme tokens + base + cursor/marquee/reveal styles
 └─ App.tsx               page composition

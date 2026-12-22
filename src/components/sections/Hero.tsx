@@ -1,6 +1,5 @@
 import { site } from '../../content/site'
 import { Container } from '../layout/Section'
-import { LocalTime } from '../ui/LocalTime'
 import { Portrait } from '../ui/Portrait'
 
 function Squiggle() {
@@ -34,15 +33,6 @@ export function Hero() {
       <Container className="relative">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-espresso pb-4 font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
           <p className="text-espresso">Portfolio — 2026</p>
-          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted">
-            <span>
-              {site.locationShort} — {site.timezoneLabel}
-            </span>
-            <span aria-hidden className="hidden size-1 bg-caramel sm:block" />
-            <span>
-              Local time <LocalTime className="ml-1 tabular-nums text-espresso" />
-            </span>
-          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-12 items-start gap-x-gutter gap-y-14 md:mt-14">
@@ -151,7 +141,6 @@ export function Hero() {
 
             <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10.5px] leading-none tracking-[0.14em] text-muted uppercase">
               <span>Fig. 01 — Revo Jalandoni</span>
-              <span>Parañaque, PH</span>
             </figcaption>
 
             <div className="mt-4 flex items-end justify-between gap-4">

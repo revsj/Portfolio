@@ -4,6 +4,10 @@ export type ImageAsset = {
   src: string
   alt: string
   caption?: string
+  /** "contain" keeps full artwork visible inside the frame (posters, graphics, portraits) */
+  fit?: 'cover' | 'contain'
+  /** CSS object-position for cover crops, e.g. "50% 30%" */
+  position?: string
 }
 
 export type ProjectLink = {
@@ -54,6 +58,8 @@ export type ExperienceItem = {
   /** Compact entries (earlier leadership) show a single supporting line instead */
   note?: string
   links?: ProjectLink[]
+  /** Photos shown as a slideshow beside the entry */
+  images?: ImageAsset[]
 }
 
 export type ExperienceGroup = {
@@ -76,7 +82,7 @@ export type CampaignFeature = {
   whatDid: string[]
   scope: string
   skills: string[]
-  image?: ImageAsset
+  images?: ImageAsset[]
 }
 
 export type EventItem = {
@@ -87,7 +93,7 @@ export type EventItem = {
   badge?: string
   tone?: BadgeTone
   points: string[]
-  image?: ImageAsset
+  images?: ImageAsset[]
 }
 
 export type EventStub = {
@@ -97,6 +103,8 @@ export type EventStub = {
   note?: string
   url?: string
   linkLabel?: string
+  /** Optional photo set — expands inline as a slideshow */
+  images?: ImageAsset[]
 }
 
 export type CreativeItem = {
@@ -119,7 +127,13 @@ export type ToolkitGroup = {
   rows: { label?: string; items: string[] }[]
 }
 
+export type Certification = {
+  title: string
+  date?: string
+  image: ImageAsset
+}
+
 export type CertificationGroup = {
   source: string
-  items: string[]
+  items: Certification[]
 }

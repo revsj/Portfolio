@@ -16,11 +16,20 @@ The approved source copy is kept in [`portfolio-brief.md`](portfolio-brief.md) (
 ```text
 public/
 ├─ favicon.svg
-├─ portrait.webp                         ← hero + About photo (4:5, from Profile/Main profile.jpg)
+├─ portrait.webp                         ← hero + first About portrait (4:5, from Profile/Main profile.jpg)
 ├─ cv/
 │  └─ revo-jalandoni-cv.pdf              ← CV download (hero + footer)
 ├─ og.png                                ← 1200×630 social share image (add later)
 └─ images/
+   ├─ about/
+   │  └─ portrait-side.webp               ← second About portrait (4:5 crop)
+   ├─ certificates/                       ← one WebP per certificate (shown in the gallery + lightbox)
+   │  ├─ nasa-galactic-problem-solver.webp
+   │  ├─ aws-polar-ui-ux-fundamentals.webp
+   │  ├─ enovators-*.webp
+   │  ├─ buildspace-2-0-speaker.webp
+   │  ├─ cisco-introduction-to-modern-ai.webp
+   │  └─ microsoft-*.webp
    ├─ projects/
    │  ├─ terrawindow/
    │  │  ├─ cover.webp
@@ -40,12 +49,13 @@ public/
    │  │  └─ 02-admin-login.webp
    │  └─ guessing-game/                   ← add cover + gallery when available
    ├─ experience/
-   │  └─ nescafe-campaign/
-   │     └─ nescafe-campaign.webp
+   │  ├─ nescafe-campaign/nescafe-campaign.webp
+   │  ├─ boho-haven/, tfiore/, pahayagang/      ← website screenshots
+   │  ├─ enovassador/, startup-qa/, hosting/    ← leadership & community slides
+   │  └─ scimatech/, technical-head/, broadway/ ← earlier leadership slides
    └─ events/
-      ├─ build-over-nights.webp
-      ├─ buildspace-2-0.webp
-      └─ novas-launchpad.webp
+      ├─ build-over-nights/, buildspace-2-0/, novas-launchpad/   ← featured event slides
+      └─ fwdp-community-day/, comday/, agentic-football-cup/, founders-live/  ← inline "Photos" panels
 ```
 
 Conventions:
@@ -53,9 +63,12 @@ Conventions:
 - **lowercase-kebab-case only** — `novas-launchpad.webp`, not `Screenshot 2026-12-21 at 3.42.11 PM.png`.
 - Number gallery shots `01-`, `02-`, … so order is controlled by filename.
 - `cover.*` is the one image used on row hover previews; everything else is gallery. The open project sheet shows the cover first, then the gallery.
-- Keep each image ideally **under 300–500 KB** (current set is WebP at quality 82, 22–146 KB each).
-- **Check photos before publishing:** crop out other people's names, phone numbers, emails, and addresses (for example, the Car Rental System customer table was left out for this reason).
+- Keep each image ideally **under 300–500 KB** (current set is WebP at quality 82, 22–160 KB each).
+- **Check photos before publishing:** crop out other people's names, phone numbers, emails, and addresses (for example, the Car Rental System customer table was left out for this reason). Slides that showed teammates' name badges or pitch content were removed from the event and QA sets.
 - Every image needs an `alt` text string in the content file — that can't be guessed from the file itself.
+- Image assets accept optional `fit: 'contain'` (keeps posters/graphics fully visible inside the 16:10 frame) and `position` (CSS `object-position` for cover crops, e.g. `'72% 35%'`).
+- **Slideshows** are manual only (no autoplay). `Slideshow` renders Prev/Next buttons, a counter, `←`/`→` keys on the focused carousel, and touch swipe; it falls back to a single figure for one image.
+- **Certificates** are shown as cards with a click-to-open lightbox. Keep one entry per real certificate (the duplicate Microsoft accessibility export was merged).
 
 ---
 
@@ -66,12 +79,12 @@ Conventions:
 | Email, portrait, CV, social URLs, status pill, full name | `site.ts` | `email`, `portrait`, `cv`, `fullName`, `socials[].url`, `status` |
 | Featured project details, links, images | `projects.ts` | `projects[]` → `contributions`, `contributionsNote`, `stackUsed`, `links`, `cover`, `gallery`, optional `features`, `achievement`, `competition` |
 | More projects strip (name, link, note) | `projects.ts` | `moreProjects[]` → `name`, `meta`, `note`, `url` |
-| Campaign copy, what I did, scope, skills, image | `experience.ts` | `campaignFeature` |
-| Roles, groups, bullets, live links | `experience.ts` | `experienceGroups[]` → `label`, `note`, `items[]` (`period`, `role`, `org`, `context`, `badge`, `tone`, `points`, `note`, `links`) |
-| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `image`, `location`, `badge`, `tone` |
-| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel` |
+| Campaign copy, what I did, scope, skills, images | `experience.ts` | `campaignFeature` → `images[]` |
+| Roles, groups, bullets, live links, photos | `experience.ts` | `experienceGroups[]` → `label`, `note`, `items[]` (`period`, `role`, `org`, `context`, `badge`, `tone`, `points`, `note`, `links`, `images`) |
+| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `images[]`, `location`, `badge`, `tone` |
+| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel`, `images[]` (adds a **Photos** toggle) |
 | Creative tiles, quotes, video links, thumbnails | `creative.ts` | `creativeItems[]` → `url`, `linkLabel`, `platform`, `note`, `thumbnail`; `creativeQuote` |
-| Bio, values, toolkit groups, certifications | `about.ts` | `bio`, `values`, `education`, `toolkit`, `certifications` |
+| Bio, portraits, values, toolkit groups, certifications | `about.ts` | `bio`, `aboutPortraits`, `values`, `education`, `toolkit`, `certifications` |
 | Social share title/description | `index.html` + `site.ts` | add Open Graph/Twitter tags and `/og.png` |
 
 ### `site.ts` — basics
@@ -90,6 +103,7 @@ socials: [
 - A social row with an empty `url` shows "Link to be added"; with a URL it becomes an external link with a cursor label.
 - While `portrait` is empty, the hero and About show the typographic **RJ** placeholder frame; with `/portrait.webp` both switch to the real photo.
 - **No phone number is published on the page.** The CV PDF currently contains one — review/replace it before publishing if you'd rather keep it out of the PDF too.
+- **Location and local time are intentionally not shown** on the page (hero, mobile menu, footer). Don't re-add a location/time row; school, organization, and venue names stay as factual context.
 
 ### `projects.ts` — featured projects + more projects
 
@@ -117,8 +131,9 @@ socials: [
 ### `experience.ts` — featured campaign + groups
 
 - `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign).
-- `experienceGroups` holds three groups: **Web development**, **Leadership & community**, and **Earlier leadership**.
-- An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds live-site buttons.
+- `experienceGroups` holds three groups: **Web development**, **Leadership & community**, and **Earlier leadership**. Leadership & community includes the e:Novassador role, Nova's Launchpad QA Judge (with a "See event ↓" anchor to `#events`), the AWSUP host role, and the Cisco cadet entry.
+- An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds buttons; a `#...` link renders as an in-page anchor, anything else opens in a new tab.
+- Adding `images[]` places a slideshow beside the entry (16:10, `fit: 'contain'` for posters/graphics).
 - `badge` + `tone` (`official`, `neutral`, `sage`, `incoming`, `onDark`) control the badge style (`incoming` is currently unused but available for future roles).
 
 ### `events.ts` — featured + "also in the room"
@@ -132,7 +147,10 @@ export const featuredEvents: EventItem[] = [
     badge: 'Host',
     tone: 'official',
     points: ['…'],
-    image: { src: '/images/events/build-over-nights.webp', alt: '…' },
+    images: [
+      { src: '/images/events/build-over-nights/01-open-arms.webp', alt: '…', caption: 'Main stage' },
+      // …
+    ],
   },
 ]
 
@@ -148,7 +166,9 @@ export const otherEvents: EventStub[] = [
 ]
 ```
 
-- Featured event photos render beside the bullets (16:10). Adding `url` + `linkLabel` to an `otherEvents` entry adds an external link.
+- Featured event photos render as a slideshow beside the bullets (16:10; use `fit: 'contain'` for posters/graphics).
+- Adding `url` + `linkLabel` to an `otherEvents` entry adds an external link (KiroVerse is link-only). Adding `images[]` adds a **Photos (NN)** toggle that expands a slideshow inline under that row.
+- Keep captions free of other people's names and don't add metrics or dates that aren't verified.
 
 ### `creative.ts` — quote + tiles
 
@@ -171,8 +191,9 @@ export const otherEvents: EventStub[] = [
 
 ### `about.ts` — bio, toolkit, certifications
 
+- `aboutPortraits` holds the two portrait slides beside the bio (hero portrait + `images/about/portrait-side.webp`); the slideshow shows only the counter and arrows.
 - `toolkit` groups render in a 3-column grid with distinct square markers: Used in completed projects, Workshop exposure, Working knowledge, In training, Working style, Community & creative.
-- `certifications` renders the compact **Certifications & recognition** block below the toolkit (NASA, AWS Learning Club Polar, AWS User Group e:Novators Philippines, Microsoft Learn).
+- `certifications` renders the **Certifications & recognition** gallery below the toolkit, grouped by issuer: NASA Space Apps Challenge, AWS Learning Club Polar, AWS User Group e:Novators Philippines (4), Cisco Networking Academy, and Microsoft Learn (11). Each item is `{ title, date?, image }` — the 16:10 thumbnail opens the lightbox, which uses the same image at full size plus the issuer, title, and date. Keep dates only when verified from the certificate itself.
 
 ---
 
@@ -183,7 +204,6 @@ export const otherEvents: EventStub[] = [
 - [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
 - [ ] **Creative tiles 02–04:** post/video URLs and optional thumbnails; confirm a Facebook or LinkedIn link for the KiroVerse reel if preferred.
 - [ ] **"Also in the room":** dates for AWS Student Community Day Mega Manila 2026, FIFA × AFC Agentic Football Cup Workshop, and Founders Live in Manila; any per-event video documentation links.
-- [ ] **Experience groups:** optional photos (e:Novassador, hosting, speaking, earlier leadership) — only the NESCAFÉ campaign currently has a photo.
 - [ ] **CV:** the current `public/cv/revo-jalandoni-cv.pdf` includes a phone number — replace with a phone-free version if desired.
 - [ ] **Open Graph / Twitter tags + `/og.png`** in `index.html`.
 - [ ] **Later phase:** dark theme toggle.

@@ -1,6 +1,5 @@
 import { site } from '../../content/site'
 import { Container } from '../layout/Section'
-import { LocalTime } from '../ui/LocalTime'
 
 export function Contact() {
   return (
@@ -119,13 +118,6 @@ export function Contact() {
         <div className="mt-16 flex flex-col gap-3.5 border-t border-cream/25 pt-5 font-mono text-[10.5px] tracking-[0.14em] text-sand uppercase md:mt-24 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">
           <p>© 2026 {site.fullName}</p>
           <p className="hidden xl:block">Built with React, TypeScript &amp; Tailwind CSS</p>
-          <p className="flex items-center gap-2.5">
-            <span>
-              {site.locationShort} — {site.timezoneLabel}
-            </span>
-            <span aria-hidden className="size-1 bg-sand/50" />
-            <LocalTime className="tabular-nums text-cream" />
-          </p>
           <a
             href="#top"
             data-cursor-label="Back to top"

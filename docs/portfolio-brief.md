@@ -23,7 +23,7 @@ Recruiters and internship hiring managers in web development, front-end, AWS clo
 ## Contact
 
 - Email: revojalandoni5@gmail.com
-- Location: Parañaque, Philippines
+- Location: Parañaque, Philippines (source fact only — the website does not display location or local time)
 - LinkedIn: https://www.linkedin.com/in/revo-jalandoni-768253287/
 - GitHub: https://github.com/revsj
 - CV: `public/cv/revo-jalandoni-cv.pdf`
@@ -146,4 +146,7 @@ Bachelor of Science in Information Technology (expected graduation: March 2028)
 - AWS Learning Club Polar — Online Workshop 1: Designing User-Centered Experiences: UI/UX Fundamentals
 - Passionate Advocacy and Exceptional Leadership, AWS User Group e:Novators Philippines (Build & Connect and re<Wind 2026)
 - Rising e:Novassador, AWS User Group e:Novators Philippines (re<Wind 2026)
-- Microsoft Learn: Web Development for Beginners; GitHub Copilot with JavaScript; JavaScript Arrays and Loops; Decisions with JavaScript; Modular Code by Using Functions in JavaScript; JavaScript Variables and Data Types; Learn the Basics of Web Accessibility; Introduction to GitHub; Introduction to Programming Using JavaScript; Introduction to Visual Studio Code
+- Microsoft Learn: Web Development for Beginners; GitHub Copilot with JavaScript; JavaScript Arrays and Loops; Decisions with JavaScript; Modular Code by Using Functions in JavaScript; JavaScript Variables and Data Types; Learn the Basics of Web Accessibility; Introduction to GitHub; Introduction to Programming; Introduction to Visual Studio Code
+- Verified from certificate images (Dec 2026 update): Cisco Networking Academy — Introduction to Modern AI (December 18, 2026); Microsoft Learn — Get started with React (June 19, 2025); e:Novators — Speaker Recognition, Buildspace 2.0 (November 15, 2026)
+
+> Note: the Certifications section displays the actual certificate images grouped by issuer, with dates taken from the certificates themselves. Duplicate uploads of the same certificate are listed once.

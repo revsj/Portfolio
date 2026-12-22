@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { featuredEvents, otherEvents } from '../../content/events'
 import { Section } from '../layout/Section'
 import { Badge } from '../ui/Badge'
+import { Slideshow } from '../ui/Slideshow'
 
 export function Events() {
+  const [openPhotos, setOpenPhotos] = useState<string | null>(null)
+
   return (
     <Section
       id="events"
@@ -65,15 +69,12 @@ export function Events() {
                 ))}
               </ul>
 
-              {event.image ? (
-                <figure className="md:col-span-5">
-                  <img
-                    src={event.image.src}
-                    alt={event.image.alt}
-                    loading="lazy"
-                    className="aspect-[16/10] w-full border border-espresso/15 bg-sand object-cover"
-                  />
-                </figure>
+              {event.images && event.images.length > 0 ? (
+                <Slideshow
+                  images={event.images}
+                  label={`${event.name} photos`}
+                  className="self-start md:col-span-5"
+                />
               ) : null}
             </div>
           </li>
@@ -88,49 +89,82 @@ export function Events() {
           Also in the room
         </h3>
         <ul className="col-span-12 md:col-span-9">
-          {otherEvents.map((event, i) => (
-            <li
-              key={event.name}
-              className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2.5 border-b border-espresso/15 py-4 first:pt-0 last:border-b-0 last:pb-0"
-            >
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-[10.5px] tracking-[0.1em] text-muted">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <span className="block text-[0.98rem] leading-snug text-charcoal">
-                    {event.name}
-                  </span>
-                  {event.note ? (
-                    <span className="mt-1 block text-sm leading-snug text-muted">{event.note}</span>
-                  ) : null}
-                </div>
-              </div>
-              {event.role || event.dateLabel || event.url ? (
-                <span className="flex flex-wrap items-center gap-x-3 gap-y-2 pl-7 sm:pl-0">
-                  {event.role ? <Badge tone="neutral">{event.role}</Badge> : null}
-                  {event.dateLabel ? (
-                    <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-                      {event.dateLabel}
+          {otherEvents.map((event, i) => {
+            const hasPhotos = Boolean(event.images && event.images.length > 0)
+            const isOpen = openPhotos === event.name
+            const panelId = `other-event-photos-${i}`
+
+            return (
+              <li
+                key={event.name}
+                className="border-b border-espresso/15 py-4 first:pt-0 last:border-b-0 last:pb-0"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2.5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[10.5px] tracking-[0.1em] text-muted">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <span className="block text-[0.98rem] leading-snug text-charcoal">
+                        {event.name}
+                      </span>
+                      {event.note ? (
+                        <span className="mt-1 block text-sm leading-snug text-muted">{event.note}</span>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {event.role || event.dateLabel || event.url || hasPhotos ? (
+                    <span className="flex flex-wrap items-center gap-x-3 gap-y-2 pl-7 sm:pl-0">
+                      {event.role ? <Badge tone="neutral">{event.role}</Badge> : null}
+                      {event.dateLabel ? (
+                        <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
+                          {event.dateLabel}
+                        </span>
+                      ) : null}
+                      {hasPhotos && event.images ? (
+                        <button
+                          type="button"
+                          onClick={() => setOpenPhotos(isOpen ? null : event.name)}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          data-cursor-label={isOpen ? 'Hide photos' : 'View photos'}
+                          className="inline-flex items-center gap-1.5 border-b border-espresso font-mono text-[10.5px] leading-none font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:border-caramel hover:text-caramel"
+                        >
+                          {isOpen ? 'Hide photos' : 'Photos'}
+                          <span className="tabular-nums">
+                            ({String(event.images.length).padStart(2, '0')})
+                          </span>
+                          <span aria-hidden className="text-[12px] leading-none">
+                            {isOpen ? '−' : '+'}
+                          </span>
+                        </button>
+                      ) : null}
+                      {event.url ? (
+                        <a
+                          href={event.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor-label="Watch reel"
+                          className="inline-flex items-center gap-1.5 border-b border-espresso font-mono text-[10.5px] leading-none font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:border-caramel hover:text-caramel"
+                        >
+                          {event.linkLabel ?? 'View'}
+                          <span aria-hidden>↗</span>
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                      ) : null}
                     </span>
                   ) : null}
-                  {event.url ? (
-                    <a
-                      href={event.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor-label="Watch reel"
-                      className="inline-flex items-center gap-1.5 border-b border-espresso font-mono text-[10.5px] leading-none font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:border-caramel hover:text-caramel"
-                    >
-                      {event.linkLabel ?? 'View'}
-                      <span aria-hidden>↗</span>
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  ) : null}
-                </span>
-              ) : null}
-            </li>
-          ))}
+                </div>
+
+                {hasPhotos && isOpen && event.images ? (
+                  <div id={panelId} className="sheet-in mt-4 max-w-xl pl-7 sm:pl-0">
+                    <Slideshow images={event.images} label={`${event.name} photos`} />
+                  </div>
+                ) : null}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </Section>

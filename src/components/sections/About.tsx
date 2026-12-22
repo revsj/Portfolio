@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react'
-import { about, certifications, toolkit } from '../../content/about'
+import { about, aboutPortraits, certifications, toolkit } from '../../content/about'
 import { site } from '../../content/site'
 import { cn } from '../../lib/cn'
 import { Section } from '../layout/Section'
-import { Portrait } from '../ui/Portrait'
+import { CertificateGallery } from '../ui/CertificateGallery'
+import { Slideshow } from '../ui/Slideshow'
 
 const GROUP_MARKERS = [
   'bg-sage', // used in completed projects
@@ -25,7 +26,12 @@ export function About() {
       <div className="grid grid-cols-12 gap-x-gutter gap-y-12">
         <div className="col-span-12 lg:col-span-5" data-reveal>
           <div className="relative max-w-md">
-            <Portrait />
+            <Slideshow
+              images={aboutPortraits}
+              label="Portraits of Revo Jalandoni"
+              aspect="portrait"
+              minimal
+            />
             <p className="mt-4 flex items-center justify-end gap-2 font-hand text-[1.3rem] leading-none text-espresso">
               consistency over intensity
               <svg
@@ -160,34 +166,13 @@ export function About() {
             Certifications &amp; recognition
           </h3>
           <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-            NASA · AWS · Microsoft Learn
+            NASA · AWS · e:Novators · Cisco · Microsoft Learn
           </p>
         </div>
 
-        <dl className="border-b border-espresso/20">
-          {certifications.map((group) => (
-            <div
-              key={group.source}
-              className="grid grid-cols-12 gap-x-gutter gap-y-3 border-t border-espresso/20 py-5 first:border-t-0 md:py-6"
-            >
-              <dt className="col-span-12 font-mono text-[10.5px] leading-[1.6] font-medium tracking-[0.14em] text-espresso uppercase md:col-span-3">
-                {group.source}
-              </dt>
-              <dd className="col-span-12 md:col-span-9">
-                <ul className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="inline-flex items-center border border-espresso/15 bg-cream px-3 py-2 text-[0.88rem] leading-tight text-charcoal"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-2">
+          <CertificateGallery groups={certifications} />
+        </div>
       </div>
     </Section>
   )

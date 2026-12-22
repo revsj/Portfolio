@@ -124,9 +124,6 @@ export function Header() {
                 </li>
               ))}
             </ol>
-            <p className="mt-5 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-              {site.locationShort} — {site.timezoneLabel}
-            </p>
           </Container>
         </nav>
       ) : null}
