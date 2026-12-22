@@ -1,0 +1,189 @@
+# Adding content & assets
+
+Two rules keep the site honest:
+
+1. **Files** (images, PDFs, thumbnails) go in `public/` and are referenced by root-relative paths like `/images/projects/terrawindow/cover.webp`.
+2. **Descriptions** (titles, alt text, links, contributions, dates) go in `src/content/*.ts`.
+
+Empty values render as visible dashed **"to be added"** labels — nothing is invented. Once you fill a field, the placeholder disappears automatically.
+
+The approved source copy is kept in [`portfolio-brief.md`](portfolio-brief.md) (internal reference only).
+
+---
+
+## 1. Where files go
+
+```text
+public/
+├─ favicon.svg
+├─ portrait.webp                         ← hero + About photo (4:5, from Profile/Main profile.jpg)
+├─ cv/
+│  └─ revo-jalandoni-cv.pdf              ← CV download (hero + footer)
+├─ og.png                                ← 1200×630 social share image (add later)
+└─ images/
+   ├─ projects/
+   │  ├─ terrawindow/
+   │  │  ├─ cover.webp
+   │  │  ├─ 01-nasa-nominee.webp
+   │  │  └─ 02-global-nominees.webp
+   │  ├─ boho-haven/
+   │  │  ├─ cover.webp
+   │  │  ├─ 01-the-stay.webp
+   │  │  └─ 02-gallery.webp
+   │  ├─ mantika-check/
+   │  │  ├─ cover.webp
+   │  │  ├─ 01-dashboard.webp
+   │  │  └─ 02-work-session.webp
+   │  ├─ car-rental/
+   │  │  ├─ cover.webp
+   │  │  ├─ 01-rental-form.webp
+   │  │  └─ 02-admin-login.webp
+   │  └─ guessing-game/                   ← add cover + gallery when available
+   ├─ experience/
+   │  └─ nescafe-campaign/
+   │     └─ nescafe-campaign.webp
+   └─ events/
+      ├─ build-over-nights.webp
+      ├─ buildspace-2-0.webp
+      └─ novas-launchpad.webp
+```
+
+Conventions:
+
+- **lowercase-kebab-case only** — `novas-launchpad.webp`, not `Screenshot 2026-12-21 at 3.42.11 PM.png`.
+- Number gallery shots `01-`, `02-`, … so order is controlled by filename.
+- `cover.*` is the one image used on row hover previews; everything else is gallery. The open project sheet shows the cover first, then the gallery.
+- Keep each image ideally **under 300–500 KB** (current set is WebP at quality 82, 22–146 KB each).
+- **Check photos before publishing:** crop out other people's names, phone numbers, emails, and addresses (for example, the Car Rental System customer table was left out for this reason).
+- Every image needs an `alt` text string in the content file — that can't be guessed from the file itself.
+
+---
+
+## 2. What to edit in `src/content/`
+
+| I want to add… | Edit this file | Fields |
+|---|---|---|
+| Email, portrait, CV, social URLs, status pill, full name | `site.ts` | `email`, `portrait`, `cv`, `fullName`, `socials[].url`, `status` |
+| Featured project details, links, images | `projects.ts` | `projects[]` → `contributions`, `contributionsNote`, `stackUsed`, `links`, `cover`, `gallery`, optional `features`, `achievement`, `competition` |
+| More projects strip (name, link, note) | `projects.ts` | `moreProjects[]` → `name`, `meta`, `note`, `url` |
+| Campaign copy, what I did, scope, skills, image | `experience.ts` | `campaignFeature` |
+| Roles, groups, bullets, live links | `experience.ts` | `experienceGroups[]` → `label`, `note`, `items[]` (`period`, `role`, `org`, `context`, `badge`, `tone`, `points`, `note`, `links`) |
+| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `image`, `location`, `badge`, `tone` |
+| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel` |
+| Creative tiles, quotes, video links, thumbnails | `creative.ts` | `creativeItems[]` → `url`, `linkLabel`, `platform`, `note`, `thumbnail`; `creativeQuote` |
+| Bio, values, toolkit groups, certifications | `about.ts` | `bio`, `values`, `education`, `toolkit`, `certifications` |
+| Social share title/description | `index.html` + `site.ts` | add Open Graph/Twitter tags and `/og.png` |
+
+### `site.ts` — basics
+
+```ts
+email: 'revojalandoni5@gmail.com',
+portrait: '/portrait.webp',
+cv: '/cv/revo-jalandoni-cv.pdf',
+socials: [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/revo-jalandoni-768253287/' },
+  { label: 'GitHub', url: 'https://github.com/revsj' },
+],
+```
+
+- Hero and footer both show Email, LinkedIn, GitHub, and a Download CV link.
+- A social row with an empty `url` shows "Link to be added"; with a URL it becomes an external link with a cursor label.
+- While `portrait` is empty, the hero and About show the typographic **RJ** placeholder frame; with `/portrait.webp` both switch to the real photo.
+- **No phone number is published on the page.** The CV PDF currently contains one — review/replace it before publishing if you'd rather keep it out of the PDF too.
+
+### `projects.ts` — featured projects + more projects
+
+```ts
+{
+  slug: 'terrawindow',
+  index: '01',
+  name: 'TERRAWINDOW',
+  meta: 'NASA Space Apps · 2026 · Research prototype',
+  // …
+  contributions: ['Ideation', 'Planning', 'Data work'],
+  contributionsNote: 'Development was handled by teammates.',
+  stackUsed: [],                     // renders "Stack — to be confirmed" while empty
+  links: [{ label: 'Live prototype', url: 'https://terrawindow.vercel.app/' }],
+  cover: { src: '/images/projects/terrawindow/cover.webp', alt: '…' },
+  gallery: [{ src: '/images/projects/terrawindow/01-nasa-nominee.webp', alt: '…', caption: '…' }],
+}
+```
+
+- Empty `contributions`, `stackUsed`, `links`, and gallery each show their own dashed placeholder inside the open project sheet.
+- Once a `cover` exists, hovering a project row shows the real image in the preview card (instead of the Espresso typographic card).
+- `moreProjects` renders in the compact strip under the featured list; entries with a `url` show a **Visit ↗** link, otherwise a "Link to be added" placeholder.
+- Don't rename `slug` casually — slugs are `#work/<slug>` deep links (for example `#work/terrawindow`).
+
+### `experience.ts` — featured campaign + groups
+
+- `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign).
+- `experienceGroups` holds three groups: **Web development**, **Leadership & community**, and **Earlier leadership**.
+- An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds live-site buttons.
+- `badge` + `tone` (`official`, `neutral`, `sage`, `incoming`, `onDark`) control the badge style (`incoming` is currently unused but available for future roles).
+
+### `events.ts` — featured + "also in the room"
+
+```ts
+export const featuredEvents: EventItem[] = [
+  {
+    id: 'build-over-nights',
+    dateLabel: 'OCT 3–4, 2026',
+    name: 'AWS Build Over Nights: Build x Kiro Quick Overnights',
+    badge: 'Host',
+    tone: 'official',
+    points: ['…'],
+    image: { src: '/images/events/build-over-nights.webp', alt: '…' },
+  },
+]
+
+export const otherEvents: EventStub[] = [
+  {
+    name: 'KiroVerse Workshop',
+    dateLabel: 'JUN 19, 2026',
+    role: 'Participant',
+    note: 'Created the promo and engagement video',
+    url: 'https://www.facebook.com/share/r/1JpnPNAzJE/',
+    linkLabel: 'Promo reel',
+  },
+]
+```
+
+- Featured event photos render beside the bullets (16:10). Adding `url` + `linkLabel` to an `otherEvents` entry adds an external link.
+
+### `creative.ts` — quote + tiles
+
+```ts
+{
+  id: 'kiroverse-promo',
+  index: '01',
+  category: 'Promo & engagement video',
+  title: 'KiroVerse Workshop promo & engagement video',
+  note: 'KiroVerse Workshop · Jun 19, 2026',
+  platform: 'Facebook',
+  linkLabel: 'Watch reel',
+  url: 'https://www.facebook.com/share/r/1JpnPNAzJE/',
+}
+```
+
+- A tile with a `url` becomes an external link (`Open ↗` cursor label) and shows `linkLabel ?? platform ?? 'View'`; without a `url` it stays a non-clickable Sand tile with "Link to be added".
+- `creativeQuote` powers the large serif pull quote above the grid.
+- Optional `thumbnail` shows a 16:9 image at the top of a tile.
+
+### `about.ts` — bio, toolkit, certifications
+
+- `toolkit` groups render in a 3-column grid with distinct square markers: Used in completed projects, Workshop exposure, Working knowledge, In training, Working style, Community & creative.
+- `certifications` renders the compact **Certifications & recognition** block below the toolkit (NASA, AWS Learning Club Polar, AWS User Group e:Novators Philippines, Microsoft Learn).
+
+---
+
+## 3. Still-pending checklist
+
+- [ ] **Guessing Game 3.0:** cover + 2–3 screenshots for the gallery (the live app currently shows a player-session error in headless captures, so it has no images yet).
+- [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used (currently "Stack — to be confirmed"); optional repo/Devpost links.
+- [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
+- [ ] **Creative tiles 02–04:** post/video URLs and optional thumbnails; confirm a Facebook or LinkedIn link for the KiroVerse reel if preferred.
+- [ ] **"Also in the room":** dates for AWS Student Community Day Mega Manila 2026, FIFA × AFC Agentic Football Cup Workshop, and Founders Live in Manila; any per-event video documentation links.
+- [ ] **Experience groups:** optional photos (e:Novassador, hosting, speaking, earlier leadership) — only the NESCAFÉ campaign currently has a photo.
+- [ ] **CV:** the current `public/cv/revo-jalandoni-cv.pdf` includes a phone number — replace with a phone-free version if desired.
+- [ ] **Open Graph / Twitter tags + `/og.png`** in `index.html`.
+- [ ] **Later phase:** dark theme toggle.

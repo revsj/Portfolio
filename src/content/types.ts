@@ -1,0 +1,125 @@
+export type BadgeTone = 'official' | 'incoming' | 'neutral' | 'sage' | 'onDark'
+
+export type ImageAsset = {
+  src: string
+  alt: string
+  caption?: string
+}
+
+export type ProjectLink = {
+  label: string
+  url: string
+}
+
+export type Project = {
+  slug: string
+  index: string
+  name: string
+  /** Row metadata: competition, affiliation, or stack — factual only */
+  meta: string
+  tagline: string
+  summary: string
+  achievement?: string
+  competition?: string
+  focus: string[]
+  features?: string[]
+  /** What Revo personally contributed — kept separate from team development */
+  contributions: string[]
+  /** Optional honest note, e.g. when teammates handled development */
+  contributionsNote?: string
+  /** Only technologies confirmed as used in this project */
+  stackUsed: string[]
+  links: ProjectLink[]
+  cover?: ImageAsset
+  gallery: ImageAsset[]
+}
+
+export type MoreProject = {
+  name: string
+  meta: string
+  note?: string
+  url?: string
+}
+
+export type ExperienceItem = {
+  id: string
+  period: string
+  org: string
+  role: string
+  /** e.g. "Freelance · Remote" */
+  context?: string
+  badge?: string
+  tone?: BadgeTone
+  points: string[]
+  /** Compact entries (earlier leadership) show a single supporting line instead */
+  note?: string
+  links?: ProjectLink[]
+}
+
+export type ExperienceGroup = {
+  id: string
+  label: string
+  note?: string
+  items: ExperienceItem[]
+}
+
+export type CampaignFeature = {
+  id: string
+  period: string
+  org: string
+  role: string
+  badge: string
+  tone: BadgeTone
+  type: string
+  about: string
+  quote: string
+  whatDid: string[]
+  scope: string
+  skills: string[]
+  image?: ImageAsset
+}
+
+export type EventItem = {
+  id: string
+  dateLabel: string
+  name: string
+  location?: string
+  badge?: string
+  tone?: BadgeTone
+  points: string[]
+  image?: ImageAsset
+}
+
+export type EventStub = {
+  name: string
+  dateLabel?: string
+  role?: string
+  note?: string
+  url?: string
+  linkLabel?: string
+}
+
+export type CreativeItem = {
+  id: string
+  index: string
+  category: string
+  title: string
+  platform?: string
+  /** Link text when a URL is present; falls back to platform, then "View" */
+  linkLabel?: string
+  url?: string
+  note?: string
+  /** Optional 16:9 thumbnail shown at the top of the tile */
+  thumbnail?: ImageAsset
+}
+
+export type ToolkitGroup = {
+  label: string
+  note?: string
+  rows: { label?: string; items: string[] }[]
+}
+
+export type CertificationGroup = {
+  source: string
+  items: string[]
+}

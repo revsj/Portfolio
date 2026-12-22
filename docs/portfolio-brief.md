@@ -1,0 +1,149 @@
+# Portfolio content brief — Revo Marcial Jalandoni
+
+> Internal reference copy of the approved content brief. Personal contact details of other people,
+> shout-outs, and long name lists from the original notes are intentionally omitted — they are not
+> published on the site.
+
+## Audience
+
+Recruiters and internship hiring managers in web development, front-end, AWS cloud, and generative AI.
+
+## Writing rules
+
+- Turn long social posts into 1–3 concise bullets each: what I did, how, and the result.
+- Professional tone. Drop slang, emojis, hashtags, shout-outs, and long name lists.
+- Never invent metrics, dates, skills, or results, and never overstate:
+  - Mantika Check did **not** reach the PJDSC Top 10.
+  - TERRAWINDOW is a **research prototype**.
+  - The startups at Nova's Launchpad belong to their founders — present only the judging and testing role.
+- Do not publish other people's names unless approved (brands, orgs, and public figures referenced in scope are fine).
+- Show email, LinkedIn, GitHub, and CV. No phone number.
+- List skills honestly by level of exposure.
+
+## Contact
+
+- Email: revojalandoni5@gmail.com
+- Location: Parañaque, Philippines
+- LinkedIn: https://www.linkedin.com/in/revo-jalandoni-768253287/
+- GitHub: https://github.com/revsj
+- CV: `public/cv/revo-jalandoni-cv.pdf`
+
+## Professional summary
+
+Second-year BS Information Technology student at Universal College of Parañaque with a strong
+interest in web development. Front-end developer with freelance and volunteer website experience
+using React JS, Tailwind CSS, and Bootstrap. Loves connecting students with learning opportunities,
+workshops, and mentorship. Passionate about using technology to solve real-world problems.
+
+## Education
+
+Universal College of Parañaque (June 2025 – March 2028)
+Bachelor of Science in Information Technology (expected graduation: March 2028)
+
+## Technical skills
+
+- Front-end: React JS, HTML, CSS, JavaScript, Tailwind CSS, Bootstrap, Vite, Responsive Web Design
+- Databases: PostgreSQL, Microsoft Access
+- Tools & deployment: Git, GitHub, Vercel
+- Soft skills: Team Collaboration, Problem Solving, Leadership, Communication, Initiative,
+  Adaptability, Project Coordination
+- Workshop exposure: Amazon Bedrock AgentCore, AI-assisted development via OpenCode
+
+## Work experience
+
+### Web Developer, Boho Haven (Freelance, Remote, August – November 2026)
+
+- Designing and developing a responsive website for Boho Haven, a Tagaytay condo rental, to strengthen the business's digital presence.
+- Building with React, Vite, and Tailwind CSS v4: transparent navigation overlay, hero section, and an image gallery with a lightbox and zoom controls.
+- https://boho-haven.vercel.app
+
+### Web Developer, T'Fiore Bouquet Business (Freelance, Remote, May – June 2025)
+
+- Developed a website for a small bouquet business to establish and strengthen its online presence.
+- Designed and built a platform showcasing the business's handcrafted bouquet products.
+- https://t-fiorebouquetshop.vercel.app/
+
+### Web Developer, Pahayagang Palanyag (Volunteer, Remote, April – June 2025)
+
+- Contributed to the development and maintenance of the organization's online platform, which shares community stories and amplifies the voices of Parañaqueños (HTML, Tailwind CSS).
+- Helped build and improve website features, layout, and overall user experience.
+- https://pahayagang-palanyag2.vercel.app/
+
+### Host, Programs Department, AWS User Group Philippines (October 3–4, 2026)
+
+- Hosted AWS Build x Kiro Quick Overnights, facilitating a two-day technology hackathon and supporting program delivery throughout the overnight build session.
+- Delivered live announcements, speaker introductions, transitions, and adlibs.
+- Collaborated with the Programs team, speakers, judges, and volunteers.
+
+### Ambassador (e:Novassador), AWS User Group e:Novators Philippines (Volunteer, Remote, May – December 2026)
+
+- Represent Universal College of Parañaque in the AWS User Group e:Novators Philippines community.
+- Ranked Top 3 among e:Novassadors with a 96.50% performance score.
+- Created a promotional and engagement video for the KiroVerse Workshop.
+- Participated in Build & Connect (General Onboarding 2026) and contributed to Mission 1: Build & Connect, Mission 2: Build Night Workshops, and Mission 3: Plan & Build (Dash2Career).
+
+### Campaign Project Lead — NESCAFÉ Ready-to-Drink × Hey Roomie (e:Novators PH, November – December 2026)
+
+- Paid brand partnership.
+- Led the user-generated content (UGC) contest and pitched the concept "Code your break with Nescafé."
+- Scope: UGC contest and amplification of a KOL post featuring Nadine Lustre.
+
+### Enterprise Networking Cadet, Cisco NetConnect / CNCP (2026)
+
+- In training: enterprise networking fundamentals and Cisco Packet Tracer.
+
+## Featured projects
+
+### TERRAWINDOW — NASA Space Apps Challenge 2026 (research prototype)
+
+- Team Supernobai; selected as a 2026 NASA Space Apps Challenge **Global Nominee**.
+- Evidence-based research prototype that helps researchers identify potential Earth analog locations, compare planetary terrain characteristics, and explore possible rehearsal windows for future lunar and Martian missions.
+- My contributions: ideation, planning, data work. Development was handled by teammates.
+- https://terrawindow.vercel.app/
+
+### Guessing Game 3.0 — 2026
+
+- Redesigned, React-based version of a 2025 number-guessing game — a quick, engaging mental break from endless doomscrolling.
+- Features: three difficulty levels, custom usernames, per-level leaderboards for challenging friends, unlockable badges, win celebrations.
+- Stack: React, Vite, Tailwind CSS, Supabase, Vercel. Exploration of UI/UX, database integration, accessibility, and AI-assisted development via OpenCode.
+- https://guessing-game-kappa-orcin.vercel.app/
+
+### Mantika Check — PJDSC 2026 (team INNOV)
+
+- "A Forecast-Driven Fuzzy Decision Support System for Frying-Oil Safety" — an idea for an AI-powered mobile app that helps street-food vendors assess the condition of their cooking oil.
+- Theme: "Trace the Pattern, Target the Cure." Did not reach the Top 10 finalists. Part of an article published by the University of the Philippines.
+- My contributions: ideation, planning, data work. Development was handled by teammates.
+- https://mantika-check.vercel.app/app
+
+### Car Rental System — May 2026
+
+- Desktop-based Windows Forms application in C# with a Microsoft Access database to manage vehicle rental transactions, customer records, and car availability.
+
+## More projects
+
+- **ThrifTeens6** — HTML, CSS, JavaScript · April 2023 · team lead; the team earned the highest score in the group. https://thrifteens6.vercel.app/
+- **To-Do List** — React JS, Bootstrap · August 2025 · React state management; stored data in the browser's local storage using JSON parsing. https://yourto-do-list.vercel.app/
+- **Stopwatch** — HTML, CSS, JavaScript · August 2025 · built to monitor work and habits. https://stopwatch-alpha-jet.vercel.app/
+
+## Leadership and community highlights
+
+- **Scimatech (September 2024):** Best Booth with A³nnovators as president; three sections including a movable wheel shooting range.
+- **Technical Head (November 2024):** Head Director of Technicals for a room play-based performance; highest score.
+- **Broadway Production (December 2024 – February 2025):** Technicals Director, BLOCK 1 STEM AM — a Broadway-style auditorium performance inspired by Cruella.
+- **Buildspace 2.0, Day 2 speaker (November 14–15, 2026):** theme "Start-Up Launchpad: From Ideas to Impact"; shared the journey from zero to e:Novassador, future activities, roadmap, and collaboration opportunities.
+- **Nova's Launchpad 2026, QA Judge (November 29, 2026, AIM Conference Center, Makati):** e:Novassadors' Choice Award; hands-on testing, usability/functionality/technical and AWS integration evaluation; feedback to founders. Startups belong to their founders.
+- **FWDP Community Day (January 13, 2024):** attendee, Filipino Web Development Peers at UCP C.I.T week.
+- **KiroVerse Workshop (June 19, 2026):** participant; created the promo and engagement video. https://www.facebook.com/share/r/1JpnPNAzJE/
+- **AWS Student Community Day Mega Manila 2026:** participant and content creator; interviewed attendees.
+- **FIFA × AFC Agentic Football Cup Workshop:** participant, team eNovabytes; explored Amazon Bedrock AgentCore; did not win.
+- **Founders Live in Manila:** attendee; startup showcase by Seekers Guild.
+
+> "Don't be afraid to be afraid." — Lantern Series
+
+## Certifications and recognition
+
+- Galactic Problem Solver, NASA Space Apps Challenge
+- AWS Learning Club Polar — Online Workshop 1: Designing User-Centered Experiences: UI/UX Fundamentals
+- Passionate Advocacy and Exceptional Leadership, AWS User Group e:Novators Philippines (Build & Connect and re<Wind 2026)
+- Rising e:Novassador, AWS User Group e:Novators Philippines (re<Wind 2026)
+- Microsoft Learn: Web Development for Beginners; GitHub Copilot with JavaScript; JavaScript Arrays and Loops; Decisions with JavaScript; Modular Code by Using Functions in JavaScript; JavaScript Variables and Data Types; Learn the Basics of Web Accessibility; Introduction to GitHub; Introduction to Programming Using JavaScript; Introduction to Visual Studio Code

@@ -1,1 +1,57 @@
-# Portfolio
+# Revo Jalandoni — Portfolio
+
+A single-page "living digital archive" for **Revo Jalandoni** — aspiring technologist, front-end developer, and community builder.
+
+> Show up. Build things. Bring people together. Keep growing.
+
+Built with Vite 8, React 19, TypeScript 6, and Tailwind CSS v4.
+
+## Commands
+
+```bash
+npm install      # install dependencies
+npm run dev      # local dev server (http://localhost:5173)
+npm run build    # type-check + production build → dist/
+npm run preview  # preview the production build
+npm run lint     # ESLint
+```
+
+## The page
+
+`Header → Hero → motto marquee → 01 Projects → 02 Experience & Leadership → 03 Events → 04 Creative Work → 05 About & Toolkit → 06 Contact / inline footer`
+
+- **Projects** expand inline and deep-link to `#work/<slug>` (e.g. `#work/terrawindow`). Only one sheet is open at a time.
+- **Custom cursor** follows the pointer on fine-pointer devices, types labels next to project rows and external links, flips to Cream over `[data-cursor-invert]` blocks, and steps aside for the native I-beam over selectable text. Disabled on touch and under `prefers-reduced-motion`.
+- **Motion** is limited to the marquee, section reveals, sheet open, and small hover transitions, and is disabled or reduced under `prefers-reduced-motion`.
+- **Palette** (60 / 30 / 10): Cream `#F5ECE0`, Sand `#E3D2BC`, Espresso `#4A2C1D`, Caramel `#B9794A`, Sage `#8A9A74`, Charcoal `#2B2420`. Signal vermilion `#D63A18` is reserved for the cursor square only.
+- **Type** (self-hosted via Fontsource): Archivo Variable (display), Geist Variable (body), Geist Mono Variable (labels), Instrument Serif italic (accents), Kalam (handwritten notes).
+
+## Project structure
+
+```text
+public/                  static files served as-is (favicon, portrait, CV, WebP images)
+src/
+├─ components/
+│  ├─ layout/            Header, Section + Container
+│  ├─ sections/          Hero, Marquee, Projects, Experience, Events, Creative, About, Contact
+│  └─ ui/                SiteCursor, Badge + Pending, Portrait, LocalTime
+├─ content/              ← all copy and data live here (see docs/CONTENT.md)
+│  ├─ site.ts            name, roles, hero, status, email, portrait, CV, socials, nav
+│  ├─ projects.ts        5 featured projects + "More projects" strip
+│  ├─ experience.ts      featured NESCAFÉ campaign + grouped roles and leadership
+│  ├─ events.ts          featured events + "also in the room" list
+│  ├─ creative.ts        pull quote + creative tiles
+│  ├─ about.ts           bio, values, education, toolkit groups, certifications
+│  └─ types.ts           shared content types
+├─ hooks/                useSiteCursor, useHashOpen, useActiveSection, useReveal, useLocalTime
+├─ lib/cn.ts             tiny className joiner
+├─ index.css             Tailwind v4 theme tokens + base + cursor/marquee/reveal styles
+└─ App.tsx               page composition
+docs/CONTENT.md          how to add real photos, links, and missing info
+docs/portfolio-brief.md  approved source brief (internal reference)
+PLAN.md                  original design brief and research notes
+```
+
+## Adding content and assets
+
+Everything unfinished is intentionally marked in the UI (dashed **"to be added"** labels) instead of being faked. To replace those placeholders with real content, follow [`docs/CONTENT.md`](docs/CONTENT.md).
