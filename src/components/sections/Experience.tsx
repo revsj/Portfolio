@@ -27,9 +27,6 @@ function CampaignFeature() {
               {campaign.period}
             </span>
             <Badge tone={campaign.tone}>{campaign.badge}</Badge>
-            <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-              {campaign.type}
-            </span>
           </div>
 
           <h3 className="mt-4 font-display text-[clamp(1.65rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.025em] text-espresso">

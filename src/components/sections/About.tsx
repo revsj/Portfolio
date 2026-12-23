@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { about, certifications, toolkit } from '../../content/about'
-import { site } from '../../content/site'
 import { cn } from '../../lib/cn'
 import { Section } from '../layout/Section'
 import { CertificateGallery } from '../ui/CertificateGallery'
@@ -19,7 +18,7 @@ export function About() {
   return (
     <Section
       id="about"
-      index="05"
+      index="04"
       label="About & Toolkit"
       meta="Education · Toolkit · Recognition"
     >
@@ -91,10 +90,6 @@ export function About() {
               ))}
             </ul>
           </div>
-
-          <p className="mt-8 max-w-xl font-serif text-xl leading-snug text-espresso italic md:text-2xl">
-            &ldquo;{site.hero.subline}&rdquo;
-          </p>
         </div>
       </div>
 
@@ -160,9 +155,6 @@ export function About() {
           <h3 className="font-mono text-[10.5px] leading-none font-medium tracking-[0.16em] text-espresso uppercase">
             Certifications &amp; recognition
           </h3>
-          <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-            NASA · AWS · e:Novators · Cisco · Microsoft Learn
-          </p>
         </div>
 
         <div className="mt-2">

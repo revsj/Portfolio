@@ -86,7 +86,7 @@ Conventions:
 
 | I want to add… | Edit this file | Fields |
 |---|---|---|
-| Email, portrait, CV, social URLs, full name | `site.ts` | `email`, `portrait`, `cv`, `fullName`, `socials[].url` |
+| Roles, email, portrait, CV, social URLs, full name | `site.ts` | `roles`, `email`, `portrait`, `cv`, `fullName`, `socials[].url` |
 | Featured project details, links, images | `projects.ts` | `projects[]` → `contributions`, `contributionsNote`, `stackUsed`, `links`, `cover`, `gallery`, optional `features`, `achievement`, `competition` |
 | More projects strip (name, link, note) | `projects.ts` | `moreProjects[]` → `name`, `meta`, `note`, `url` |
 | Campaign copy, what I did, scope, skills, images | `experience.ts` | `campaignFeature` → `images[]` |
@@ -96,7 +96,6 @@ Conventions:
 | Event & e:Novassador documentation links | `documentation.ts` | `documentationLinks.<slug-or-id>` → `{ label, url }[]` (shared by `experience.ts`, `events.ts`, and `stories.ts`) |
 | Story articles, credits, takeaways, links | `stories.ts` | `stories[]` → `slug`, `kind`, `kicker`, `title`, `dateLabel`, `role`, `venue`, `summary`, `paragraphs`, `takeaways`, `quote`, `featuredStartups`, `tags`, `partnerGroups`, `people`, `links`, `images` |
 | Story gallery alt text, captions, crops | `story-images.ts` | `storyGalleries.<set>` → entries `{ n, alt, caption?, fit?, position? }` (file becomes `NN.webp`) |
-| Creative tiles, quotes, video links, thumbnails | `creative.ts` | `creativeItems[]` → `url`, `linkLabel`, `platform`, `note`, `thumbnail`; `creativeQuote` |
 | Bio, values, education, toolkit groups, certifications | `about.ts` | `bio`, `values`, `education`, `toolkit`, `certifications` |
 | Social share title/description | `index.html` + `site.ts` | add Open Graph/Twitter tags and `/og.png` |
 
@@ -109,10 +108,15 @@ cv: '/cv/revo-jalandoni-cv.pdf',
 socials: [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/revo-jalandoni-768253287/' },
   { label: 'GitHub', url: 'https://github.com/revsj' },
+  { label: 'Facebook', url: 'https://www.facebook.com/revss.thegreat' },
+  { label: 'Instagram', url: 'https://www.instagram.com/rvo_jo/' },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@revsjr' },
 ],
 ```
 
-- Hero and footer both show Email, LinkedIn, GitHub, and a Download CV link.
+- Hero keeps Email and Download CV. The footer's **Elsewhere** list shows all socials plus Download CV; each social opens in a new tab.
+- `roles` renders the role row in the Hero and also feeds the static SEO title/description in `index.html` (keep them in sync).
+- The footer shows only © and Back to top — there is no framework credit line.
 - A social row with an empty `url` shows "Link to be added"; with a URL it becomes an external link with a cursor label.
 - While `portrait` is empty, the hero and About show the typographic **RJ** placeholder frame; with the portrait path both render the same photo (`Portrait` crops it at `92% 50%` inside the 4:5 frame). The About section has no slideshow controls.
 - There is no availability/status pill in the Hero or footer; don't re-add one unless requested.
@@ -146,7 +150,7 @@ socials: [
 ### `experience.ts` — featured campaign + Leadership & community
 
 - Section 02 is **Leadership & community** (nav label "Leadership", anchor remains `#experience`).
-- `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign).
+- `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign). The header shows `period` + `badge` only; there is no separate `type` field.
 - `experienceItems` is one flat list ordered newest to oldest: e:Novassador, Nova's Launchpad QA Judge (with a "See event ↓" anchor to `#events`), the AWSUP host role, Boho Haven, the Cisco cadet entry, T'Fiore, Pahayagang Palanyag, Broadway Production, Technical Head, and Scimatech. There are no Web development / Earlier leadership subgroup headers.
 - An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds buttons; a `#...` link renders as an in-page anchor, anything else opens in a new tab. e:Novassador, AWSUP Host, and Nova's Launchpad QA Judge pull their documentation links from `documentation.ts`.
 - Adding `images[]` places a slideshow beside the entry (16:10, `fit: 'contain'` for posters/graphics).
@@ -194,6 +198,7 @@ export const otherEvents: EventStub[] = [
 
 - `stories` is ordered (11 Leadership & community stories, then 8 Event stories). The order drives the "Story NN / 19" counter and the Previous / Next story buttons; the list wraps around at both ends.
 - Required fields: `slug`, `kind` (`'experience' | 'event'`), `kicker`, `title`, `dateLabel`, `role`, `summary`, `paragraphs[]`, `images[]`. Optional: `venue`, `takeaways[]`, `quote` (`{ text, attribution? }`), `featuredStartups[]`, `tags[]`, `partnerGroups[]` (`{ label?, items[] }`), `people[]` (`{ name, role? }`), `links[]`.
+- `kicker` is the short topic label above the title (e.g. "Web development", "Hosting"). The sticky header already shows the entry kind ("Leadership & community" or "Event"), so don't repeat it in the kicker.
 - `partnerGroups` and `people` render as the **With thanks to** credits block. Partner communities are listed in `partnerGroups`; approved individual names go in `people` with roles only when supplied. Do not add names that aren't approved.
 - `featuredStartups` renders a highlighted box with the disclaimer "These startups belong to their founders — my role was judging and testing only" (used by Nova's Launchpad stories).
 - `storyGalleries` in `story-images.ts` builds `images[]` from numbered WebPs with a small `gallery(set, entries)` helper. Shared Assets folders feed two stories each: `qa-tester` → `nova-launchpad-qa` + `novas-launchpad-2026`; `hosting` → `awsup-host` + `build-over-nights`.
@@ -201,30 +206,12 @@ export const otherEvents: EventStub[] = [
 - `StoryLink` renders `#story/<slug>` anchors. Normal click opens the overlay and pushes a history entry; Ctrl/Cmd/Shift/middle click follows the URL (works in a new tab). Closing uses `history.back()` when the overlay was opened from the page (restores scroll + focus) or `replaceState` for direct deep links. Prev/Next swaps the hash in place with `replaceState`.
 - `StoryReader` locks body scroll, traps focus inside the overlay (Esc closes), and ignores Esc/Tab while the photo lightbox (`[data-story-lightbox]`) is open. Keep new story UI above the grain layer (`body::after` is `z-70`; reader is `z-[75]`, lightbox `z-[95]`, custom cursor `z-10000`).
 
-### `creative.ts` — quote + tiles
-
-```ts
-{
-  id: 'kiroverse-promo',
-  index: '01',
-  category: 'Promo & engagement video',
-  title: 'KiroVerse Workshop promo & engagement video',
-  note: 'KiroVerse Workshop · Jun 19, 2026',
-  platform: 'Facebook',
-  linkLabel: 'Watch reel',
-  url: 'https://www.facebook.com/share/r/1JpnPNAzJE/',
-}
-```
-
-- A tile with a `url` becomes an external link (`Open ↗` cursor label) and shows `linkLabel ?? platform ?? 'View'`; without a `url` it stays a non-clickable Sand tile with "Link to be added".
-- `creativeQuote` powers the large serif pull quote above the grid.
-- Optional `thumbnail` shows a 16:9 image at the top of a tile.
-
 ### `about.ts` — bio, toolkit, certifications
 
 - The single About photo comes from `site.portrait` via `<Portrait />` (the same image as Hero Fig. 01); there is no About slideshow or counter bar.
+- `bio[0]` is the short lead paragraph and `bio[1]` the body paragraph. Education facts live once in `education` — don't repeat degree, school, or graduation dates in the bio. The hero subline is not repeated as an About quote.
 - `toolkit` groups render in a 3-column grid with distinct square markers: Used in completed projects, Workshop exposure, Working knowledge, In training, Working style, Community & creative.
-- `certifications` renders the **Certifications & recognition** gallery below the toolkit, grouped by issuer: NASA Space Apps Challenge, AWS Learning Club Polar, AWS User Group e:Novators Philippines (4), Cisco Networking Academy, and Microsoft Learn (11). Each item is `{ title, date?, image }` — the 16:10 thumbnail opens the lightbox, which uses the same image at full size plus the issuer, title, and date. Keep dates only when verified from the certificate itself.
+- `certifications` renders the **Certifications & recognition** gallery below the toolkit, grouped by issuer: NASA Space Apps Challenge, AWS Learning Club Polar, AWS User Group e:Novators Philippines (4), Cisco Networking Academy, and Microsoft Learn (11). The issuer list is not repeated in the section header. Each item is `{ title, date?, image }` — the 16:10 thumbnail opens the lightbox, which uses the same image at full size plus the issuer, title, and date. Keep dates only when verified from the certificate itself.
 
 ---
 
@@ -233,7 +220,6 @@ export const otherEvents: EventStub[] = [
 - [ ] **Guessing Game screenshots:** the 6 supplied images are in use (logo cover + 5 gallery screenshots); review the visible browser/phone chrome, taskbar, localhost URL, and leaderboard usernames if any should be cropped or swapped later.
 - [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used (currently "Stack — to be confirmed"); optional repo/Devpost links.
 - [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
-- [ ] **Creative tiles 02–04:** post/video URLs and optional thumbnails; confirm a Facebook or LinkedIn link for the KiroVerse reel if preferred.
 - [ ] **"Also in the room":** exact dates for AWS Student Community Day Mega Manila 2026 and Founders Live in Manila (both currently labeled 2026; the Agentic Football Cup is June 12, 2026 from its poster); a distinct Founders Live Facebook post if the supplied ComDay URL wasn't intended; add any further per-event documentation links to `documentation.ts`.
 - [ ] **Story galleries:** all 137 images from the Assets folders are included by design (including badges and pitch slides). Review `#story/enovassador`, `#story/nova-launchpad-qa`, `#story/aws-student-community-day`, `#story/founders-live-manila`, and the other galleries if any visible name should be blurred or removed later; alt text stays descriptive and never transcribes contact details.
 - [ ] **Story text-only entries:** add photos to `cisco-cadet` and `kirovers-workshop` if assets become available (currently rendered without a gallery section).

@@ -1,7 +1,6 @@
 import { Header } from './components/layout/Header'
 import { About } from './components/sections/About'
 import { Contact } from './components/sections/Contact'
-import { Creative } from './components/sections/Creative'
 import { Events } from './components/sections/Events'
 import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
@@ -32,7 +31,6 @@ function App() {
         <Projects />
         <Experience />
         <Events />
-        <Creative />
         <About />
       </main>
 

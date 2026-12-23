@@ -112,7 +112,6 @@ export function Contact() {
 
         <div className="mt-16 flex flex-col gap-3.5 border-t border-cream/25 pt-5 font-mono text-[10.5px] tracking-[0.14em] text-sand uppercase md:mt-24 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">
           <p>© 2026 {site.fullName}</p>
-          <p className="hidden xl:block">Built with React, TypeScript &amp; Tailwind CSS</p>
           <a
             href="#top"
             data-cursor-label="Back to top"
@@ -140,7 +139,7 @@ function SectionHeading() {
         className="font-mono text-label font-medium tracking-[0.16em] text-cream uppercase"
       >
         <span aria-hidden className="mr-2 inline-block size-1.5 -translate-y-px bg-sage" />
-        06
+        05
         <span aria-hidden className="mx-2 text-cream/50">
           /
         </span>

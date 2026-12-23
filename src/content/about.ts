@@ -2,7 +2,7 @@ import type { CertificationGroup, ToolkitGroup } from './types'
 
 export const about = {
   bio: [
-    "I'm Revo Jalandoni, a second-year Bachelor of Science in Information Technology student at Universal College of Parañaque, expected to graduate in March 2028.",
+    "I'm Revo Jalandoni — a front-end developer, content creator, and community builder.",
     "As a front-end developer, I've built websites through freelance and volunteer work using React JS, Tailwind CSS, and Bootstrap. I love connecting students with learning opportunities, workshops, and mentorship — and using technology to solve real-world problems.",
   ],
   values: ['Consistency', 'Collaboration', 'Continuous learning', 'Growing together'],

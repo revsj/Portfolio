@@ -51,7 +51,7 @@ export const stories: Story[] = [
   {
     slug: 'nescafe-campaign',
     kind: 'experience',
-    kicker: 'Leadership & community · Campaign leadership',
+    kicker: 'Campaign leadership',
     title: 'NESCAFÉ × Hey Roomie UGC Campaign',
     dateLabel: 'November – December 2026',
     role: 'Project Lead — UGC Campaign',
@@ -79,7 +79,7 @@ export const stories: Story[] = [
   {
     slug: 'boho-haven',
     kind: 'experience',
-    kicker: 'Leadership & community · Web development',
+    kicker: 'Web development',
     title: 'Boho Haven',
     dateLabel: 'Aug – Nov 2026',
     role: 'Web Developer',
@@ -98,7 +98,7 @@ export const stories: Story[] = [
   {
     slug: 'tfiore',
     kind: 'experience',
-    kicker: 'Leadership & community · Web development',
+    kicker: 'Web development',
     title: 'T’Fiore Bouquet Business',
     dateLabel: 'May – Jun 2025',
     role: 'Web Developer',
@@ -117,7 +117,7 @@ export const stories: Story[] = [
   {
     slug: 'pahayagang-palanyag',
     kind: 'experience',
-    kicker: 'Leadership & community · Web development',
+    kicker: 'Web development',
     title: 'Pahayagang Palanyag',
     dateLabel: 'Apr – Jun 2025',
     role: 'Web Developer',
@@ -136,7 +136,7 @@ export const stories: Story[] = [
   {
     slug: 'enovassador',
     kind: 'experience',
-    kicker: 'Leadership & community · Ambassador',
+    kicker: 'Ambassador',
     title: 'e:Novassador: Build & Connect',
     dateLabel: 'May 2026 – Dec 2026',
     role: 'e:Novassador (Ambassador)',
@@ -180,7 +180,7 @@ export const stories: Story[] = [
   {
     slug: 'nova-launchpad-qa',
     kind: 'experience',
-    kicker: 'Leadership & community · Judging',
+    kicker: 'Judging',
     title: 'QA Judge, Nova’s Launchpad 2026',
     dateLabel: 'Nov 29, 2026',
     role: 'QA Judge — e:Novassadors’ Choice Award',
@@ -215,7 +215,7 @@ export const stories: Story[] = [
   {
     slug: 'awsup-host',
     kind: 'experience',
-    kicker: 'Leadership & community · Hosting',
+    kicker: 'Hosting',
     title: 'AWS Build Over Nights — Host',
     dateLabel: 'Oct 3–4, 2026',
     role: 'Host',
@@ -245,7 +245,7 @@ export const stories: Story[] = [
   {
     slug: 'cisco-cadet',
     kind: 'experience',
-    kicker: 'Leadership & community · Enterprise networking',
+    kicker: 'Enterprise networking',
     title: 'Cisco NetConnect / CNCP — Enterprise Networking Cadet',
     dateLabel: '2026',
     role: 'Enterprise Networking Cadet',
@@ -262,7 +262,7 @@ export const stories: Story[] = [
   {
     slug: 'scimatech',
     kind: 'experience',
-    kicker: 'Leadership & community · Leadership',
+    kicker: 'Leadership',
     title: 'Scimatech — Best Booth with A³nnovators',
     dateLabel: 'Sep 2024',
     role: 'President, A³nnovators',
@@ -282,7 +282,7 @@ export const stories: Story[] = [
   {
     slug: 'technical-head',
     kind: 'experience',
-    kicker: 'Leadership & community · Technical direction',
+    kicker: 'Technical direction',
     title: 'Technical Head — Room Play-Based Performance',
     dateLabel: 'Nov 2024',
     role: 'Head Director of Technicals',
@@ -298,7 +298,7 @@ export const stories: Story[] = [
   {
     slug: 'broadway-production',
     kind: 'experience',
-    kicker: 'Leadership & community · Technical direction',
+    kicker: 'Technical direction',
     title: 'Broadway Production — BLOCK 1 STEM AM',
     dateLabel: 'Dec 2024 – Feb 2025',
     role: 'Director of the Technicals Team',
@@ -318,7 +318,7 @@ export const stories: Story[] = [
   {
     slug: 'build-over-nights',
     kind: 'event',
-    kicker: 'Event · Hosting',
+    kicker: 'Hosting',
     title: 'AWS Build Over Nights: Build x Kiro Quick Overnights',
     dateLabel: 'Oct 3–4, 2026',
     role: 'Host',
@@ -348,7 +348,7 @@ export const stories: Story[] = [
   {
     slug: 'buildspace-2-0',
     kind: 'event',
-    kicker: 'Event · Speaking',
+    kicker: 'Speaking',
     title: 'Buildspace 2.0 — Day 2 Speaker',
     dateLabel: 'Nov 14–15, 2026',
     role: 'Day 2 Speaker',
@@ -381,7 +381,7 @@ export const stories: Story[] = [
   {
     slug: 'novas-launchpad-2026',
     kind: 'event',
-    kicker: 'Event · Judging',
+    kicker: 'Judging',
     title: 'Nova’s Launchpad 2026',
     dateLabel: 'Nov 29, 2026',
     role: 'QA Judge — e:Novassadors’ Choice Award',
@@ -416,7 +416,7 @@ export const stories: Story[] = [
   {
     slug: 'fwdp-community-day',
     kind: 'event',
-    kicker: 'Event · Community',
+    kicker: 'Community',
     title: 'FWDP Community Day',
     dateLabel: 'Jan 13, 2024',
     role: 'Attendee',
@@ -448,7 +448,7 @@ export const stories: Story[] = [
   {
     slug: 'kirovers-workshop',
     kind: 'event',
-    kicker: 'Event · Participant & creator',
+    kicker: 'Participant & creator',
     title: 'KiroVerse Workshop',
     dateLabel: 'Jun 19, 2026',
     role: 'Participant · Promo video creator',
@@ -468,7 +468,7 @@ export const stories: Story[] = [
   {
     slug: 'aws-student-community-day',
     kind: 'event',
-    kicker: 'Event · Community',
+    kicker: 'Community',
     title: 'AWS Student Community Day, Mega Manila 2026',
     dateLabel: '2026',
     role: 'Participant · Content creator',
@@ -529,7 +529,7 @@ export const stories: Story[] = [
   {
     slug: 'agentic-football-cup',
     kind: 'event',
-    kicker: 'Event · Workshop',
+    kicker: 'Workshop',
     title: 'FIFA × AFC Agentic Football Cup Workshop',
     dateLabel: 'Jun 12, 2026',
     role: 'Participant · Team eNovabytes',
@@ -562,7 +562,7 @@ export const stories: Story[] = [
   {
     slug: 'founders-live-manila',
     kind: 'event',
-    kicker: 'Event · Community',
+    kicker: 'Community',
     title: 'Founders Live in Manila by Seekers Guild',
     dateLabel: '2026',
     role: 'Attendee',

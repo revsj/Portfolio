@@ -17,7 +17,7 @@ Recruiters and internship hiring managers in web development, front-end, AWS clo
   - TERRAWINDOW is a **research prototype**.
   - The startups at Nova's Launchpad belong to their founders — present only the judging and testing role.
 - Do not publish other people's names unless approved (brands, orgs, and public figures referenced in scope are fine).
-- Show email, LinkedIn, GitHub, and CV. No phone number.
+- Show email, LinkedIn, GitHub, Facebook, Instagram, TikTok, and CV. No phone number.
 - List skills honestly by level of exposure.
 
 ## Contact
@@ -26,6 +26,9 @@ Recruiters and internship hiring managers in web development, front-end, AWS clo
 - Location: Parañaque, Philippines (source fact only — the website does not display location or local time)
 - LinkedIn: https://www.linkedin.com/in/revo-jalandoni-768253287/
 - GitHub: https://github.com/revsj
+- Facebook: https://www.facebook.com/revss.thegreat
+- Instagram: https://www.instagram.com/rvo_jo/
+- TikTok: https://www.tiktok.com/@revsjr
 - CV: `public/cv/revo-jalandoni-cv.pdf`
 
 ## Professional summary
@@ -166,6 +169,10 @@ These notes are the approved source for the `#story/<slug>` reading overlays (19
 - **Guessing Game 3.0 images** come from the six supplied `Assets/Guessing` screenshots: the "Guess The number." logo as the hover cover, plus pick-a-name, win, leaderboard, badges, and mobile name-entry screens in the gallery. The supplied set includes browser/phone chrome, a taskbar, a localhost URL, and leaderboard usernames.
 - **Portraits:** Hero Fig. 01 and About use the same `Profile/other2.jpg` photo (single image, no About slideshow controls).
 - **Status:** the "Open to collaborations" pill was removed from the Hero and footer at Revo's request.
+- **Roles:** "Content Creator" was added alongside aspiring technologist, front-end developer, and community builder in the Hero role row and SEO metadata.
+- **Creative Work section removed:** it duplicated Events. The KiroVerse promo reel and event documentation links remain in Events and the story overlays. Remaining sections are numbered 01 Projects, 02 Leadership & community, 03 Events, 04 About & Toolkit, and 05 Contact.
+- **Cleanup pass:** the UGC campaign card no longer repeats a "Paid brand partnership" type line beside its badge; About no longer repeats education facts in the bio or the hero subline as a quote, and the certifications header no longer repeats the issuer list; story kickers no longer repeat the kind shown in the sticky header.
+- **Contact links:** the Hero keeps Email and Download CV only; the footer's Elsewhere list shows LinkedIn, GitHub, Facebook, Instagram, TikTok, and Download CV. The footer framework credit line was removed.
 
 ## Certifications and recognition
 

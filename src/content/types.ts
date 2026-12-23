@@ -71,7 +71,6 @@ export type CampaignFeature = {
   role: string
   badge: string
   tone: BadgeTone
-  type: string
   about: string
   quote: string
   whatDid: string[]
@@ -112,20 +111,6 @@ export type EventStub = {
   storySlug?: string
 }
 
-export type CreativeItem = {
-  id: string
-  index: string
-  category: string
-  title: string
-  platform?: string
-  /** Link text when a URL is present; falls back to platform, then "View" */
-  linkLabel?: string
-  url?: string
-  note?: string
-  /** Optional 16:9 thumbnail shown at the top of the tile */
-  thumbnail?: ImageAsset
-}
-
 export type ToolkitGroup = {
   label: string
   note?: string
@@ -157,7 +142,7 @@ export type StoryPartnerGroup = {
 export type Story = {
   slug: string
   kind: 'experience' | 'event'
-  /** Short uppercase label above the title, e.g. "Leadership & community · Web development" */
+  /** Short uppercase topic label above the title, e.g. "Web development" */
   kicker: string
   title: string
   dateLabel?: string

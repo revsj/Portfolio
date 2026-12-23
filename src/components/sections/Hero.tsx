@@ -99,22 +99,6 @@ export function Hero() {
                   <span aria-hidden>↗</span>
                 </a>
               </li>
-              {site.socials.map((social) =>
-                social.url ? (
-                  <li key={social.label}>
-                    <a
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border-b border-espresso/30 pb-0.5 transition-colors hover:border-espresso"
-                    >
-                      {social.label}
-                      <span aria-hidden>↗</span>
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  </li>
-                ) : null,
-              )}
               <li>
                 <a
                   href={site.cv}

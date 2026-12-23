@@ -12,7 +12,6 @@ export const campaignFeature: CampaignFeature = {
   role: 'Project Lead — UGC Campaign',
   badge: 'Campaign — Paid partnership',
   tone: 'sage',
-  type: 'Paid brand partnership',
   about:
     'e:Novators PH partnered with Hey Roomie on a campaign for Nescafé Ready-to-Drink, connecting the brand with student and tech communities through creator content and community engagement.',
   quote: 'I led the user-generated content (UGC) contest and pitched the concept “Code your break with Nescafé.”',
