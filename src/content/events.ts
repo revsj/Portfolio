@@ -1,3 +1,4 @@
+import { documentationLinks } from './documentation'
 import type { EventItem, EventStub } from './types'
 
 /** Featured events: dates, roles, and details from Revo's approved brief. */
@@ -14,6 +15,7 @@ export const featuredEvents: EventItem[] = [
       'Delivered live announcements, speaker introductions, transitions, and adlibs.',
       'Worked with the Programs team, speakers, judges, and volunteers to keep the program moving.',
     ],
+    links: documentationLinks['build-over-nights'],
     images: [
       {
         src: '/images/events/build-over-nights/01-open-arms.webp',
@@ -48,6 +50,7 @@ export const featuredEvents: EventItem[] = [
       'Day 2 speaker at AWS User Group e:Novators Philippines Buildspace 2.0, themed “Start-Up Launchpad: From Ideas to Impact.”',
       'Shared my journey from zero to e:Novassador, along with upcoming community activities, the roadmap, collaboration initiatives, and opportunities for students, builders, startups, and aspiring technopreneurs.',
     ],
+    links: documentationLinks['buildspace-2-0'],
     images: [
       {
         src: '/images/events/buildspace-2-0/01-speaker-poster.webp',
@@ -74,6 +77,7 @@ export const featuredEvents: EventItem[] = [
       'Ran hands-on product testing and evaluated usability, functionality, technical implementation, and AWS integrations.',
       'Gave feedback directly to founders. The featured startups belong to their founders — my role was judging and testing only.',
     ],
+    links: documentationLinks['novas-launchpad-2026'],
     images: [
       {
         src: '/images/events/novas-launchpad/01-title-screen.webp',
@@ -134,6 +138,7 @@ export const otherEvents: EventStub[] = [
     storySlug: 'aws-student-community-day',
     role: 'Participant · Content creator',
     note: 'Created event content and interviewed attendees',
+    links: documentationLinks['aws-student-community-day'],
     images: [
       {
         src: '/images/events/comday/01-auditorium.webp',
@@ -162,6 +167,7 @@ export const otherEvents: EventStub[] = [
     storySlug: 'agentic-football-cup',
     role: 'Participant',
     note: 'Team eNovabytes · explored Amazon Bedrock AgentCore; did not win',
+    links: documentationLinks['agentic-football-cup'],
     images: [
       {
         src: '/images/events/agentic-football-cup/01-poster.webp',
@@ -191,6 +197,7 @@ export const otherEvents: EventStub[] = [
     storySlug: 'founders-live-manila',
     role: 'Attendee',
     note: 'Startup showcase by Seekers Guild',
+    links: documentationLinks['founders-live-manila'],
     images: [
       {
         src: '/images/events/founders-live/01-on-stage.webp',

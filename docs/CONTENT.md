@@ -16,13 +16,12 @@ The approved source copy is kept in [`portfolio-brief.md`](portfolio-brief.md) (
 ```text
 public/
 ├─ favicon.svg
-├─ portrait.webp                         ← hero + first About portrait (4:5, from Profile/Main profile.jpg)
 ├─ cv/
 │  └─ revo-jalandoni-cv.pdf              ← CV download (hero + footer)
 ├─ og.png                                ← 1200×630 social share image (add later)
 └─ images/
    ├─ about/
-   │  └─ portrait-side.webp               ← second About portrait (4:5 crop)
+   │  └─ revo-portrait.webp              ← Hero Fig. 01 + About photo (from Profile/other2.jpg)
    ├─ certificates/                       ← one WebP per certificate (shown in the gallery + lightbox)
    │  ├─ nasa-galactic-problem-solver.webp
    │  ├─ aws-polar-ui-ux-fundamentals.webp
@@ -47,7 +46,13 @@ public/
    │  │  ├─ cover.webp
    │  │  ├─ 01-rental-form.webp
    │  │  └─ 02-admin-login.webp
-   │  └─ guessing-game/                   ← add cover + gallery when available
+   │  └─ guessing-game/
+   │     ├─ cover.webp                   ← "Guess The number." logo
+   │     ├─ 01-pick-name.webp
+   │     ├─ 02-level-1-win.webp
+   │     ├─ 03-leaderboard.webp
+   │     ├─ 04-badges.webp
+   │     └─ 05-pick-name-mobile.webp
    ├─ experience/
    │  ├─ nescafe-campaign/nescafe-campaign.webp
    │  ├─ boho-haven/, tfiore/, pahayagang/      ← website screenshots
@@ -70,7 +75,7 @@ Conventions:
 - Keep each image ideally **under 300–500 KB** (current set is WebP at quality 82, 22–160 KB each).
 - **Check photos before publishing:** crop out other people's names, phone numbers, emails, and addresses (for example, the Car Rental System customer table was left out for this reason). The main experience/event slideshows keep only selected photos. **Story galleries intentionally include every image from each topic's Assets folder** (all 137, per the approved brief) — some therefore show event badges, pitch slides, or screens with other people's names. Alt text describes them visually and does not transcribe contact details; review the story galleries if a name or slide should be removed later.
 - Every image needs an `alt` text string in the content file — that can't be guessed from the file itself.
-- Image assets accept optional `fit: 'contain'` (keeps posters/graphics fully visible inside the 16:10 frame) and `position` (CSS `object-position` for cover crops, e.g. `'72% 35%'`).
+- Image assets accept optional `fit: 'contain'` (keeps posters/graphics fully visible inside the 16:10 frame) and `position` (CSS `object-position` for cover crops, e.g. `'72% 35%'`). Project hover previews and galleries, slideshows, and story galleries all honor these.
 - **Slideshows** are manual only (no autoplay). `Slideshow` renders Prev/Next buttons, a counter, `←`/`→` keys on the focused carousel, and touch swipe; it falls back to a single figure for one image.
 - **Certificates** are shown as cards with a click-to-open lightbox. Keep one entry per real certificate (the duplicate Microsoft accessibility export was merged).
 - **Story galleries** use `public/images/stories/<set>/01.webp, 02.webp, …` (all WebP, ~10 MB total) and render in `StoryGallery`: centered editorial column, 2 columns ≥`sm`, 1 column on mobile, uniform 16:10 frames, centered captions, odd last image centered at the same column width, and click-to-enlarge lightbox (Esc, `←`/`→`, focus trap, backdrop click, focus returns to the photo).
@@ -81,24 +86,25 @@ Conventions:
 
 | I want to add… | Edit this file | Fields |
 |---|---|---|
-| Email, portrait, CV, social URLs, status pill, full name | `site.ts` | `email`, `portrait`, `cv`, `fullName`, `socials[].url`, `status` |
+| Email, portrait, CV, social URLs, full name | `site.ts` | `email`, `portrait`, `cv`, `fullName`, `socials[].url` |
 | Featured project details, links, images | `projects.ts` | `projects[]` → `contributions`, `contributionsNote`, `stackUsed`, `links`, `cover`, `gallery`, optional `features`, `achievement`, `competition` |
 | More projects strip (name, link, note) | `projects.ts` | `moreProjects[]` → `name`, `meta`, `note`, `url` |
 | Campaign copy, what I did, scope, skills, images | `experience.ts` | `campaignFeature` → `images[]` |
-| Roles, groups, bullets, live links, photos | `experience.ts` | `experienceGroups[]` → `label`, `note`, `items[]` (`period`, `role`, `org`, `context`, `badge`, `tone`, `points`, `note`, `links`, `images`) |
-| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `images[]`, `location`, `badge`, `tone`, `storySlug` |
-| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel`, `images[]` (adds a **Photos** toggle), `storySlug` |
+| Leadership & community roles, bullets, live links, photos | `experience.ts` | `experienceItems[]` → `period`, `role`, `org`, `context`, `badge`, `tone`, `points`, `note`, `links`, `images`, `storySlug` |
+| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `images[]`, `location`, `badge`, `tone`, `links`, `storySlug` |
+| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel`, `links`, `images[]` (adds a **Photos** toggle), `storySlug` |
+| Event & e:Novassador documentation links | `documentation.ts` | `documentationLinks.<slug-or-id>` → `{ label, url }[]` (shared by `experience.ts`, `events.ts`, and `stories.ts`) |
 | Story articles, credits, takeaways, links | `stories.ts` | `stories[]` → `slug`, `kind`, `kicker`, `title`, `dateLabel`, `role`, `venue`, `summary`, `paragraphs`, `takeaways`, `quote`, `featuredStartups`, `tags`, `partnerGroups`, `people`, `links`, `images` |
 | Story gallery alt text, captions, crops | `story-images.ts` | `storyGalleries.<set>` → entries `{ n, alt, caption?, fit?, position? }` (file becomes `NN.webp`) |
 | Creative tiles, quotes, video links, thumbnails | `creative.ts` | `creativeItems[]` → `url`, `linkLabel`, `platform`, `note`, `thumbnail`; `creativeQuote` |
-| Bio, portraits, values, toolkit groups, certifications | `about.ts` | `bio`, `aboutPortraits`, `values`, `education`, `toolkit`, `certifications` |
+| Bio, values, education, toolkit groups, certifications | `about.ts` | `bio`, `values`, `education`, `toolkit`, `certifications` |
 | Social share title/description | `index.html` + `site.ts` | add Open Graph/Twitter tags and `/og.png` |
 
 ### `site.ts` — basics
 
 ```ts
 email: 'revojalandoni5@gmail.com',
-portrait: '/portrait.webp',
+portrait: '/images/about/revo-portrait.webp',
 cv: '/cv/revo-jalandoni-cv.pdf',
 socials: [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/revo-jalandoni-768253287/' },
@@ -108,7 +114,8 @@ socials: [
 
 - Hero and footer both show Email, LinkedIn, GitHub, and a Download CV link.
 - A social row with an empty `url` shows "Link to be added"; with a URL it becomes an external link with a cursor label.
-- While `portrait` is empty, the hero and About show the typographic **RJ** placeholder frame; with `/portrait.webp` both switch to the real photo.
+- While `portrait` is empty, the hero and About show the typographic **RJ** placeholder frame; with the portrait path both render the same photo (`Portrait` crops it at `92% 50%` inside the 4:5 frame). The About section has no slideshow controls.
+- There is no availability/status pill in the Hero or footer; don't re-add one unless requested.
 - **No phone number is published on the page.** The CV PDF currently contains one — review/replace it before publishing if you'd rather keep it out of the PDF too.
 - **Location and local time are intentionally not shown** on the page (hero, mobile menu, footer). Don't re-add a location/time row; school, organization, and venue names stay as factual context.
 
@@ -132,14 +139,16 @@ socials: [
 
 - Empty `contributions`, `stackUsed`, `links`, and gallery each show their own dashed placeholder inside the open project sheet.
 - Once a `cover` exists, hovering a project row shows the real image in the preview card (instead of the Espresso typographic card).
+- Guessing Game uses the logo as `cover` and five supplied screenshots as its gallery. Use `position` to keep the mobile portrait screenshot's name form readable in the 16:10 frame.
 - `moreProjects` renders in the compact strip under the featured list; entries with a `url` show a **Visit ↗** link, otherwise a "Link to be added" placeholder.
 - Don't rename `slug` casually — slugs are `#work/<slug>` deep links (for example `#work/terrawindow`).
 
-### `experience.ts` — featured campaign + groups
+### `experience.ts` — featured campaign + Leadership & community
 
+- Section 02 is **Leadership & community** (nav label "Leadership", anchor remains `#experience`).
 - `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign).
-- `experienceGroups` holds three groups: **Web development**, **Leadership & community**, and **Earlier leadership**. Leadership & community includes the e:Novassador role, Nova's Launchpad QA Judge (with a "See event ↓" anchor to `#events`), the AWSUP host role, and the Cisco cadet entry.
-- An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds buttons; a `#...` link renders as an in-page anchor, anything else opens in a new tab.
+- `experienceItems` is one flat list ordered newest to oldest: e:Novassador, Nova's Launchpad QA Judge (with a "See event ↓" anchor to `#events`), the AWSUP host role, Boho Haven, the Cisco cadet entry, T'Fiore, Pahayagang Palanyag, Broadway Production, Technical Head, and Scimatech. There are no Web development / Earlier leadership subgroup headers.
+- An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds buttons; a `#...` link renders as an in-page anchor, anything else opens in a new tab. e:Novassador, AWSUP Host, and Nova's Launchpad QA Judge pull their documentation links from `documentation.ts`.
 - Adding `images[]` places a slideshow beside the entry (16:10, `fit: 'contain'` for posters/graphics).
 - `storySlug` (on `campaignFeature` and each item) adds the **Read the story** button that opens `#story/<slug>`. Keep it equal to the story's `slug` in `stories.ts`.
 - `badge` + `tone` (`official`, `neutral`, `sage`, `incoming`, `onDark`) control the badge style (`incoming` is currently unused but available for future roles).
@@ -175,13 +184,15 @@ export const otherEvents: EventStub[] = [
 ```
 
 - Featured event photos render as a slideshow beside the bullets (16:10; use `fit: 'contain'` for posters/graphics).
-- Adding `url` + `linkLabel` to an `otherEvents` entry adds an external link (KiroVerse is link-only). Adding `images[]` adds a **Photos (NN)** toggle that expands a slideshow inline under that row.
+- `links[]` adds external documentation buttons: a **Documentation** row of chips on featured events and a compact **Documentation** line on "Also in the room" rows. Those same links render in the matching story overlays. Shared URL groups live in `documentation.ts` so the Experience/Event/Story copies can't drift.
+- Adding `url` + `linkLabel` to an `otherEvents` entry adds an extra external link (KiroVerse is link-only). Adding `images[]` adds a **Photos (NN)** toggle that expands a slideshow inline under that row.
 - `storySlug` adds the story trigger: a **Read the story** button on featured events, and an inline **Read story** link on "Also in the room" rows (KiroVerse is text-only with a promo reel link).
+- The supplied Founders Live Facebook URL is the same post as Student Community Day; update `documentationLinks['founders-live-manila']` if a distinct post replaces it.
 - Keep captions free of other people's names and don't add metrics or dates that aren't verified.
 
 ### `stories.ts` + `story-images.ts` — story overlays
 
-- `stories` is ordered (11 Experience & Leadership stories, then 8 Event stories). The order drives the "Story NN / 19" counter and the Previous / Next story buttons; the list wraps around at both ends.
+- `stories` is ordered (11 Leadership & community stories, then 8 Event stories). The order drives the "Story NN / 19" counter and the Previous / Next story buttons; the list wraps around at both ends.
 - Required fields: `slug`, `kind` (`'experience' | 'event'`), `kicker`, `title`, `dateLabel`, `role`, `summary`, `paragraphs[]`, `images[]`. Optional: `venue`, `takeaways[]`, `quote` (`{ text, attribution? }`), `featuredStartups[]`, `tags[]`, `partnerGroups[]` (`{ label?, items[] }`), `people[]` (`{ name, role? }`), `links[]`.
 - `partnerGroups` and `people` render as the **With thanks to** credits block. Partner communities are listed in `partnerGroups`; approved individual names go in `people` with roles only when supplied. Do not add names that aren't approved.
 - `featuredStartups` renders a highlighted box with the disclaimer "These startups belong to their founders — my role was judging and testing only" (used by Nova's Launchpad stories).
@@ -211,7 +222,7 @@ export const otherEvents: EventStub[] = [
 
 ### `about.ts` — bio, toolkit, certifications
 
-- `aboutPortraits` holds the two portrait slides beside the bio (hero portrait + `images/about/portrait-side.webp`); the slideshow shows only the counter and arrows.
+- The single About photo comes from `site.portrait` via `<Portrait />` (the same image as Hero Fig. 01); there is no About slideshow or counter bar.
 - `toolkit` groups render in a 3-column grid with distinct square markers: Used in completed projects, Workshop exposure, Working knowledge, In training, Working style, Community & creative.
 - `certifications` renders the **Certifications & recognition** gallery below the toolkit, grouped by issuer: NASA Space Apps Challenge, AWS Learning Club Polar, AWS User Group e:Novators Philippines (4), Cisco Networking Academy, and Microsoft Learn (11). Each item is `{ title, date?, image }` — the 16:10 thumbnail opens the lightbox, which uses the same image at full size plus the issuer, title, and date. Keep dates only when verified from the certificate itself.
 
@@ -219,11 +230,11 @@ export const otherEvents: EventStub[] = [
 
 ## 3. Still-pending checklist
 
-- [ ] **Guessing Game 3.0:** cover + 2–3 screenshots for the gallery (the live app currently shows a player-session error in headless captures, so it has no images yet).
+- [ ] **Guessing Game screenshots:** the 6 supplied images are in use (logo cover + 5 gallery screenshots); review the visible browser/phone chrome, taskbar, localhost URL, and leaderboard usernames if any should be cropped or swapped later.
 - [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used (currently "Stack — to be confirmed"); optional repo/Devpost links.
 - [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
 - [ ] **Creative tiles 02–04:** post/video URLs and optional thumbnails; confirm a Facebook or LinkedIn link for the KiroVerse reel if preferred.
-- [ ] **"Also in the room":** exact dates for AWS Student Community Day Mega Manila 2026 and Founders Live in Manila (both currently labeled 2026; the Agentic Football Cup is June 12, 2026 from its poster); any per-event video documentation links.
+- [ ] **"Also in the room":** exact dates for AWS Student Community Day Mega Manila 2026 and Founders Live in Manila (both currently labeled 2026; the Agentic Football Cup is June 12, 2026 from its poster); a distinct Founders Live Facebook post if the supplied ComDay URL wasn't intended; add any further per-event documentation links to `documentation.ts`.
 - [ ] **Story galleries:** all 137 images from the Assets folders are included by design (including badges and pitch slides). Review `#story/enovassador`, `#story/nova-launchpad-qa`, `#story/aws-student-community-day`, `#story/founders-live-manila`, and the other galleries if any visible name should be blurred or removed later; alt text stays descriptive and never transcribes contact details.
 - [ ] **Story text-only entries:** add photos to `cisco-cadet` and `kirovers-workshop` if assets become available (currently rendered without a gallery section).
 - [ ] **CV:** the current `public/cv/revo-jalandoni-cv.pdf` includes a phone number — replace with a phone-free version if desired.

@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
-import { about, aboutPortraits, certifications, toolkit } from '../../content/about'
+import { about, certifications, toolkit } from '../../content/about'
 import { site } from '../../content/site'
 import { cn } from '../../lib/cn'
 import { Section } from '../layout/Section'
 import { CertificateGallery } from '../ui/CertificateGallery'
-import { Slideshow } from '../ui/Slideshow'
+import { Portrait } from '../ui/Portrait'
 
 const GROUP_MARKERS = [
   'bg-sage', // used in completed projects
@@ -26,12 +26,7 @@ export function About() {
       <div className="grid grid-cols-12 gap-x-gutter gap-y-12">
         <div className="col-span-12 lg:col-span-5" data-reveal>
           <div className="relative max-w-md">
-            <Slideshow
-              images={aboutPortraits}
-              label="Portraits of Revo Jalandoni"
-              aspect="portrait"
-              minimal
-            />
+            <Portrait />
             <p className="mt-4 flex items-center justify-end gap-2 font-hand text-[1.3rem] leading-none text-espresso">
               consistency over intensity
               <svg

@@ -64,13 +64,6 @@ export type ExperienceItem = {
   storySlug?: string
 }
 
-export type ExperienceGroup = {
-  id: string
-  label: string
-  note?: string
-  items: ExperienceItem[]
-}
-
 export type CampaignFeature = {
   id: string
   period: string
@@ -97,6 +90,8 @@ export type EventItem = {
   badge?: string
   tone?: BadgeTone
   points: string[]
+  /** External documentation links (posts, reels, videos) */
+  links?: ProjectLink[]
   images?: ImageAsset[]
   /** Opens the full story overlay at `#story/<slug>` */
   storySlug?: string
@@ -109,6 +104,8 @@ export type EventStub = {
   note?: string
   url?: string
   linkLabel?: string
+  /** External documentation links (posts, reels, videos) */
+  links?: ProjectLink[]
   /** Optional photo set — expands inline as a slideshow */
   images?: ImageAsset[]
   /** Opens the full story overlay at `#story/<slug>` */
@@ -160,7 +157,7 @@ export type StoryPartnerGroup = {
 export type Story = {
   slug: string
   kind: 'experience' | 'event'
-  /** Short uppercase label above the title, e.g. "Experience · Web development" */
+  /** Short uppercase label above the title, e.g. "Leadership & community · Web development" */
   kicker: string
   title: string
   dateLabel?: string

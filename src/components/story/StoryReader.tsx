@@ -127,7 +127,10 @@ function StoryOverlay({
               <span className="tabular-nums">
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
-              <span className="hidden text-muted sm:inline"> — {story.kind}</span>
+              <span className="hidden text-muted sm:inline">
+                {' '}
+                — {story.kind === 'experience' ? 'Leadership & community' : 'Event'}
+              </span>
             </p>
             <button
               ref={closeRef}

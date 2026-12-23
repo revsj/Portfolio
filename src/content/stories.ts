@@ -1,8 +1,9 @@
+import { documentationLinks } from './documentation'
 import { storyGalleries } from './story-images'
 import type { ImageAsset, Story } from './types'
 
 /**
- * Long-form stories behind each Experience & Leadership entry and each Event.
+ * Long-form stories behind each Leadership & community entry and each Event.
  * Facts and quotes come from Revo's approved brief; names are limited to the
  * approved list. Shared source photo sets feed their experience and event stories.
  */
@@ -46,11 +47,11 @@ const tfioreImages: ImageAsset[] = [
 ]
 
 export const stories: Story[] = [
-  // ───────────────────────── Experience & Leadership ─────────────────────────
+  // ───────────────────────── Leadership & community ─────────────────────────
   {
     slug: 'nescafe-campaign',
     kind: 'experience',
-    kicker: 'Experience · Campaign leadership',
+    kicker: 'Leadership & community · Campaign leadership',
     title: 'NESCAFÉ × Hey Roomie UGC Campaign',
     dateLabel: 'November – December 2026',
     role: 'Project Lead — UGC Campaign',
@@ -78,7 +79,7 @@ export const stories: Story[] = [
   {
     slug: 'boho-haven',
     kind: 'experience',
-    kicker: 'Experience · Web development',
+    kicker: 'Leadership & community · Web development',
     title: 'Boho Haven',
     dateLabel: 'Aug – Nov 2026',
     role: 'Web Developer',
@@ -97,7 +98,7 @@ export const stories: Story[] = [
   {
     slug: 'tfiore',
     kind: 'experience',
-    kicker: 'Experience · Web development',
+    kicker: 'Leadership & community · Web development',
     title: 'T’Fiore Bouquet Business',
     dateLabel: 'May – Jun 2025',
     role: 'Web Developer',
@@ -116,7 +117,7 @@ export const stories: Story[] = [
   {
     slug: 'pahayagang-palanyag',
     kind: 'experience',
-    kicker: 'Experience · Web development',
+    kicker: 'Leadership & community · Web development',
     title: 'Pahayagang Palanyag',
     dateLabel: 'Apr – Jun 2025',
     role: 'Web Developer',
@@ -135,7 +136,7 @@ export const stories: Story[] = [
   {
     slug: 'enovassador',
     kind: 'experience',
-    kicker: 'Experience · Leadership & community',
+    kicker: 'Leadership & community · Ambassador',
     title: 'e:Novassador: Build & Connect',
     dateLabel: 'May 2026 – Dec 2026',
     role: 'e:Novassador (Ambassador)',
@@ -173,12 +174,13 @@ export const stories: Story[] = [
       { name: 'John Constantine Acuesta', role: 'Fellow e:Novassador' },
       { name: 'Vince Anjo Villar', role: 'Fellow e:Novassador' },
     ],
+    links: documentationLinks.enovassador,
     images: storyGalleries.enovassador,
   },
   {
     slug: 'nova-launchpad-qa',
     kind: 'experience',
-    kicker: 'Experience · Judging',
+    kicker: 'Leadership & community · Judging',
     title: 'QA Judge, Nova’s Launchpad 2026',
     dateLabel: 'Nov 29, 2026',
     role: 'QA Judge — e:Novassadors’ Choice Award',
@@ -207,12 +209,13 @@ export const stories: Story[] = [
       { name: 'Alvin Dellomas', role: 'Judge, e:Novassadors’ Choice Award' },
       { name: 'Gene', role: 'FWDP community' },
     ],
+    links: documentationLinks['nova-launchpad-qa'],
     images: storyGalleries['qa-tester'],
   },
   {
     slug: 'awsup-host',
     kind: 'experience',
-    kicker: 'Experience · Hosting',
+    kicker: 'Leadership & community · Hosting',
     title: 'AWS Build Over Nights — Host',
     dateLabel: 'Oct 3–4, 2026',
     role: 'Host',
@@ -236,12 +239,13 @@ export const stories: Story[] = [
       { name: 'Amiel Riche Guteza', role: 'Co-host' },
       { name: 'Vince Joshua Gaurano', role: 'Co-host' },
     ],
+    links: documentationLinks['awsup-host'],
     images: storyGalleries.hosting,
   },
   {
     slug: 'cisco-cadet',
     kind: 'experience',
-    kicker: 'Experience · Enterprise networking',
+    kicker: 'Leadership & community · Enterprise networking',
     title: 'Cisco NetConnect / CNCP — Enterprise Networking Cadet',
     dateLabel: '2026',
     role: 'Enterprise Networking Cadet',
@@ -258,7 +262,7 @@ export const stories: Story[] = [
   {
     slug: 'scimatech',
     kind: 'experience',
-    kicker: 'Experience · Leadership',
+    kicker: 'Leadership & community · Leadership',
     title: 'Scimatech — Best Booth with A³nnovators',
     dateLabel: 'Sep 2024',
     role: 'President, A³nnovators',
@@ -278,7 +282,7 @@ export const stories: Story[] = [
   {
     slug: 'technical-head',
     kind: 'experience',
-    kicker: 'Experience · Technical direction',
+    kicker: 'Leadership & community · Technical direction',
     title: 'Technical Head — Room Play-Based Performance',
     dateLabel: 'Nov 2024',
     role: 'Head Director of Technicals',
@@ -294,7 +298,7 @@ export const stories: Story[] = [
   {
     slug: 'broadway-production',
     kind: 'experience',
-    kicker: 'Experience · Technical direction',
+    kicker: 'Leadership & community · Technical direction',
     title: 'Broadway Production — BLOCK 1 STEM AM',
     dateLabel: 'Dec 2024 – Feb 2025',
     role: 'Director of the Technicals Team',
@@ -338,6 +342,7 @@ export const stories: Story[] = [
       { name: 'Amiel Riche Guteza', role: 'Co-host' },
       { name: 'Vince Joshua Gaurano', role: 'Co-host' },
     ],
+    links: documentationLinks['awsup-host'],
     images: storyGalleries.hosting,
   },
   {
@@ -370,6 +375,7 @@ export const stories: Story[] = [
       { name: 'Kristina Diane Aviles' },
       { name: 'John Ray Cacananta' },
     ],
+    links: documentationLinks['buildspace-2-0'],
     images: storyGalleries.speaker,
   },
   {
@@ -404,6 +410,7 @@ export const stories: Story[] = [
       { name: 'Alvin Dellomas', role: 'Judge, e:Novassadors’ Choice Award' },
       { name: 'Gene', role: 'FWDP community' },
     ],
+    links: documentationLinks['nova-launchpad-qa'],
     images: storyGalleries['qa-tester'],
   },
   {
@@ -516,6 +523,7 @@ export const stories: Story[] = [
       { name: 'Isaeus Guiang' },
       { name: 'Marvin Barrios', role: 'Mentor' },
     ],
+    links: documentationLinks['aws-student-community-day'],
     images: storyGalleries.comday,
   },
   {
@@ -548,6 +556,7 @@ export const stories: Story[] = [
       { name: 'Isaeus Guiang', role: 'Builder' },
       { name: 'Mark Achiles Flores Jr.', role: 'Builder' },
     ],
+    links: documentationLinks['agentic-football-cup'],
     images: storyGalleries.agentic,
   },
   {
@@ -588,6 +597,7 @@ export const stories: Story[] = [
       { name: 'Rieselle Saure', role: 'FWDP community' },
       { name: 'Caryl Atienza' },
     ],
+    links: documentationLinks['founders-live-manila'],
     images: storyGalleries.founders,
   },
 ]

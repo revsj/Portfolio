@@ -107,11 +107,6 @@ export function Contact() {
                 </li>
               ) : null}
             </ul>
-
-            <p className="mt-6 flex items-center gap-2.5 font-mono text-[10.5px] tracking-[0.14em] text-sand uppercase">
-              <span aria-hidden className="size-1.5 animate-pulse bg-sage motion-reduce:animate-none" />
-              {site.status}
-            </p>
           </div>
         </div>
 

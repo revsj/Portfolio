@@ -11,10 +11,11 @@ export function Portrait({ className }: { className?: string }) {
     return (
       <img
         src={site.portrait}
-        alt="Revo Jalandoni smiling while speaking into a microphone and holding up a sheet of paper during an event program."
-        width={754}
-        height={942}
+        alt="Revo Jalandoni in a dark button-down shirt and tie with his arms crossed, looking to the side against brown acoustic wall panels."
+        width={1280}
+        height={853}
         className={cn('aspect-[4/5] w-full border border-espresso object-cover', className)}
+        style={{ objectPosition: '92% 50%' }}
       />
     )
   }

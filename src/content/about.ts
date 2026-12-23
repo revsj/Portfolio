@@ -1,4 +1,4 @@
-import type { CertificationGroup, ImageAsset, ToolkitGroup } from './types'
+import type { CertificationGroup, ToolkitGroup } from './types'
 
 export const about = {
   bio: [
@@ -14,19 +14,6 @@ export const about = {
   philosophy:
     "Document the things you love. Share what you learn. Start before you're ready, experiment, and let your experiences tell your story.",
 } as const
-
-/** Portraits shown as a two-slide gallery beside the bio. */
-export const aboutPortraits: ImageAsset[] = [
-  {
-    src: '/portrait.webp',
-    alt: 'Revo Jalandoni smiling while speaking into a microphone and holding up a sheet of paper during an event program.',
-  },
-  {
-    src: '/images/about/portrait-side.webp',
-    alt: 'Revo Jalandoni in a dark button-down shirt and tie with his arms crossed, looking to the side against brown acoustic wall panels.',
-    position: '72% 35%',
-  },
-]
 
 /**
  * Technologies are grouped honestly by level of exposure, from completed

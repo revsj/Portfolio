@@ -58,21 +58,14 @@ export function Hero() {
               {site.hero.subline}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-              <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] font-medium tracking-[0.14em] text-espresso uppercase">
-                {site.roles.map((role, i) => (
-                  <li key={role} className="flex items-center gap-3">
-                    {i > 0 ? <span aria-hidden className="size-1.5 bg-caramel" /> : null}
-                    {role}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="inline-flex items-center gap-2.5 border border-espresso/25 bg-cream/70 px-3 py-2 font-mono text-[10.5px] leading-none font-medium tracking-[0.14em] text-espresso uppercase">
-                <span aria-hidden className="size-1.5 animate-pulse bg-sage motion-reduce:animate-none" />
-                {site.status}
-              </p>
-            </div>
+            <ul className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] font-medium tracking-[0.14em] text-espresso uppercase">
+              {site.roles.map((role, i) => (
+                <li key={role} className="flex items-center gap-3">
+                  {i > 0 ? <span aria-hidden className="size-1.5 bg-caramel" /> : null}
+                  {role}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a

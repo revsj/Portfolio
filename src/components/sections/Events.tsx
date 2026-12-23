@@ -84,6 +84,31 @@ export function Events() {
                 <StoryLink slug={event.storySlug} />
               </div>
             ) : null}
+
+            {event.links && event.links.length > 0 ? (
+              <div className="mt-5">
+                <p className="font-mono text-[10px] font-medium tracking-[0.14em] text-muted uppercase">
+                  Documentation
+                </p>
+                <ul className="mt-2.5 flex flex-wrap gap-2">
+                  {event.links.map((link) => (
+                    <li key={link.url}>
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor-label="Visit"
+                        className="inline-flex items-center gap-2 border border-espresso bg-cream px-3 py-2 font-mono text-[10.5px] leading-none font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:bg-espresso hover:text-cream"
+                      >
+                        {link.label}
+                        <span aria-hidden>↗</span>
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -166,6 +191,31 @@ export function Events() {
                     </span>
                   ) : null}
                 </div>
+
+                {event.links && event.links.length > 0 ? (
+                  <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-2 pl-7 sm:pl-0">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
+                      Documentation
+                    </span>
+                    <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                      {event.links.map((link) => (
+                        <li key={link.url}>
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor-label="Visit"
+                            className="inline-flex items-center gap-1.5 border-b border-espresso/40 pb-0.5 font-mono text-[10.5px] leading-none font-medium tracking-[0.12em] text-espresso uppercase transition-colors hover:border-caramel hover:text-caramel"
+                          >
+                            {link.label}
+                            <span aria-hidden>↗</span>
+                            <span className="sr-only">(opens in a new tab)</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 {hasPhotos && isOpen && event.images ? (
                   <div id={panelId} className="sheet-in mt-4 max-w-xl pl-7 sm:pl-0">

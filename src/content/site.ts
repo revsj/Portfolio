@@ -18,9 +18,8 @@ export const site = {
     subline: 'Creating opportunities that help people move forward.',
   },
   motto: ['Show up', 'Build things', 'Bring people together', 'Keep growing'],
-  status: 'Open to collaborations',
   email: 'revojalandoni5@gmail.com',
-  portrait: '/portrait.webp',
+  portrait: '/images/about/revo-portrait.webp',
   cv: '/cv/revo-jalandoni-cv.pdf',
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/revo-jalandoni-768253287/' },
@@ -35,7 +34,7 @@ export const site = {
 
 export const NAV_ITEMS = [
   { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: 'Leadership' },
   { id: 'events', label: 'Events' },
   { id: 'creative', label: 'Creative' },
   { id: 'about', label: 'About' },

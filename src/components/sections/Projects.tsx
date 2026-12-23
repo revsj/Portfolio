@@ -28,7 +28,15 @@ function PreviewContent({ project }: { project: Project }) {
   if (project.cover) {
     return (
       <div className="flex size-full flex-col">
-        <img src={project.cover.src} alt="" className="min-h-0 w-full flex-1 object-cover" />
+        <img
+          src={project.cover.src}
+          alt=""
+          className={cn(
+            'min-h-0 w-full flex-1',
+            project.cover.fit === 'contain' ? 'object-contain' : 'object-cover',
+          )}
+          style={project.cover.position ? { objectPosition: project.cover.position } : undefined}
+        />
         <div className="flex items-center justify-between gap-3 border-t border-espresso/15 bg-cream px-3 py-2.5 font-mono text-[10px] font-medium tracking-[0.14em] text-espresso uppercase">
           <span>
             {project.index} — {project.name}
@@ -236,7 +244,11 @@ function ProjectSheet({
                       src={image.src}
                       alt={image.alt}
                       loading="lazy"
-                      className="aspect-[16/10] w-full border border-espresso/15 bg-cream object-cover"
+                      className={cn(
+                        'aspect-[16/10] w-full border border-espresso/15 bg-cream',
+                        image.fit === 'contain' ? 'object-contain' : 'object-cover',
+                      )}
+                      style={image.position ? { objectPosition: image.position } : undefined}
                     />
                     {image.caption ? (
                       <figcaption className="mt-2 font-mono text-[10.5px] tracking-[0.12em] text-muted uppercase">

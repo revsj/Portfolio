@@ -68,7 +68,39 @@ export const projects: Project[] = [
     ],
     stackUsed: ['React', 'Vite', 'Tailwind CSS', 'Supabase', 'Vercel'],
     links: [{ label: 'Live app', url: 'https://guessing-game-kappa-orcin.vercel.app/' }],
-    gallery: [],
+    cover: {
+      src: '/images/projects/guessing-game/cover.webp',
+      alt: 'Guessing Game 3.0 logo — a yellow cartoon character with a question mark beside the words “Guess The number.” on a dark background.',
+    },
+    gallery: [
+      {
+        src: '/images/projects/guessing-game/01-pick-name.webp',
+        alt: 'Guessing Game name-entry screen — a dark page headed “Pick a name” with a username field, helper text, and a yellow “Save name” button.',
+        caption: 'Pick a name',
+      },
+      {
+        src: '/images/projects/guessing-game/02-level-1-win.webp',
+        alt: 'Guessing Game win screen — Level 1 with the number 30 displayed above “Near perfect. You got it in 4 guesses.”, new badges listed, and Next level and Play again buttons.',
+        caption: 'Level 1 cleared — near perfect',
+      },
+      {
+        src: '/images/projects/guessing-game/03-leaderboard.webp',
+        alt: 'Guessing Game leaderboard — Level 1 selected beside Level 2 and Level 3 tabs, with a ranked list of players, guess counts, and dates.',
+        caption: 'Leaderboard',
+        position: '50% 45%',
+      },
+      {
+        src: '/images/projects/guessing-game/04-badges.webp',
+        alt: 'Guessing Game badges screen — First win and Top 10 marked Earned, with Sharp, Near perfect, Lucky guess, Hard mode cleared, and All levels cleared marked Locked.',
+        caption: 'Badges — earned and locked',
+      },
+      {
+        src: '/images/projects/guessing-game/05-pick-name-mobile.webp',
+        alt: 'Mobile layout of the Guessing Game name-entry screen with a “Pick a name” form, username field, helper text, and a yellow “Save name” button.',
+        caption: 'Mobile name entry',
+        position: '50% 52%',
+      },
+    ],
   },
   {
     slug: 'boho-haven',
