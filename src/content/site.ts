@@ -8,18 +8,26 @@ export const site = {
   name: 'Revo Jalandoni',
   fullName: 'Revo Marcial Jalandoni',
   wordmark: 'Revo Jalandoni',
-  role: 'Aspiring technologist, front-end developer, community builder & content creator',
   roles: ['Aspiring technologist', 'Front-end developer', 'Community builder', 'Content Creator'],
-  positioning:
-    'Building with technology, growing through community, and creating opportunities that help people move forward.',
   hero: {
-    lines: ['Building with', 'technology,', 'growing through'],
-    accentWord: 'community',
     subline: 'Creating opportunities that help people move forward.',
   },
   motto: ['Show up', 'Build things', 'Bring people together', 'Keep growing'],
   email: 'revojalandoni5@gmail.com',
-  portrait: '/images/about/revo-portrait.webp',
+  portrait: {
+    src: '/images/about/revo-portrait.webp',
+    alt: 'Revo Jalandoni in a dark button-down shirt and tie with his arms crossed, looking to the side against brown acoustic wall panels.',
+    width: 1280,
+    height: 853,
+    position: '92% 50%',
+  },
+  aboutPortrait: {
+    src: '/images/about/revo-about-portrait.webp',
+    alt: 'Revo Jalandoni smiling in a dark button-down shirt and tie, holding a microphone and raising a sheet of paper while speaking in front of a glass door with blinds.',
+    width: 640,
+    height: 800,
+    position: '50% 50%',
+  },
   cv: '/cv/revo-jalandoni-cv.pdf',
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/revo-jalandoni-768253287/' },
@@ -32,12 +40,12 @@ export const site = {
     title:
       'Revo Jalandoni — Aspiring technologist, front-end developer, community builder & content creator',
     description:
-      'Portfolio of Revo Marcial Jalandoni — BSIT student, front-end developer, content creator, and community builder. Projects, leadership, and events.',
+      'Explore Revo Marcial Jalandoni’s web projects, community leadership, events, and work as a BSIT student.',
   },
 } as const
 
 export const NAV_ITEMS = [
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Projects' },
   { id: 'experience', label: 'Leadership' },
   { id: 'events', label: 'Events' },
   { id: 'about', label: 'About' },

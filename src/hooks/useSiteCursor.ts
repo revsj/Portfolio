@@ -10,9 +10,8 @@ type CaretDocument = Document & {
   caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node } | null
 }
 
-/** True when (x, y) sits on a selectable text node or a text input. */
+/** True when (x, y) sits on a selectable text node. */
 function isOverText(x: number, y: number, el: Element): boolean {
-  if (el.closest(TEXT_INPUT_SELECTOR)) return true
   if (getComputedStyle(el).userSelect === 'none') return false
 
   const doc = document as CaretDocument
@@ -40,8 +39,8 @@ function isOverText(x: number, y: number, el: Element): boolean {
 /**
  * shahimim-style custom cursor:
  * a 14px square that follows the pointer, grows on interactive elements,
- * types a label beside it, flips colour over `[data-cursor-invert]` areas
- * and steps aside for the native I-beam over selectable text.
+ * types a label beside it, flips colour over `[data-cursor-invert]` areas,
+ * and becomes an orange caret over selectable text.
  *
  * Disabled on touch / coarse pointers and under `prefers-reduced-motion: reduce`.
  * Labels come from `data-cursor-label="…"` (auto: external links → "Visit", mailto → "Email").
@@ -66,6 +65,7 @@ export function useSiteCursor() {
     let pressed = false
     let hover = false
     let textMode = false
+    let nativeMode = false
     let pill = false
     let invert = false
     let targetText = ''
@@ -75,10 +75,12 @@ export function useSiteCursor() {
     let rafLabel = 0
 
     const apply = () => {
-      wrapper.dataset.visible = enabled && inside && moved && !textMode ? 'true' : 'false'
+      wrapper.dataset.visible = enabled && inside && moved && !nativeMode ? 'true' : 'false'
       wrapper.dataset.pressed = pressed ? 'true' : 'false'
       wrapper.dataset.invert = invert ? 'true' : 'false'
       wrapper.dataset.pill = pill ? 'true' : 'false'
+      wrapper.dataset.text = textMode ? 'true' : 'false'
+      wrapper.dataset.native = nativeMode ? 'true' : 'false'
       wrapper.style.setProperty('--sc-size', `${pill ? 0 : hover ? 22 : 14}px`)
     }
 
@@ -131,7 +133,6 @@ export function useSiteCursor() {
     const setTextMode = (next: boolean) => {
       if (next === textMode) return
       textMode = next
-      root.classList.toggle('cursor-text', enabled && textMode)
       apply()
     }
 
@@ -143,14 +144,21 @@ export function useSiteCursor() {
 
       const el = document.elementFromPoint(px, py)
       if (!el) {
+        nativeMode = false
         setTextMode(false)
         return
       }
 
       invert = Boolean(el.closest('[data-cursor-invert]'))
+      nativeMode = Boolean(el.closest(TEXT_INPUT_SELECTOR))
       const interactive = el.closest(INTERACTIVE_SELECTOR)
 
-      if (interactive) {
+      if (nativeMode) {
+        hover = false
+        pill = false
+        animateLabel('')
+        setTextMode(false)
+      } else if (interactive) {
         hover = true
         const resolved = resolveLabel(interactive)
         pill = resolved.pill
@@ -217,7 +225,7 @@ export function useSiteCursor() {
         hover = false
         pill = false
         textMode = false
-        root.classList.remove('cursor-text')
+        nativeMode = false
         cancelAnimationFrame(rafLabel)
         targetText = ''
         label.textContent = ''
@@ -249,7 +257,7 @@ export function useSiteCursor() {
       document.removeEventListener('mouseleave', onLeave)
       document.removeEventListener('mouseenter', onEnter)
       window.removeEventListener('blur', onPointerUp)
-      root.classList.remove('has-custom-cursor', 'cursor-text')
+      root.classList.remove('has-custom-cursor')
     }
   }, [])
 

@@ -73,8 +73,8 @@ export const featuredEvents: EventItem[] = [
     badge: 'QA Judge',
     tone: 'sage',
     points: [
-      "QA Judge for the e:Novassadors' Choice Award as part of a three-member judging panel.",
-      'Ran hands-on product testing and evaluated usability, functionality, technical implementation, and AWS integrations.',
+      "QA Judge on the three-member panel for the e:Novassadors' Choice Award.",
+      'Tested products hands-on, evaluating usability, functionality, technical implementation, and AWS integrations.',
       'Gave feedback directly to founders. The featured startups belong to their founders — my role was judging and testing only.',
     ],
     links: documentationLinks['novas-launchpad-2026'],

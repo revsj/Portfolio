@@ -121,12 +121,12 @@ function Lightbox({
           </button>
         </div>
 
-        <div className="mt-5 flex min-h-0 flex-1 items-center justify-center border border-cream/20 bg-cream/5 p-2 md:p-4">
+        <div className="mt-5 flex min-h-0 flex-1 items-center justify-center overflow-hidden border border-cream/20 bg-cream/5 p-2 md:p-4">
           <img
             key={item.cert.image.src}
             src={item.cert.image.src}
             alt={item.cert.image.alt}
-            className="max-h-[58svh] w-auto max-w-full object-contain md:max-h-[64svh]"
+            className="depth-card max-h-[58svh] w-auto max-w-full object-contain md:max-h-[64svh]"
           />
         </div>
 
@@ -240,7 +240,7 @@ export function CertificateGallery({ groups }: { groups: CertificationGroup[] })
                             alt=""
                             loading="lazy"
                             decoding="async"
-                            className="aspect-[16/10] w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                            className="depth-card aspect-[16/10] w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
                           />
                         </span>
                         <span className="mt-2.5 block text-[0.92rem] leading-snug text-charcoal underline-offset-4 group-hover:underline">

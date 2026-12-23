@@ -113,28 +113,19 @@ function StoryLightbox({
           </button>
         </div>
 
-        <div className="mt-5 flex min-h-0 flex-1 items-center justify-center border border-cream/20 bg-cream/5 p-2 md:p-4">
+        <div className="mt-5 flex min-h-0 flex-1 items-center justify-center overflow-hidden border border-cream/20 bg-cream/5 p-2 md:p-4">
           <img
             key={image.src}
             src={image.src}
             alt={image.alt}
-            className="max-h-[58svh] w-auto max-w-full object-contain md:max-h-[64svh]"
+            className="depth-card max-h-[58svh] w-auto max-w-full object-contain md:max-h-[64svh]"
           />
         </div>
 
         <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-          <div className="min-w-0 flex-1 basis-60">
-            <p className="font-mono text-[10px] leading-none tracking-[0.14em] text-sand uppercase">
-              {storyTitle}
-            </p>
-            <h3
-              id={titleId}
-              className="mt-2 font-display text-xl leading-tight font-semibold tracking-[-0.015em] text-cream md:text-2xl"
-            >
-              {image.caption ?? `Photo ${String(index + 1).padStart(2, '0')}`}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-sand">{image.alt}</p>
-          </div>
+          <h3 id={titleId} className="sr-only">
+            Photo {index + 1} of {total}
+          </h3>
 
           {total > 1 ? (
             <div className="flex items-center gap-2.5">
@@ -171,7 +162,7 @@ function StoryLightbox({
 
 /**
  * Centered editorial photo grid: 2 columns on ≥sm, 1 column on mobile,
- * uniform 16:10 frames, centered captions, and an odd last photo centered
+ * uniform 16:10 frames with no visible captions, and an odd last photo centered
  * at the same column width. Clicking any photo opens the full-size viewer.
  */
 export function StoryGallery({ images, storyTitle }: { images: ImageAsset[]; storyTitle: string }) {
@@ -204,7 +195,7 @@ export function StoryGallery({ images, storyTitle }: { images: ImageAsset[]; sto
                     triggerRef.current = event.currentTarget
                     setOpenIndex(i)
                   }}
-                  aria-label={`Enlarge photo ${i + 1} of ${total}: ${image.caption ?? image.alt}`}
+                  aria-label={`Enlarge photo ${i + 1} of ${total}`}
                   data-cursor-label="Enlarge"
                   data-cursor="pill"
                   className="group relative block w-full overflow-hidden border border-espresso/15 bg-sand"
@@ -216,7 +207,7 @@ export function StoryGallery({ images, storyTitle }: { images: ImageAsset[]; sto
                       loading="lazy"
                       decoding="async"
                       className={cn(
-                        'size-full transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none',
+                        'depth-card size-full transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none',
                         image.fit === 'contain' ? 'object-contain' : 'object-cover',
                       )}
                       style={image.position ? { objectPosition: image.position } : undefined}
@@ -229,11 +220,6 @@ export function StoryGallery({ images, storyTitle }: { images: ImageAsset[]; sto
                     Enlarge ↗
                   </span>
                 </button>
-                {image.caption ? (
-                  <figcaption className="mt-2.5 px-2 text-center font-mono text-[10.5px] leading-relaxed tracking-[0.12em] text-muted uppercase">
-                    {image.caption}
-                  </figcaption>
-                ) : null}
               </figure>
             </li>
           )

@@ -1,5 +1,5 @@
 import { site } from '../../content/site'
-import { Container } from '../layout/Section'
+import { Container, CutDivider } from '../layout/Section'
 
 export function Contact() {
   return (
@@ -19,8 +19,8 @@ export function Contact() {
             </h3>
 
             <p className="mt-7 max-w-lg text-lg leading-relaxed text-cream/85">
-              Whether it&rsquo;s a project, a community initiative, or a conversation about
-              technology — my inbox is open.
+              For a project, community initiative, or conversation about technology, my inbox is
+              open.
             </p>
 
             <div className="mt-9">
@@ -133,21 +133,21 @@ export function Contact() {
 
 function SectionHeading() {
   return (
-    <div className="flex items-baseline justify-between gap-6 border-t border-cream/30 pt-4">
-      <h2
-        id="contact-heading"
-        className="font-mono text-label font-medium tracking-[0.16em] text-cream uppercase"
-      >
-        <span aria-hidden className="mr-2 inline-block size-1.5 -translate-y-px bg-sage" />
-        05
-        <span aria-hidden className="mx-2 text-cream/50">
-          /
-        </span>
-        Contact
-      </h2>
-      <p className="hidden font-mono text-label tracking-[0.14em] text-sand uppercase sm:block">
-        Let&rsquo;s connect
-      </p>
-    </div>
+    <>
+      <CutDivider />
+      <div className="flex items-baseline justify-between gap-6 pt-1">
+        <h2
+          id="contact-heading"
+          className="font-mono text-label font-medium tracking-[0.16em] text-cream uppercase"
+        >
+          <span aria-hidden className="mr-2 inline-block size-1.5 -translate-y-px bg-sage" />
+          05
+          <span aria-hidden className="mx-2 text-cream/50">
+            /
+          </span>
+          Contact
+        </h2>
+      </div>
+    </>
   )
 }

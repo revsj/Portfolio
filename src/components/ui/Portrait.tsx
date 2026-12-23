@@ -1,22 +1,39 @@
 import { site } from '../../content/site'
 import { cn } from '../../lib/cn'
 
+export type PortraitImage = {
+  src: string
+  alt: string
+  width: number
+  height: number
+  /** CSS object-position for the cover crop */
+  position: string
+}
+
 /**
  * Portrait frame used in the hero and About section.
- * Renders the real photo once `site.portrait` is set; until then it shows a
+ * Renders the real photo once the portrait has a `src`; until then it shows a
  * clearly labelled, deliberately typographic placeholder (never a stock face).
  */
-export function Portrait({ className }: { className?: string }) {
-  if (site.portrait) {
+export function Portrait({
+  image = site.portrait,
+  className,
+}: {
+  image?: PortraitImage
+  className?: string
+}) {
+  if (image.src) {
     return (
-      <img
-        src={site.portrait}
-        alt="Revo Jalandoni in a dark button-down shirt and tie with his arms crossed, looking to the side against brown acoustic wall panels."
-        width={1280}
-        height={853}
-        className={cn('aspect-[4/5] w-full border border-espresso object-cover', className)}
-        style={{ objectPosition: '92% 50%' }}
-      />
+      <div className={cn('aspect-[4/5] w-full overflow-hidden border border-espresso', className)}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          className="depth-card size-full object-cover"
+          style={{ objectPosition: image.position }}
+        />
+      </div>
     )
   }
 

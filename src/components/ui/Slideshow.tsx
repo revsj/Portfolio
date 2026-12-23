@@ -52,7 +52,10 @@ export function Slideshow({
             alt={current.alt}
             loading="lazy"
             decoding="async"
-            className={cn('size-full', current.fit === 'contain' ? 'object-contain' : 'object-cover')}
+            className={cn(
+              'depth-card size-full',
+              current.fit === 'contain' ? 'object-contain' : 'object-cover',
+            )}
             style={current.position ? { objectPosition: current.position } : undefined}
           />
         </div>
@@ -124,7 +127,10 @@ export function Slideshow({
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className={cn('size-full', image.fit === 'contain' ? 'object-contain' : 'object-cover')}
+                  className={cn(
+                    'depth-card size-full',
+                    image.fit === 'contain' ? 'object-contain' : 'object-cover',
+                  )}
                   style={image.position ? { objectPosition: image.position } : undefined}
                 />
               </div>

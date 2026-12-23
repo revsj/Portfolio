@@ -17,11 +17,12 @@ The approved source copy is kept in [`portfolio-brief.md`](portfolio-brief.md) (
 public/
 ├─ favicon.svg
 ├─ cv/
-│  └─ revo-jalandoni-cv.pdf              ← CV download (hero + footer)
+│  └─ revo-jalandoni-cv.pdf              ← CV download (Contact section)
 ├─ og.png                                ← 1200×630 social share image (add later)
 └─ images/
    ├─ about/
-   │  └─ revo-portrait.webp              ← Hero Fig. 01 + About photo (from Profile/other2.jpg)
+   │  ├─ revo-portrait.webp              ← Hero Fig. 01 (from Profile/other2.jpg)
+   │  └─ revo-about-portrait.webp        ← About & Toolkit photo (cropped from Profile/Main profile.jpg)
    ├─ certificates/                       ← one WebP per certificate (shown in the gallery + lightbox)
    │  ├─ nasa-galactic-problem-solver.webp
    │  ├─ aws-polar-ui-ux-fundamentals.webp
@@ -86,7 +87,7 @@ Conventions:
 
 | I want to add… | Edit this file | Fields |
 |---|---|---|
-| Roles, email, portrait, CV, social URLs, full name | `site.ts` | `roles`, `email`, `portrait`, `cv`, `fullName`, `socials[].url` |
+| Roles, email, portraits, CV, social URLs, full name | `site.ts` | `roles`, `email`, `portrait`, `aboutPortrait`, `cv`, `fullName`, `socials[].url` |
 | Featured project details, links, images | `projects.ts` | `projects[]` → `contributions`, `contributionsNote`, `stackUsed`, `links`, `cover`, `gallery`, optional `features`, `achievement`, `competition` |
 | More projects strip (name, link, note) | `projects.ts` | `moreProjects[]` → `name`, `meta`, `note`, `url` |
 | Campaign copy, what I did, scope, skills, images | `experience.ts` | `campaignFeature` → `images[]` |
@@ -103,7 +104,20 @@ Conventions:
 
 ```ts
 email: 'revojalandoni5@gmail.com',
-portrait: '/images/about/revo-portrait.webp',
+portrait: {
+  src: '/images/about/revo-portrait.webp',
+  alt: '…',
+  width: 1280,
+  height: 853,
+  position: '92% 50%',
+},
+aboutPortrait: {
+  src: '/images/about/revo-about-portrait.webp',
+  alt: '…',
+  width: 640,
+  height: 800,
+  position: '50% 50%',
+},
 cv: '/cv/revo-jalandoni-cv.pdf',
 socials: [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/revo-jalandoni-768253287/' },
@@ -114,11 +128,15 @@ socials: [
 ],
 ```
 
-- Hero keeps Email and Download CV. The footer's **Elsewhere** list shows all socials plus Download CV; each social opens in a new tab.
+- The Hero's primary CTA points to Projects. Contact contains the email, social links, and CV download; each social opens in a new tab.
 - `roles` renders the role row in the Hero and also feeds the static SEO title/description in `index.html` (keep them in sync).
 - The footer shows only © and Back to top — there is no framework credit line.
 - A social row with an empty `url` shows "Link to be added"; with a URL it becomes an external link with a cursor label.
-- While `portrait` is empty, the hero and About show the typographic **RJ** placeholder frame; with the portrait path both render the same photo (`Portrait` crops it at `92% 50%` inside the 4:5 frame). The About section has no slideshow controls.
+- `portrait` feeds Hero Fig. 01 (`revo-portrait.webp`, cropped at `92% 50%` inside the 4:5 frame). `aboutPortrait` feeds About & Toolkit (`revo-about-portrait.webp`, pre-cropped to 4:5 to remove the source letterbox bars and partial bystander, centered at `50% 50%`). Both use `<Portrait />`; if a portrait has no `src`, it falls back to the typographic **RJ** placeholder frame. The About section has no slideshow controls.
+- The Hero figure keeps its “Fig. 01 — Revo Jalandoni” caption and handwritten note, with no decorative arrow. The About portrait keeps the “consistency over intensity” note and its arrow.
+- The header theme toggle saves `light` or `dark` in local storage; `index.html` applies the saved theme before the app mounts. Dark mode swaps the existing Cream/Espresso and Sand/Charcoal surface and ink roles; Caramel, Sage, and cursor vermilion remain unchanged. Supported browsers reveal the selected mode with a 2.5-second circular wipe from the toggle; reduced-motion preferences disable the animation.
+- Portfolio images, including portraits, story photos, certificates, project galleries, previews, and slideshows, follow the cursor on mouse hover and respond to touch drag. They ease back over 1.5 seconds; reduced-motion preferences disable the effect.
+- Major section headings use a dashed cut line with a scissors mark. The custom cursor changes from a vermilion square to a vermilion vertical caret over selectable text. It stays disabled on touch and under reduced motion; inputs, textareas, and selects retain native cursor behavior.
 - There is no availability/status pill in the Hero or footer; don't re-add one unless requested.
 - **No phone number is published on the page.** The CV PDF currently contains one — review/replace it before publishing if you'd rather keep it out of the PDF too.
 - **Location and local time are intentionally not shown** on the page (hero, mobile menu, footer). Don't re-add a location/time row; school, organization, and venue names stay as factual context.
@@ -150,8 +168,9 @@ socials: [
 ### `experience.ts` — featured campaign + Leadership & community
 
 - Section 02 is **Leadership & community** (nav label "Leadership", anchor remains `#experience`).
-- `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign). The header shows `period` + `badge` only; there is no separate `type` field.
-- `experienceItems` is one flat list ordered newest to oldest: e:Novassador, Nova's Launchpad QA Judge (with a "See event ↓" anchor to `#events`), the AWSUP host role, Boho Haven, the Cisco cadet entry, T'Fiore, Pahayagang Palanyag, Broadway Production, Technical Head, and Scimatech. There are no Web development / Earlier leadership subgroup headers.
+- `campaignFeature` is the large Sand card at the top of section 02 (NESCAFÉ Ready-to-Drink × Hey Roomie, Project Lead — UGC Campaign). The header shows `period` + `badge` only; there is no separate `type` field. The quote keeps the “led the UGC contest” claim, so `whatDid[1]` covers only the mechanics, publicity material, and caption to avoid repeating it.
+- `experienceItems` is one flat list ordered newest to oldest: e:Novassador, Nova's Launchpad QA Judge, the AWSUP host role, Boho Haven, the Cisco cadet entry, T'Fiore, Pahayagang Palanyag, Broadway Production, Technical Head, and Scimatech. There are no Web development / Earlier leadership subgroup headers.
+- Nova's Launchpad and AWSUP Host are concise role rows here; the full bullets, photos, and canonical story live in Events (`novas-launchpad-2026`, `build-over-nights`). Both rows include a "See event ↓" anchor. Section 03 is the single detailed event entry to avoid duplicating the same bullets in both sections.
 - An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds buttons; a `#...` link renders as an in-page anchor, anything else opens in a new tab. e:Novassador, AWSUP Host, and Nova's Launchpad QA Judge pull their documentation links from `documentation.ts`.
 - Adding `images[]` places a slideshow beside the entry (16:10, `fit: 'contain'` for posters/graphics).
 - `storySlug` (on `campaignFeature` and each item) adds the **Read the story** button that opens `#story/<slug>`. Keep it equal to the story's `slug` in `stories.ts`.
@@ -196,21 +215,22 @@ export const otherEvents: EventStub[] = [
 
 ### `stories.ts` + `story-images.ts` — story overlays
 
-- `stories` is ordered (11 Leadership & community stories, then 8 Event stories). The order drives the "Story NN / 19" counter and the Previous / Next story buttons; the list wraps around at both ends.
+- `stories` is ordered (9 Leadership & community stories, then 8 Event stories — 17 unique stories). The order drives the "Story NN / 17" counter and the Previous / Next story buttons; the list wraps around at both ends.
+- `STORY_ALIASES` in `stories.ts` maps legacy deep links for merged duplicates: `nova-launchpad-qa` → `novas-launchpad-2026` and `awsup-host` → `build-over-nights`. `resolveStorySlug()` handles direct `#story/<old-slug>` visits; no new links should use the aliases.
 - Required fields: `slug`, `kind` (`'experience' | 'event'`), `kicker`, `title`, `dateLabel`, `role`, `summary`, `paragraphs[]`, `images[]`. Optional: `venue`, `takeaways[]`, `quote` (`{ text, attribution? }`), `featuredStartups[]`, `tags[]`, `partnerGroups[]` (`{ label?, items[] }`), `people[]` (`{ name, role? }`), `links[]`.
 - `kicker` is the short topic label above the title (e.g. "Web development", "Hosting"). The sticky header already shows the entry kind ("Leadership & community" or "Event"), so don't repeat it in the kicker.
 - `partnerGroups` and `people` render as the **With thanks to** credits block. Partner communities are listed in `partnerGroups`; approved individual names go in `people` with roles only when supplied. Do not add names that aren't approved.
 - `featuredStartups` renders a highlighted box with the disclaimer "These startups belong to their founders — my role was judging and testing only" (used by Nova's Launchpad stories).
-- `storyGalleries` in `story-images.ts` builds `images[]` from numbered WebPs with a small `gallery(set, entries)` helper. Shared Assets folders feed two stories each: `qa-tester` → `nova-launchpad-qa` + `novas-launchpad-2026`; `hosting` → `awsup-host` + `build-over-nights`.
+- `storyGalleries` in `story-images.ts` builds `images[]` from numbered WebPs with a small `gallery(set, entries)` helper. Each Assets folder feeds one canonical story; `qa-tester` → `novas-launchpad-2026` and `hosting` → `build-over-nights` (the old QA/host story slugs remain aliases for deep links).
 - Stories with no Assets folder are text-only: `cisco-cadet` and `kirovers-workshop` (`images: []`, no gallery section; KiroVerse links to its promo reel).
 - `StoryLink` renders `#story/<slug>` anchors. Normal click opens the overlay and pushes a history entry; Ctrl/Cmd/Shift/middle click follows the URL (works in a new tab). Closing uses `history.back()` when the overlay was opened from the page (restores scroll + focus) or `replaceState` for direct deep links. Prev/Next swaps the hash in place with `replaceState`.
 - `StoryReader` locks body scroll, traps focus inside the overlay (Esc closes), and ignores Esc/Tab while the photo lightbox (`[data-story-lightbox]`) is open. Keep new story UI above the grain layer (`body::after` is `z-70`; reader is `z-[75]`, lightbox `z-[95]`, custom cursor `z-10000`).
 
 ### `about.ts` — bio, toolkit, certifications
 
-- The single About photo comes from `site.portrait` via `<Portrait />` (the same image as Hero Fig. 01); there is no About slideshow or counter bar.
-- `bio[0]` is the short lead paragraph and `bio[1]` the body paragraph. Education facts live once in `education` — don't repeat degree, school, or graduation dates in the bio. The hero subline is not repeated as an About quote.
-- `toolkit` groups render in a 3-column grid with distinct square markers: Used in completed projects, Workshop exposure, Working knowledge, In training, Working style, Community & creative.
+- The About portrait comes from `site.aboutPortrait` via `<Portrait image={site.aboutPortrait} />` (separate from Hero Fig. 01's `site.portrait`); there is no About slideshow or counter bar.
+- `bio[0]` covers freelance and volunteer website work and its tools; `bio[1]` covers interest in student opportunities and real-world technology use. The hero subline is not repeated as an About quote. Education facts live once in `education` — don't repeat degree, school, or graduation dates in the bio.
+- `toolkit` has three groups: **Built With**, **Learning & Familiar With**, and **Leadership & Community**. Built With is the larger first panel; panels stack on mobile. Each group uses the same numbered marker and list spacing. The Toolkit heading is an `h2`; group headings are `h3`s. Do not add a level-of-exposure note or a secondary caption under Built With.
 - `certifications` renders the **Certifications & recognition** gallery below the toolkit, grouped by issuer: NASA Space Apps Challenge, AWS Learning Club Polar, AWS User Group e:Novators Philippines (4), Cisco Networking Academy, and Microsoft Learn (11). The issuer list is not repeated in the section header. Each item is `{ title, date?, image }` — the 16:10 thumbnail opens the lightbox, which uses the same image at full size plus the issuer, title, and date. Keep dates only when verified from the certificate itself.
 
 ---
@@ -221,8 +241,8 @@ export const otherEvents: EventStub[] = [
 - [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used (currently "Stack — to be confirmed"); optional repo/Devpost links.
 - [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
 - [ ] **"Also in the room":** exact dates for AWS Student Community Day Mega Manila 2026 and Founders Live in Manila (both currently labeled 2026; the Agentic Football Cup is June 12, 2026 from its poster); a distinct Founders Live Facebook post if the supplied ComDay URL wasn't intended; add any further per-event documentation links to `documentation.ts`.
-- [ ] **Story galleries:** all 137 images from the Assets folders are included by design (including badges and pitch slides). Review `#story/enovassador`, `#story/nova-launchpad-qa`, `#story/aws-student-community-day`, `#story/founders-live-manila`, and the other galleries if any visible name should be blurred or removed later; alt text stays descriptive and never transcribes contact details.
+- [ ] **Story galleries:** all 137 images from the Assets folders are included by design (including badges and pitch slides). Review `#story/enovassador`, `#story/novas-launchpad-2026`, `#story/aws-student-community-day`, `#story/founders-live-manila`, and the other galleries if any visible name should be blurred or removed later; alt text stays descriptive and never transcribes contact details.
 - [ ] **Story text-only entries:** add photos to `cisco-cadet` and `kirovers-workshop` if assets become available (currently rendered without a gallery section).
 - [ ] **CV:** the current `public/cv/revo-jalandoni-cv.pdf` includes a phone number — replace with a phone-free version if desired.
-- [ ] **Open Graph / Twitter tags + `/og.png`** in `index.html`.
+- [ ] **Canonical + Open Graph / Twitter tags + `/og.png`** in `index.html` (canonical needs the production domain; hash overlays stay UI states, not separate indexable pages).
 - [ ] **Later phase:** dark theme toggle.

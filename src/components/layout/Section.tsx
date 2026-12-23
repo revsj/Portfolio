@@ -10,6 +10,10 @@ export function Container({
   return <div className={cn('mx-auto w-full max-w-page px-margin', className)}>{children}</div>
 }
 
+export function CutDivider() {
+  return <div className="cut-divider" aria-hidden="true" />
+}
+
 export function Section({
   id,
   index,
@@ -30,7 +34,8 @@ export function Section({
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className={cn('py-section', className)}>
       <Container>
-        <div className="flex items-baseline justify-between gap-6 border-t border-espresso pt-4">
+        <CutDivider />
+        <div className="flex items-baseline justify-between gap-6 pt-1">
           <h2
             id={`${id}-heading`}
             className="font-mono text-label font-medium tracking-[0.16em] text-espresso uppercase"

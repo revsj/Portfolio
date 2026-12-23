@@ -32,7 +32,7 @@ function PreviewContent({ project }: { project: Project }) {
           src={project.cover.src}
           alt=""
           className={cn(
-            'min-h-0 w-full flex-1',
+            'depth-card min-h-0 w-full flex-1',
             project.cover.fit === 'contain' ? 'object-contain' : 'object-cover',
           )}
           style={project.cover.position ? { objectPosition: project.cover.position } : undefined}
@@ -239,13 +239,13 @@ function ProjectSheet({
             <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {images.map((image) => (
                 <li key={image.src}>
-                  <figure>
+                  <figure className="overflow-hidden">
                     <img
                       src={image.src}
                       alt={image.alt}
                       loading="lazy"
                       className={cn(
-                        'aspect-[16/10] w-full border border-espresso/15 bg-cream',
+                        'depth-card aspect-[16/10] w-full border border-espresso/15 bg-cream',
                         image.fit === 'contain' ? 'object-contain' : 'object-cover',
                       )}
                       style={image.position ? { objectPosition: image.position } : undefined}

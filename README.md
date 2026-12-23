@@ -18,19 +18,22 @@ npm run lint     # ESLint
 
 ## The page
 
-`Header → Hero → motto marquee → 01 Projects → 02 Leadership & community → 03 Events → 04 About & Toolkit → 05 Contact / inline footer`
+`Header → Hero → motto marquee → 01 Projects → 02 Leadership & community → 03 Events → 04 About (Toolkit) → 05 Contact / inline footer`
 
 - **Projects** expand inline and deep-link to `#work/<slug>` (e.g. `#work/terrawindow`). Only one sheet is open at a time.
-- **Stories** — every Leadership & community entry and every Event has a **Read the story** trigger that opens a full-screen reading overlay deep-linked at `#story/<slug>` (19 stories: 11 Leadership & community + 8 Events). Each story has its article, takeaways/quote, a photo gallery of every image from that topic's Assets folder (centered 2-column grid on desktop, 1 column on mobile, uniform 16:10 frames, click-to-enlarge lightbox), tags, and a "With thanks to" credits block for partner communities and key people. Close with Esc, the Close buttons, or browser Back; `#story/<slug>` opens directly. Focus is trapped while reading and returns to the trigger on close.
+- **Stories** — every Leadership & community entry and every Event has a **Read the story** trigger that opens a full-screen reading overlay deep-linked at `#story/<slug>` (17 unique stories: 9 Leadership & community + 8 Events). Nova's Launchpad and Build Over Nights role rows reuse their event story, and legacy hashes (`#story/nova-launchpad-qa`, `#story/awsup-host`) resolve to the canonical event story. Each story has its article, takeaways/quote, a photo gallery of every image from that topic's Assets folder (centered 2-column grid on desktop, 1 column on mobile, uniform 16:10 frames, click-to-enlarge lightbox), tags, and a "With thanks to" credits block for partner communities and key people. Close with Esc, the Close buttons, or browser Back; `#story/<slug>` opens directly. Focus is trapped while reading and returns to the trigger on close.
 - **Documentation links** — event entries, matching leadership rows (e:Novassador, AWSUP Host, Nova's Launchpad QA Judge), and their stories link out to Facebook posts, Instagram reels, and TikTok videos. The same link groups are reused across sections, so `documentation.ts` keeps them in one place.
-- **About portrait** — Hero Fig. 01 and the About section use the same single photo (no slideshow controls in About).
-- **Contact links** — Hero keeps Email and Download CV; the footer's **Elsewhere** list carries LinkedIn, GitHub, Facebook, Instagram, TikTok, and Download CV.
+- **Portraits** — Hero Fig. 01 uses `revo-portrait.webp` (from `Profile/other2.jpg`); About & Toolkit uses `revo-about-portrait.webp` (cropped from `Profile/Main profile.jpg`). Single images, no slideshow controls in About. The Hero figure keeps its Fig. 01 caption, handwritten note, and no decorative arrow.
+- **Contact links** — the Hero has one primary path to Projects; Contact holds the email, social links, and CV download.
 - **Slideshows** (campaign, roles, events) are manual only — no autoplay. They have Prev/Next buttons, a counter, `←`/`→` keys when focused, and touch swipe. Non-featured events expand their photos inline via a **Photos** toggle.
 - **Certifications** render as a gallery of certificate images grouped by issuer; selecting one opens an accessible lightbox (Esc to close, arrows to browse, focus trap, focus returns to the card).
 - **Location and time are not displayed** — no local clock, timezone, or home city in the hero, menu, or footer. Event venues and school/organization names stay as factual context.
-- **Custom cursor** follows the pointer on fine-pointer devices, types labels next to project rows and external links, flips to Cream over `[data-cursor-invert]` blocks, re-checks what is under a stationary pointer after clicks (so labels don't linger over opened overlays), and steps aside for the native I-beam over selectable text. Disabled on touch and under `prefers-reduced-motion`.
+- **Custom cursor** follows the pointer on fine-pointer devices, types labels next to project rows and external links, flips color over `[data-cursor-invert]` blocks, re-checks what is under a stationary pointer after clicks, and becomes a vermilion caret over selectable text. Disabled on touch and under `prefers-reduced-motion`; form controls keep native cursor behavior.
+- **Theme** has a persistent light/dark toggle in the header. Both modes use the Swiss Ink palette, with the dark theme swapping surface and ink roles. When supported, a 2.5-second circular reveal expands from the toggle; reduced-motion preferences disable the animation.
+- **Depth motion** adds cursor-following 3D tilt to portfolio images on mouse hover and drag-responsive tilt on touch. Images ease back over 1.5 seconds; reduced-motion preferences disable the effect.
+- **Section dividers** use dashed cut lines with a scissors mark. The custom cursor becomes an orange caret over selectable text; form controls keep their native cursor.
 - **Motion** is limited to the marquee, section reveals, sheet open, and small hover transitions, and is disabled or reduced under `prefers-reduced-motion`.
-- **Palette** (60 / 30 / 10): Cream `#F5ECE0`, Sand `#E3D2BC`, Espresso `#4A2C1D`, Caramel `#B9794A`, Sage `#8A9A74`, Charcoal `#2B2420`. Signal vermilion `#D63A18` is reserved for the cursor square only.
+- **Palette** (60 / 30 / 10): Cream `#F5ECE0`, Sand `#E3D2BC`, Espresso `#4A2C1D`, Caramel `#B9794A`, Sage `#8A9A74`, Charcoal `#2B2420`. Signal vermilion `#D63A18` is reserved for the cursor mark.
 - **Type** (self-hosted via Fontsource): Archivo Variable (display), Geist Variable (body), Geist Mono Variable (labels), Instrument Serif italic (accents), Kalam (handwritten notes).
 
 ## Project structure
@@ -44,12 +47,12 @@ src/
 │  ├─ story/             StoryReader (overlay + hash history), StoryGallery (grid + lightbox), StoryLink, storyEvents
 │  └─ ui/                SiteCursor, Badge + Pending, Portrait, Slideshow, CertificateGallery
 ├─ content/              ← all copy and data live here (see docs/CONTENT.md)
-│  ├─ site.ts            name, roles, hero, email, portrait, CV, socials, nav
+│  ├─ site.ts            name, roles, hero subline, email, portraits, CV, socials, nav
 │  ├─ projects.ts        5 featured projects + "More projects" strip
 │  ├─ experience.ts      featured NESCAFÉ campaign + one flat Leadership & community list
 │  ├─ events.ts          featured events + "also in the room" list
 │  ├─ documentation.ts   shared documentation links for events and e:Novassador
-│  ├─ stories.ts         19 long-form stories (article, takeaways, credits, links)
+│  ├─ stories.ts         17 long-form stories (article, takeaways, credits, links) + legacy slug aliases
 │  ├─ story-images.ts    photo gallery helpers + alt/caption for all 137 story images
 │  ├─ about.ts           bio, values, education, toolkit groups, certifications
 │  └─ types.ts           shared content types

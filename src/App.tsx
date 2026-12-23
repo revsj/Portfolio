@@ -9,9 +9,11 @@ import { Projects } from './components/sections/Projects'
 import { SiteCursor } from './components/ui/SiteCursor'
 import { StoryReader } from './components/story/StoryReader'
 import { useReveal } from './hooks/useReveal'
+import { useImageDepth } from './hooks/useImageDepth'
 
 function App() {
   useReveal()
+  useImageDepth()
 
   return (
     <div id="top" className="relative min-h-svh">

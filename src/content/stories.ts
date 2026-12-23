@@ -178,71 +178,6 @@ export const stories: Story[] = [
     images: storyGalleries.enovassador,
   },
   {
-    slug: 'nova-launchpad-qa',
-    kind: 'experience',
-    kicker: 'Judging',
-    title: 'QA Judge, Nova’s Launchpad 2026',
-    dateLabel: 'Nov 29, 2026',
-    role: 'QA Judge — e:Novassadors’ Choice Award',
-    venue: 'AIM Conference Center, Makati',
-    summary:
-      'Testing products and giving feedback to founders as part of the judging panel for the e:Novassadors’ Choice Award.',
-    paragraphs: [
-      'At Nova’s Launchpad 2026, hosted by AWS User Group e:Novators Philippines at the Asian Institute of Management in Makati City, I formed the judging panel for the e:Novassadors’ Choice Award with John Ray Cacananta and Alvin Dellomas.',
-      'We ran hands-on product testing, evaluated usability and functionality, explored technical implementations and AWS integrations, and gave feedback directly to founders.',
-      'The featured startups belong to their founders — my role was judging and testing only. I also reconnected with Gene from the FWDP community.',
-    ],
-    featuredStartups: [
-      'TikaTap — IoT-enabled used cooking oil recycling',
-      'Wika PH — heritage language learning app',
-      'iSkolar — student opportunities platform',
-      'Studiskarte — verified campus marketplace',
-      'ANSE — AI-powered study hub',
-    ],
-    tags: ['Product testing', 'Usability', 'AWS integrations', 'Founder feedback'],
-    partnerGroups: [
-      { label: 'Community', items: ['AWS User Group e:Novators Philippines'] },
-      { label: 'Event', items: ['Nova’s Launchpad'] },
-    ],
-    people: [
-      { name: 'John Ray Cacananta', role: 'Judge, e:Novassadors’ Choice Award' },
-      { name: 'Alvin Dellomas', role: 'Judge, e:Novassadors’ Choice Award' },
-      { name: 'Gene', role: 'FWDP community' },
-    ],
-    links: documentationLinks['nova-launchpad-qa'],
-    images: storyGalleries['qa-tester'],
-  },
-  {
-    slug: 'awsup-host',
-    kind: 'experience',
-    kicker: 'Hosting',
-    title: 'AWS Build Over Nights — Host',
-    dateLabel: 'Oct 3–4, 2026',
-    role: 'Host',
-    venue: 'AWS User Group Philippines · Programs Department',
-    summary:
-      'One of the hosts for AWS Build x Kiro Quick Overnights, a two-day hackathon and overnight build session.',
-    paragraphs: [
-      'Build Over Nights by AWS User Group Philippines brought together two days of building and one whole night of locking in, with builders from different cities and tracks working with Kiro, Quick, and Agora — from Climate, Academic, and Education to the Innovation Cup Championship.',
-      'I was one of the hosts, alongside Charlote Nano, Amiel Riche Guteza, and Vince Joshua Gaurano. I delivered live announcements, speaker introductions, transitions, and adlibs, and collaborated with the Programs team, speakers, judges, and volunteers to keep the program moving.',
-      'I watched participants go from brainstorming to building to pitching, and met engineers, founders, CEOs, community leaders, volunteers, and builders.',
-      'I used to be scared and shy of holding a microphone or speaking in front of people. Maybe it was self-rejection more than fear. I kept going, and learned that becoming who you want to be starts with giving yourself permission to try.',
-    ],
-    quote: { text: 'Don’t be afraid to be afraid.', attribution: 'Lantern Series' },
-    tags: ['Hosting', 'Hackathon', 'Program flow', 'Public speaking'],
-    partnerGroups: [
-      { label: 'Organizer', items: ['AWS User Group Philippines — Programs Department'] },
-      { label: 'Platforms', items: ['Kiro', 'Quick', 'Agora'] },
-    ],
-    people: [
-      { name: 'Charlote Nano', role: 'Co-host' },
-      { name: 'Amiel Riche Guteza', role: 'Co-host' },
-      { name: 'Vince Joshua Gaurano', role: 'Co-host' },
-    ],
-    links: documentationLinks['awsup-host'],
-    images: storyGalleries.hosting,
-  },
-  {
     slug: 'cisco-cadet',
     kind: 'experience',
     kicker: 'Enterprise networking',
@@ -332,7 +267,15 @@ export const stories: Story[] = [
       'I used to be scared and shy of holding a microphone or speaking in front of people. Maybe it was self-rejection more than fear. I kept going, and learned that becoming who you want to be starts with giving yourself permission to try.',
     ],
     quote: { text: 'Don’t be afraid to be afraid.', attribution: 'Lantern Series' },
-    tags: ['Hosting', 'Hackathon', 'Kiro', 'Quick', 'Agora'],
+    tags: [
+      'Hosting',
+      'Hackathon',
+      'Program flow',
+      'Public speaking',
+      'Kiro',
+      'Quick',
+      'Agora',
+    ],
     partnerGroups: [
       { label: 'Organizer', items: ['AWS User Group Philippines — Programs Department'] },
       { label: 'Platforms', items: ['Kiro', 'Quick', 'Agora'] },
@@ -391,7 +334,7 @@ export const stories: Story[] = [
     paragraphs: [
       'Nova’s Launchpad 2026 was held at the Asian Institute of Management in Makati City, hosted by AWS User Group e:Novators Philippines. With John Ray Cacananta and Alvin Dellomas, I formed the judging panel for the e:Novassadors’ Choice Award.',
       'We ran hands-on product testing and evaluated usability, functionality, technical implementation, and AWS integrations, then gave feedback directly to founders.',
-      'The featured startups belong to their founders — my role was judging and testing only. I also reconnected with Gene from the FWDP community.',
+      'I also reconnected with Gene from the FWDP community.',
     ],
     featuredStartups: [
       'TikaTap — IoT-enabled used cooking oil recycling',
@@ -606,10 +549,22 @@ export const STORY_SLUGS: readonly string[] = stories.map((story) => story.slug)
 
 const storiesBySlug = new Map(stories.map((story) => [story.slug, story]))
 
+/** Old deep links for stories merged into their canonical event entry. */
+const STORY_ALIASES: Record<string, string> = {
+  'awsup-host': 'build-over-nights',
+  'nova-launchpad-qa': 'novas-launchpad-2026',
+}
+
+export function resolveStorySlug(slug: string): string | undefined {
+  if (storiesBySlug.has(slug)) return slug
+  return STORY_ALIASES[slug]
+}
+
 export function getStory(slug: string): Story | undefined {
-  return storiesBySlug.get(slug)
+  const resolved = resolveStorySlug(slug)
+  return resolved ? storiesBySlug.get(resolved) : undefined
 }
 
 export function isStorySlug(slug: string): boolean {
-  return storiesBySlug.has(slug)
+  return Boolean(resolveStorySlug(slug))
 }

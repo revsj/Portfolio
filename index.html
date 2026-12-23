@@ -1,18 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Revo Jalandoni — Aspiring technologist, front-end developer, community builder &amp; content creator</title>
     <meta
       name="description"
-      content="Portfolio of Revo Marcial Jalandoni — BSIT student, front-end developer, content creator, and community builder. Projects, leadership, and events."
+      content="Explore Revo Marcial Jalandoni’s web projects, community leadership, events, and work as a BSIT student."
     />
     <meta name="theme-color" content="#F5ECE0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- TODO(Revo): add Open Graph + Twitter card tags and /og.png (1200×630) before launch -->
   </head>
   <body>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme
+          document.querySelector('meta[name="theme-color"]').setAttribute(
+            'content',
+            savedTheme === 'dark' ? '#2B2420' : '#F5ECE0',
+          )
+        }
+      } catch {
+        // Start in light mode when browser storage is unavailable.
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -45,12 +45,9 @@ Bachelor of Science in Information Technology (expected graduation: March 2028)
 
 ## Technical skills
 
-- Front-end: React JS, HTML, CSS, JavaScript, Tailwind CSS, Bootstrap, Vite, Responsive Web Design
-- Databases: PostgreSQL, Microsoft Access
-- Tools & deployment: Git, GitHub, Vercel
-- Soft skills: Team Collaboration, Problem Solving, Leadership, Communication, Initiative,
-  Adaptability, Project Coordination
-- Workshop exposure: Amazon Bedrock AgentCore, AI-assisted development via OpenCode
+- **Built With:** React, Vite, Tailwind CSS, Bootstrap, HTML, CSS, JavaScript, Responsive Design, Supabase, C#, Windows Forms, Microsoft Access, Vercel, Git & GitHub
+- **Learning & Familiar With:** PostgreSQL, Amazon Bedrock AgentCore, AI-Assisted Development (OpenCode, ollama, codex), Large Language Models (LLMs), Machine Learning, Modern AI (Cisco), Cisco Packet Tracer, Enterprise Networking Fundamentals
+- **Leadership & Community:** Leadership, Team Collaboration, Problem Solving, Adaptability, Project & Partnership Coordination, Campaign Planning, Content Strategy & Creation, Community Engagement, Event Documentation, Video Storytelling, Public Speaking & Hosting
 
 ## Work experience
 
@@ -145,7 +142,7 @@ Bachelor of Science in Information Technology (expected graduation: March 2028)
 
 ## Stories and highlights — approved source notes
 
-These notes are the approved source for the `#story/<slug>` reading overlays (19 stories: 11 Leadership & community + 8 Events). Names below were supplied by Revo for the story credits; roles appear only where supplied. Some story photos include visible name badges or pitch slides — the galleries include every image from each topic's Assets folder, while alt text transcribes only public slide text minimally and never contact details.
+These notes are the approved source for the `#story/<slug>` reading overlays (17 unique stories: 9 Leadership & community + 8 Events; the duplicate Nova's Launchpad QA and AWSUP Host stories were merged into their canonical event stories). Names below were supplied by Revo for the story credits; roles appear only where supplied. Some story photos include visible name badges or pitch slides - the galleries include every image from each topic's Assets folder, while alt text transcribes only public slide text minimally and never contact details.
 
 - **e:Novassador: Build & Connect** — Joined AWS User Group e:Novators Philippines as e:Novassador while representing Universal College of Parañaque; tech journey began at 15; met mentor and community lead Marvin Barrios in 2023 during senior high school; ranked Top 3 among e:Novassadors with a 96.50% performance score; created the KiroVerse Workshop promo/engagement video; joined Build & Connect (General Onboarding 2026) and Mission 1: Build & Connect, Mission 2: Build Night Workshops, Mission 3: Plan & Build (Dash2Career). Takeaways: innovation starts with solving real problems; continuous learning, early validation, building with users in mind, and failing fast/learning faster/iterating better; passion, consistency, and action matter more than perfection. People: Marvin Barrios (Mentor & community lead), Shaine Ocampo (Community Co-Lead), Hyacinth Vannes Ramos (Events & Programs Director), Dave Aillerr Rivas / Lawrence Panes / Fahad Hadji Esmael (Start-up Development Office), Ethan Dreiz Baltazar, and fellow e:Novassadors Alexandre Andrei Nevero, Alvin Dellomas, Gabriel John Solomon, John Ray Cacananta, John Constantine Acuesta, Vince Anjo Villar.
 - **Nova's Launchpad 2026 / QA Judge** (November 29, 2026, AIM Conference Center, Makati; hosted by AWS User Group e:Novators Philippines) — judging panel for the e:Novassadors' Choice Award with John Ray Cacananta and Alvin Dellomas; hands-on product testing; usability, functionality, technical implementation, and AWS integrations; direct feedback to founders; reconnected with Gene from the FWDP community. Featured startups (belong to their founders; judging and testing role only): TikaTap (IoT-enabled used cooking oil recycling), Wika PH (heritage language learning app), iSkolar (student opportunities platform), Studiskarte (verified campus marketplace), ANSE (AI-powered study hub).
@@ -167,12 +164,13 @@ These notes are the approved source for the `#story/<slug>` reading overlays (19
 - **Section 02** is presented as **Leadership & community** (nav: Leadership, anchor `#experience`), with one flat newest-to-oldest list under the featured NESCAFÉ campaign. The former Web development / Earlier leadership subgroup labels are removed; those roles still count as leadership.
 - **Event and e:Novassador documentation links** were supplied by Revo for this update: Facebook posts, Instagram reels, and TikTok videos for AWS Build Over Nights (also the AWSUP host role), Buildspace 2.0, Nova's Launchpad 2026 (also the QA Judge role), AWS Student Community Day Mega Manila 2026 (two Instagram reels), FIFA × AFC Agentic Football Cup Workshop, Founders Live in Manila, and e:Novassador. The supplied Founders Live Facebook URL is identical to the Student Community Day post.
 - **Guessing Game 3.0 images** come from the six supplied `Assets/Guessing` screenshots: the "Guess The number." logo as the hover cover, plus pick-a-name, win, leaderboard, badges, and mobile name-entry screens in the gallery. The supplied set includes browser/phone chrome, a taskbar, a localhost URL, and leaderboard usernames.
-- **Portraits:** Hero Fig. 01 and About use the same `Profile/other2.jpg` photo (single image, no About slideshow controls).
+- **Portraits:** Hero Fig. 01 uses `Profile/other2.jpg` (`revo-portrait.webp`). About & Toolkit uses `Profile/Main profile.jpg` (`revo-about-portrait.webp`, cropped to remove source letterbox bars and the partial bystander, 4:5). Single image in each spot, no About slideshow controls. The Hero Fig. 01 decorative arrow was removed; caption and handwritten note remain.
 - **Status:** the "Open to collaborations" pill was removed from the Hero and footer at Revo's request.
 - **Roles:** "Content Creator" was added alongside aspiring technologist, front-end developer, and community builder in the Hero role row and SEO metadata.
-- **Creative Work section removed:** it duplicated Events. The KiroVerse promo reel and event documentation links remain in Events and the story overlays. Remaining sections are numbered 01 Projects, 02 Leadership & community, 03 Events, 04 About & Toolkit, and 05 Contact.
-- **Cleanup pass:** the UGC campaign card no longer repeats a "Paid brand partnership" type line beside its badge; About no longer repeats education facts in the bio or the hero subline as a quote, and the certifications header no longer repeats the issuer list; story kickers no longer repeat the kind shown in the sticky header.
-- **Contact links:** the Hero keeps Email and Download CV only; the footer's Elsewhere list shows LinkedIn, GitHub, Facebook, Instagram, TikTok, and Download CV. The footer framework credit line was removed.
+- **Creative Work section removed:** it duplicated Events. The KiroVerse promo reel and event documentation links remain in Events and the story overlays. Remaining sections are numbered 01 Projects, 02 Leadership & community, 03 Events, 04 About (with Toolkit), and 05 Contact.
+- **Cleanup pass:** the UGC campaign card no longer repeats the partnership type beside its badge or the UGC leadership claim across its quote and bullets; About avoids repeating role labels already shown in the Hero and keeps education facts only in Education; the Hero has one primary CTA to Projects, with contact and CV actions kept in Contact; Contact dropped its duplicate "Let's connect" meta and tightened its body; nav "Work" became "Projects" to match section 01; story kickers no longer repeat the kind shown in the sticky header.
+- **Merged duplicate event entries/stories:** Nova's Launchpad and AWS Build Over Nights keep detailed bullets, photos, documentation links, and canonical stories under Events, while their Leadership & community rows are concise role summaries linking to the same story. Legacy hashes (`#story/nova-launchpad-qa`, `#story/awsup-host`) resolve via aliases; the story set is now 17 unique entries with all facts, credits, and the startup-ownership disclaimer preserved.
+- **Contact links:** the Hero points to Projects; the Contact section holds Email, LinkedIn, GitHub, Facebook, Instagram, TikTok, and Download CV. The footer framework credit line was removed.
 
 ## Certifications and recognition
 

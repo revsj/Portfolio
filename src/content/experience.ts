@@ -17,7 +17,7 @@ export const campaignFeature: CampaignFeature = {
   quote: 'I led the user-generated content (UGC) contest and pitched the concept “Code your break with Nescafé.”',
   whatDid: [
     'Developed the campaign concept around the everyday break of students and builders.',
-    'Led the UGC contest, including mechanics, publicity material, and caption.',
+    'Developed the contest mechanics, publicity material, and caption.',
     'Served as e:Novators’ authorized representative and signed the partnership agreement.',
     'Planned an on-ground activation at re<Wind 2026 with a raffle and product-as-prop content.',
     'Created a shareable campaign guide to help other e:Novators offices take part.',
@@ -88,7 +88,7 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: 'nova-launchpad-qa',
-    storySlug: 'nova-launchpad-qa',
+    storySlug: 'novas-launchpad-2026',
     period: 'Nov 29, 2026',
     org: "Nova's Launchpad 2026",
     role: 'QA Judge — e:Novassadors’ Choice Award',
@@ -96,9 +96,7 @@ export const experienceItems: ExperienceItem[] = [
     badge: 'QA Judge',
     tone: 'sage',
     points: [
-      'Served as a QA Judge on the three-member judging panel for the e:Novassadors’ Choice Award.',
-      'Ran hands-on product testing and evaluated usability, functionality, technical implementation, and AWS integrations.',
-      'Gave feedback directly to founders. The featured startups belong to their founders — my role was judging and testing only.',
+      'Judged the e:Novassadors’ Choice Award through hands-on product testing and direct founder feedback.',
     ],
     links: [
       ...documentationLinks['nova-launchpad-qa'],
@@ -125,18 +123,16 @@ export const experienceItems: ExperienceItem[] = [
   },
   {
     id: 'awsup-host',
-    storySlug: 'awsup-host',
+    storySlug: 'build-over-nights',
     period: 'Oct 3–4, 2026',
     org: 'AWS User Group Philippines · Programs Department',
     role: 'Host',
     badge: 'Host',
     tone: 'neutral',
     points: [
-      'Hosted AWS Build x Kiro Quick Overnights, facilitating a two-day technology hackathon and supporting program delivery throughout the overnight build session.',
-      'Delivered live announcements, speaker introductions, transitions, and adlibs while keeping participants engaged and informed.',
-      'Collaborated with the Programs team, speakers, judges, and volunteers to ensure seamless execution of event activities in a fast-paced environment.',
+      'One of the hosts for AWS Build x Kiro Quick Overnights, a two-day hackathon and overnight build session.',
     ],
-    links: documentationLinks['awsup-host'],
+    links: [...documentationLinks['awsup-host'], { label: 'See event', url: '#events' }],
     images: [
       {
         src: '/images/experience/hosting/01-open-arms.webp',

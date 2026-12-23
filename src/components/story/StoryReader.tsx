@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { getStory, isStorySlug, stories } from '../../content/stories'
+import { getStory, isStorySlug, resolveStorySlug, stories } from '../../content/stories'
 import type { Story } from '../../content/types'
 import { StoryGallery } from './StoryGallery'
 import { STORY_OPEN_EVENT } from './storyEvents'
@@ -16,7 +16,7 @@ function slugFromHash(): string | null {
   if (typeof window === 'undefined') return null
   const match = window.location.hash.match(STORY_HASH)
   const slug = match?.[1] ?? null
-  return slug && isStorySlug(slug) ? slug : null
+  return slug ? (resolveStorySlug(slug) ?? null) : null
 }
 
 function MetaItem({ children }: { children: string }) {

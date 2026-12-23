@@ -1,31 +1,22 @@
 import type { CSSProperties } from 'react'
 import { about, certifications, toolkit } from '../../content/about'
+import { site } from '../../content/site'
 import { cn } from '../../lib/cn'
 import { Section } from '../layout/Section'
 import { CertificateGallery } from '../ui/CertificateGallery'
 import { Portrait } from '../ui/Portrait'
-
-const GROUP_MARKERS = [
-  'bg-sage', // used in completed projects
-  'bg-espresso', // workshop exposure
-  'bg-caramel', // working knowledge
-  'border-2 border-sage bg-transparent', // in training
-  'border-2 border-espresso bg-transparent', // working style
-  'border-2 border-caramel bg-transparent', // community & creative
-]
 
 export function About() {
   return (
     <Section
       id="about"
       index="04"
-      label="About & Toolkit"
-      meta="Education · Toolkit · Recognition"
+      label="About"
     >
       <div className="grid grid-cols-12 gap-x-gutter gap-y-12">
         <div className="col-span-12 lg:col-span-5" data-reveal>
           <div className="relative max-w-md">
-            <Portrait />
+            <Portrait image={site.aboutPortrait} />
             <p className="mt-4 flex items-center justify-end gap-2 font-hand text-[1.3rem] leading-none text-espresso">
               consistency over intensity
               <svg
@@ -69,6 +60,9 @@ export function About() {
           <p className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-charcoal md:text-[1.06rem]">
             {about.bio[1]}
           </p>
+          <p className="mt-5 max-w-xl font-serif text-xl leading-snug text-espresso italic">
+            {about.philosophy}
+          </p>
 
           <div className="mt-10">
             <p className="font-mono text-[10.5px] font-medium tracking-[0.16em] text-espresso uppercase">
@@ -94,58 +88,59 @@ export function About() {
       </div>
 
       <div className="mt-16 md:mt-24" data-reveal>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-espresso pb-4">
-          <h3 className="font-mono text-[10.5px] leading-none font-medium tracking-[0.16em] text-espresso uppercase">
+        <div className="border-b border-espresso pb-4">
+          <h2 className="font-display text-h2 font-semibold tracking-[-0.03em] text-espresso">
             Toolkit
-          </h3>
-          <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-            Grouped by level of exposure — kept honest on purpose
-          </p>
+          </h2>
         </div>
 
-        <div className="grid gap-x-gutter gap-y-12 pt-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-12 gap-4 pt-6 md:pt-8">
           {toolkit.map((group, groupIndex) => (
-            <div key={group.label}>
-              <h4 className="flex items-start gap-2.5 font-mono text-[10.5px] leading-[1.4] font-medium tracking-[0.16em] text-espresso uppercase">
+            <section
+              key={group.label}
+              aria-labelledby={`toolkit-group-${groupIndex + 1}`}
+              className={cn(
+                'col-span-12 min-w-0 border border-espresso/20 p-5 md:p-7',
+                groupIndex === 0
+                  ? 'bg-sand lg:col-span-7'
+                  : groupIndex === 1
+                    ? 'bg-cream lg:col-span-5'
+                    : 'bg-cream lg:col-span-12',
+              )}
+            >
+              <h3
+                id={`toolkit-group-${groupIndex + 1}`}
+                className={cn(
+                  'flex items-baseline gap-3 font-display font-semibold tracking-[-0.025em] text-espresso',
+                  groupIndex === 0 ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl',
+                )}
+              >
                 <span
-                  aria-hidden
-                  className={cn(
-                    'mt-px size-2.5 shrink-0',
-                    GROUP_MARKERS[groupIndex % GROUP_MARKERS.length],
-                  )}
-                />
-                <span>
-                  {group.label}
-                  {group.note ? (
-                    <span className="mt-1 block text-[10.5px] font-normal tracking-[0.14em] text-muted">
-                      {group.note}
-                    </span>
-                  ) : null}
+                  aria-hidden="true"
+                  className="font-mono text-sm font-medium tracking-[0.08em] text-muted"
+                >
+                  {String(groupIndex + 1).padStart(2, '0')}
                 </span>
-              </h4>
+                {group.label}
+              </h3>
 
-              <div className="mt-5 space-y-6">
-                {group.rows.map((row) => (
-                  <div key={row.label ?? 'default'}>
-                    {row.label ? (
-                      <p className="mb-2.5 font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
-                        {row.label}
-                      </p>
-                    ) : null}
-                    <ul className="flex flex-wrap gap-2">
-                      {row.items.map((item) => (
-                        <li
-                          key={item}
-                          className="inline-flex items-center border border-espresso/15 bg-cream px-3 py-2 text-[0.9rem] leading-none text-charcoal"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <ul
+                className="mt-5 flex flex-wrap gap-2.5"
+                aria-labelledby={`toolkit-group-${groupIndex + 1}`}
+              >
+                {group.rows.flatMap((row) => row.items).map((item) => (
+                  <li
+                    key={item}
+                    className={cn(
+                      'inline-flex items-center border border-espresso/20 bg-cream px-3 py-2.5 leading-snug text-charcoal',
+                      groupIndex === 0 ? 'text-[0.95rem] md:text-base' : 'text-[0.9rem]',
+                    )}
+                  >
+                    {item}
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </section>
           ))}
         </div>
       </div>

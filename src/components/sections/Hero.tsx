@@ -77,69 +77,22 @@ export function Hero() {
                   ↓
                 </span>
               </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2.5 border border-espresso px-5 py-3.5 font-mono text-[11px] font-medium tracking-[0.14em] text-espresso uppercase transition-colors duration-200 hover:bg-sand"
-              >
-                Get in touch
-                <span aria-hidden className="text-[13px] leading-none">
-                  ↗
-                </span>
-              </a>
             </div>
 
-            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-[10.5px] font-medium tracking-[0.14em] text-espresso uppercase">
-              <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  data-cursor-label="Email"
-                  className="inline-flex items-center gap-1.5 border-b border-espresso/30 pb-0.5 transition-colors hover:border-espresso"
-                >
-                  Email
-                  <span aria-hidden>↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.cv}
-                  download="revo-jalandoni-cv.pdf"
-                  data-cursor-label="Download CV"
-                  className="inline-flex items-center gap-1.5 border-b border-espresso/30 pb-0.5 transition-colors hover:border-espresso"
-                >
-                  Download CV
-                  <span aria-hidden>↓</span>
-                </a>
-              </li>
-            </ul>
           </div>
 
           <figure className="col-span-12 mx-auto w-full max-w-sm sm:col-span-8 sm:col-start-3 md:col-span-6 md:col-start-4 lg:col-span-4 lg:col-start-9 lg:max-w-none">
             <Portrait />
 
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10.5px] leading-none tracking-[0.14em] text-muted uppercase">
-              <span>Fig. 01 — Revo Jalandoni</span>
+            <figcaption className="mt-3 font-mono text-[10.5px] leading-none tracking-[0.14em] text-muted uppercase">
+              Fig. 01 — Revo Jalandoni
             </figcaption>
 
-            <div className="mt-4 flex items-end justify-between gap-4">
-              <p className="font-hand text-[1.3rem] leading-[1.15] text-espresso">
-                still learning.
-                <br />
-                still showing up.
-              </p>
-              <svg
-                aria-hidden
-                viewBox="0 0 64 44"
-                className="mb-1 h-9 w-14 shrink-0 text-caramel"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 38 C 14 20, 30 10, 54 8" />
-                <path d="M45 3 L 55 8 L 47 15" />
-              </svg>
-            </div>
+            <p className="mt-4 font-hand text-[1.3rem] leading-[1.15] text-espresso">
+              still learning.
+              <br />
+              still showing up.
+            </p>
           </figure>
         </div>
       </Container>

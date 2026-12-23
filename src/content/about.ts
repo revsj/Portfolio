@@ -2,90 +2,77 @@ import type { CertificationGroup, ToolkitGroup } from './types'
 
 export const about = {
   bio: [
-    "I'm Revo Jalandoni — a front-end developer, content creator, and community builder.",
-    "As a front-end developer, I've built websites through freelance and volunteer work using React JS, Tailwind CSS, and Bootstrap. I love connecting students with learning opportunities, workshops, and mentorship — and using technology to solve real-world problems.",
+    "Through freelance and volunteer work, I've built websites with React JS, Tailwind CSS, and Bootstrap.",
+    'I care about connecting students with learning opportunities, workshops, and mentorship, and using technology to solve real-world problems.',
   ],
-  values: ['Consistency', 'Collaboration', 'Continuous learning', 'Growing together'],
+  philosophy:
+    "Document the things you love. Share what you learn. Start before you're ready, experiment, and let your experiences tell your story.",
+  values: ['Collaboration', 'Continuous learning', 'Growing together'],
   education: {
     qualification: 'BS Information Technology',
     institution: 'Universal College of Parañaque',
     note: 'June 2025 – March 2028 · Expected graduation March 2028',
   },
-  philosophy:
-    "Document the things you love. Share what you learn. Start before you're ready, experiment, and let your experiences tell your story.",
 } as const
 
-/**
- * Technologies are grouped honestly by level of exposure, from completed
- * projects through workshops, working knowledge, and in-training topics.
- */
+/** Toolkit grouped by project use, current learning, and community practice. */
 export const toolkit: ToolkitGroup[] = [
   {
-    label: 'Used in completed projects',
-    note: 'Websites, apps & coursework',
+    label: 'Built With',
     rows: [
       {
         items: [
-          'React JS',
+          'React',
           'Vite',
           'Tailwind CSS',
           'Bootstrap',
           'HTML',
           'CSS',
           'JavaScript',
-          'Responsive Web Design',
+          'Responsive Design',
           'Supabase',
           'C#',
           'Windows Forms',
           'Microsoft Access',
           'Vercel',
-          'Git',
-          'GitHub',
+          'Git & GitHub',
         ],
       },
     ],
   },
   {
-    label: 'Workshop exposure',
-    rows: [{ items: ['Amazon Bedrock AgentCore', 'AI-assisted development via OpenCode'] }],
-  },
-  {
-    label: 'Working knowledge',
-    rows: [{ items: ['PostgreSQL'] }],
-  },
-  {
-    label: 'In training',
-    rows: [{ items: ['Cisco Packet Tracer', 'Enterprise networking fundamentals'] }],
-  },
-  {
-    label: 'Working style',
+    label: 'Learning & Familiar With',
     rows: [
       {
         items: [
+          'PostgreSQL',
+          'Amazon Bedrock AgentCore',
+          'AI-Assisted Development (OpenCode, ollama, codex)',
+          'Large Language Models (LLMs)',
+          'Machine Learning',
+          'Modern AI (Cisco)',
+          'Cisco Packet Tracer',
+          'Enterprise Networking Fundamentals',
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Leadership & Community',
+    rows: [
+      {
+        items: [
+          'Leadership',
           'Team Collaboration',
           'Problem Solving',
-          'Leadership',
-          'Communication',
-          'Initiative',
           'Adaptability',
-          'Project Coordination',
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Community & creative',
-    rows: [
-      {
-        items: [
-          'Campaign planning',
-          'Content strategy',
-          'Partnership coordination',
-          'Community engagement',
-          'Content creation',
-          'Event documentation',
-          'Video storytelling',
-          'Public speaking & hosting',
+          'Project & Partnership Coordination',
+          'Campaign Planning',
+          'Content Strategy & Creation',
+          'Community Engagement',
+          'Event Documentation',
+          'Video Storytelling',
+          'Public Speaking & Hosting',
         ],
       },
     ],
