@@ -53,9 +53,13 @@ public/
    │  ├─ boho-haven/, tfiore/, pahayagang/      ← website screenshots
    │  ├─ enovassador/, startup-qa/, hosting/    ← leadership & community slides
    │  └─ scimatech/, technical-head/, broadway/ ← earlier leadership slides
-   └─ events/
-      ├─ build-over-nights/, buildspace-2-0/, novas-launchpad/   ← featured event slides
-      └─ fwdp-community-day/, comday/, agentic-football-cup/, founders-live/  ← inline "Photos" panels
+   ├─ events/
+   │  ├─ build-over-nights/, buildspace-2-0/, novas-launchpad/   ← featured event slides
+   │  └─ fwdp-community-day/, comday/, agentic-football-cup/, founders-live/  ← inline "Photos" panels
+   └─ stories/                              ← story gallery images (01.webp, 02.webp, … per set)
+      ├─ pahayagang/ (4) · enovassador/ (16) · qa-tester/ (19) · hosting/ (17)
+      ├─ scimatech/ (8) · technical-head/ (6) · broadway/ (10) · speaker/ (6)
+      └─ fwdp/ (5) · comday/ (18) · agentic/ (12) · founders/ (16)          ← 137 images, 12 sets
 ```
 
 Conventions:
@@ -64,11 +68,12 @@ Conventions:
 - Number gallery shots `01-`, `02-`, … so order is controlled by filename.
 - `cover.*` is the one image used on row hover previews; everything else is gallery. The open project sheet shows the cover first, then the gallery.
 - Keep each image ideally **under 300–500 KB** (current set is WebP at quality 82, 22–160 KB each).
-- **Check photos before publishing:** crop out other people's names, phone numbers, emails, and addresses (for example, the Car Rental System customer table was left out for this reason). Slides that showed teammates' name badges or pitch content were removed from the event and QA sets.
+- **Check photos before publishing:** crop out other people's names, phone numbers, emails, and addresses (for example, the Car Rental System customer table was left out for this reason). The main experience/event slideshows keep only selected photos. **Story galleries intentionally include every image from each topic's Assets folder** (all 137, per the approved brief) — some therefore show event badges, pitch slides, or screens with other people's names. Alt text describes them visually and does not transcribe contact details; review the story galleries if a name or slide should be removed later.
 - Every image needs an `alt` text string in the content file — that can't be guessed from the file itself.
 - Image assets accept optional `fit: 'contain'` (keeps posters/graphics fully visible inside the 16:10 frame) and `position` (CSS `object-position` for cover crops, e.g. `'72% 35%'`).
 - **Slideshows** are manual only (no autoplay). `Slideshow` renders Prev/Next buttons, a counter, `←`/`→` keys on the focused carousel, and touch swipe; it falls back to a single figure for one image.
 - **Certificates** are shown as cards with a click-to-open lightbox. Keep one entry per real certificate (the duplicate Microsoft accessibility export was merged).
+- **Story galleries** use `public/images/stories/<set>/01.webp, 02.webp, …` (all WebP, ~10 MB total) and render in `StoryGallery`: centered editorial column, 2 columns ≥`sm`, 1 column on mobile, uniform 16:10 frames, centered captions, odd last image centered at the same column width, and click-to-enlarge lightbox (Esc, `←`/`→`, focus trap, backdrop click, focus returns to the photo).
 
 ---
 
@@ -81,8 +86,10 @@ Conventions:
 | More projects strip (name, link, note) | `projects.ts` | `moreProjects[]` → `name`, `meta`, `note`, `url` |
 | Campaign copy, what I did, scope, skills, images | `experience.ts` | `campaignFeature` → `images[]` |
 | Roles, groups, bullets, live links, photos | `experience.ts` | `experienceGroups[]` → `label`, `note`, `items[]` (`period`, `role`, `org`, `context`, `badge`, `tone`, `points`, `note`, `links`, `images`) |
-| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `images[]`, `location`, `badge`, `tone` |
-| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel`, `images[]` (adds a **Photos** toggle) |
+| Featured event details, photos, links | `events.ts` | `featuredEvents[]` → `points`, `images[]`, `location`, `badge`, `tone`, `storySlug` |
+| "Also in the room" entries | `events.ts` | `otherEvents[]` → `dateLabel`, `role`, `note`, `url`, `linkLabel`, `images[]` (adds a **Photos** toggle), `storySlug` |
+| Story articles, credits, takeaways, links | `stories.ts` | `stories[]` → `slug`, `kind`, `kicker`, `title`, `dateLabel`, `role`, `venue`, `summary`, `paragraphs`, `takeaways`, `quote`, `featuredStartups`, `tags`, `partnerGroups`, `people`, `links`, `images` |
+| Story gallery alt text, captions, crops | `story-images.ts` | `storyGalleries.<set>` → entries `{ n, alt, caption?, fit?, position? }` (file becomes `NN.webp`) |
 | Creative tiles, quotes, video links, thumbnails | `creative.ts` | `creativeItems[]` → `url`, `linkLabel`, `platform`, `note`, `thumbnail`; `creativeQuote` |
 | Bio, portraits, values, toolkit groups, certifications | `about.ts` | `bio`, `aboutPortraits`, `values`, `education`, `toolkit`, `certifications` |
 | Social share title/description | `index.html` + `site.ts` | add Open Graph/Twitter tags and `/og.png` |
@@ -134,6 +141,7 @@ socials: [
 - `experienceGroups` holds three groups: **Web development**, **Leadership & community**, and **Earlier leadership**. Leadership & community includes the e:Novassador role, Nova's Launchpad QA Judge (with a "See event ↓" anchor to `#events`), the AWSUP host role, and the Cisco cadet entry.
 - An item uses either `points[]` (bullet list) or a compact `note` (earlier leadership). `links[]` adds buttons; a `#...` link renders as an in-page anchor, anything else opens in a new tab.
 - Adding `images[]` places a slideshow beside the entry (16:10, `fit: 'contain'` for posters/graphics).
+- `storySlug` (on `campaignFeature` and each item) adds the **Read the story** button that opens `#story/<slug>`. Keep it equal to the story's `slug` in `stories.ts`.
 - `badge` + `tone` (`official`, `neutral`, `sage`, `incoming`, `onDark`) control the badge style (`incoming` is currently unused but available for future roles).
 
 ### `events.ts` — featured + "also in the room"
@@ -168,7 +176,19 @@ export const otherEvents: EventStub[] = [
 
 - Featured event photos render as a slideshow beside the bullets (16:10; use `fit: 'contain'` for posters/graphics).
 - Adding `url` + `linkLabel` to an `otherEvents` entry adds an external link (KiroVerse is link-only). Adding `images[]` adds a **Photos (NN)** toggle that expands a slideshow inline under that row.
+- `storySlug` adds the story trigger: a **Read the story** button on featured events, and an inline **Read story** link on "Also in the room" rows (KiroVerse is text-only with a promo reel link).
 - Keep captions free of other people's names and don't add metrics or dates that aren't verified.
+
+### `stories.ts` + `story-images.ts` — story overlays
+
+- `stories` is ordered (11 Experience & Leadership stories, then 8 Event stories). The order drives the "Story NN / 19" counter and the Previous / Next story buttons; the list wraps around at both ends.
+- Required fields: `slug`, `kind` (`'experience' | 'event'`), `kicker`, `title`, `dateLabel`, `role`, `summary`, `paragraphs[]`, `images[]`. Optional: `venue`, `takeaways[]`, `quote` (`{ text, attribution? }`), `featuredStartups[]`, `tags[]`, `partnerGroups[]` (`{ label?, items[] }`), `people[]` (`{ name, role? }`), `links[]`.
+- `partnerGroups` and `people` render as the **With thanks to** credits block. Partner communities are listed in `partnerGroups`; approved individual names go in `people` with roles only when supplied. Do not add names that aren't approved.
+- `featuredStartups` renders a highlighted box with the disclaimer "These startups belong to their founders — my role was judging and testing only" (used by Nova's Launchpad stories).
+- `storyGalleries` in `story-images.ts` builds `images[]` from numbered WebPs with a small `gallery(set, entries)` helper. Shared Assets folders feed two stories each: `qa-tester` → `nova-launchpad-qa` + `novas-launchpad-2026`; `hosting` → `awsup-host` + `build-over-nights`.
+- Stories with no Assets folder are text-only: `cisco-cadet` and `kirovers-workshop` (`images: []`, no gallery section; KiroVerse links to its promo reel).
+- `StoryLink` renders `#story/<slug>` anchors. Normal click opens the overlay and pushes a history entry; Ctrl/Cmd/Shift/middle click follows the URL (works in a new tab). Closing uses `history.back()` when the overlay was opened from the page (restores scroll + focus) or `replaceState` for direct deep links. Prev/Next swaps the hash in place with `replaceState`.
+- `StoryReader` locks body scroll, traps focus inside the overlay (Esc closes), and ignores Esc/Tab while the photo lightbox (`[data-story-lightbox]`) is open. Keep new story UI above the grain layer (`body::after` is `z-70`; reader is `z-[75]`, lightbox `z-[95]`, custom cursor `z-10000`).
 
 ### `creative.ts` — quote + tiles
 
@@ -203,7 +223,9 @@ export const otherEvents: EventStub[] = [
 - [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used (currently "Stack — to be confirmed"); optional repo/Devpost links.
 - [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
 - [ ] **Creative tiles 02–04:** post/video URLs and optional thumbnails; confirm a Facebook or LinkedIn link for the KiroVerse reel if preferred.
-- [ ] **"Also in the room":** dates for AWS Student Community Day Mega Manila 2026, FIFA × AFC Agentic Football Cup Workshop, and Founders Live in Manila; any per-event video documentation links.
+- [ ] **"Also in the room":** exact dates for AWS Student Community Day Mega Manila 2026 and Founders Live in Manila (both currently labeled 2026; the Agentic Football Cup is June 12, 2026 from its poster); any per-event video documentation links.
+- [ ] **Story galleries:** all 137 images from the Assets folders are included by design (including badges and pitch slides). Review `#story/enovassador`, `#story/nova-launchpad-qa`, `#story/aws-student-community-day`, `#story/founders-live-manila`, and the other galleries if any visible name should be blurred or removed later; alt text stays descriptive and never transcribes contact details.
+- [ ] **Story text-only entries:** add photos to `cisco-cadet` and `kirovers-workshop` if assets become available (currently rendered without a gallery section).
 - [ ] **CV:** the current `public/cv/revo-jalandoni-cv.pdf` includes a phone number — replace with a phone-free version if desired.
 - [ ] **Open Graph / Twitter tags + `/og.png`** in `index.html`.
 - [ ] **Later phase:** dark theme toggle.

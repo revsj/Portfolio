@@ -4,6 +4,7 @@ import type { EventItem, EventStub } from './types'
 export const featuredEvents: EventItem[] = [
   {
     id: 'build-over-nights',
+    storySlug: 'build-over-nights',
     dateLabel: 'OCT 3–4, 2026',
     name: 'AWS Build Over Nights: Build x Kiro Quick Overnights',
     badge: 'Host',
@@ -38,6 +39,7 @@ export const featuredEvents: EventItem[] = [
   },
   {
     id: 'buildspace-2-0',
+    storySlug: 'buildspace-2-0',
     dateLabel: 'NOV 14–15, 2026',
     name: 'Buildspace 2.0',
     badge: 'Speaker',
@@ -61,6 +63,7 @@ export const featuredEvents: EventItem[] = [
   },
   {
     id: 'novas-launchpad-2026',
+    storySlug: 'novas-launchpad-2026',
     dateLabel: 'NOV 29, 2026',
     name: "Nova's Launchpad 2026",
     location: 'AIM Conference Center, Makati',
@@ -95,6 +98,7 @@ export const featuredEvents: EventItem[] = [
 export const otherEvents: EventStub[] = [
   {
     name: 'FWDP Community Day',
+    storySlug: 'fwdp-community-day',
     dateLabel: 'JAN 13, 2024',
     role: 'Attendee',
     note: 'Filipino Web Development Peers at UCP C.I.T week',
@@ -118,6 +122,7 @@ export const otherEvents: EventStub[] = [
   },
   {
     name: 'KiroVerse Workshop',
+    storySlug: 'kirovers-workshop',
     dateLabel: 'JUN 19, 2026',
     role: 'Participant',
     note: 'Created the promo and engagement video',
@@ -126,6 +131,7 @@ export const otherEvents: EventStub[] = [
   },
   {
     name: 'AWS Student Community Day Mega Manila 2026',
+    storySlug: 'aws-student-community-day',
     role: 'Participant · Content creator',
     note: 'Created event content and interviewed attendees',
     images: [
@@ -153,6 +159,7 @@ export const otherEvents: EventStub[] = [
   },
   {
     name: 'FIFA × AFC Agentic Football Cup Workshop',
+    storySlug: 'agentic-football-cup',
     role: 'Participant',
     note: 'Team eNovabytes · explored Amazon Bedrock AgentCore; did not win',
     images: [
@@ -181,6 +188,7 @@ export const otherEvents: EventStub[] = [
   },
   {
     name: 'Founders Live in Manila',
+    storySlug: 'founders-live-manila',
     role: 'Attendee',
     note: 'Startup showcase by Seekers Guild',
     images: [

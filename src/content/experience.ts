@@ -37,6 +37,7 @@ export const campaignFeature: CampaignFeature = {
       alt: 'Revo Jalandoni speaking into a microphone on stage in front of a slide reading “Campaign concept: Code Your Break with Nescafé”, with the AWS User Group e:Novators PH and Hey Roomie logos.',
     },
   ],
+  storySlug: 'nescafe-campaign',
 }
 
 export const experienceGroups: ExperienceGroup[] = [
@@ -47,6 +48,7 @@ export const experienceGroups: ExperienceGroup[] = [
     items: [
       {
         id: 'boho-haven',
+        storySlug: 'boho-haven',
         period: 'Aug – Nov 2026',
         org: 'Boho Haven',
         role: 'Web Developer',
@@ -78,6 +80,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'tfiore',
+        storySlug: 'tfiore',
         period: 'May – Jun 2025',
         org: 'T’Fiore Bouquet Business',
         role: 'Web Developer',
@@ -104,6 +107,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'pahayagang-palanyag',
+        storySlug: 'pahayagang-palanyag',
         period: 'Apr – Jun 2025',
         org: 'Pahayagang Palanyag',
         role: 'Web Developer',
@@ -136,6 +140,7 @@ export const experienceGroups: ExperienceGroup[] = [
     items: [
       {
         id: 'enovassador',
+        storySlug: 'enovassador',
         period: 'May 2026 – Dec 2026',
         org: 'AWS User Group e:Novators Philippines',
         role: 'e:Novassador (Ambassador)',
@@ -179,6 +184,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'nova-launchpad-qa',
+        storySlug: 'nova-launchpad-qa',
         period: 'Nov 29, 2026',
         org: "Nova's Launchpad 2026",
         role: 'QA Judge — e:Novassadors’ Choice Award',
@@ -212,6 +218,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'awsup-host',
+        storySlug: 'awsup-host',
         period: 'Oct 3–4, 2026',
         org: 'AWS User Group Philippines · Programs Department',
         role: 'Host',
@@ -242,6 +249,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'cisco-cadet',
+        storySlug: 'cisco-cadet',
         period: '2026',
         org: 'Cisco NetConnect / CNCP',
         role: 'Enterprise Networking Cadet',
@@ -261,6 +269,7 @@ export const experienceGroups: ExperienceGroup[] = [
     items: [
       {
         id: 'scimatech',
+        storySlug: 'scimatech',
         period: 'Sep 2024',
         org: 'Scimatech',
         role: 'President, A³nnovators',
@@ -293,6 +302,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'technical-head',
+        storySlug: 'technical-head',
         period: 'Nov 2024',
         org: 'Room play-based performance',
         role: 'Head Director of Technicals',
@@ -325,6 +335,7 @@ export const experienceGroups: ExperienceGroup[] = [
       },
       {
         id: 'broadway-production',
+        storySlug: 'broadway-production',
         period: 'Dec 2024 – Feb 2025',
         org: 'Broadway-style auditorium production',
         role: 'Technicals Director, BLOCK 1 STEM AM',

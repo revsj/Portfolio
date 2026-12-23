@@ -60,6 +60,8 @@ export type ExperienceItem = {
   links?: ProjectLink[]
   /** Photos shown as a slideshow beside the entry */
   images?: ImageAsset[]
+  /** Opens the full story overlay at `#story/<slug>` */
+  storySlug?: string
 }
 
 export type ExperienceGroup = {
@@ -83,6 +85,8 @@ export type CampaignFeature = {
   scope: string
   skills: string[]
   images?: ImageAsset[]
+  /** Opens the full story overlay at `#story/<slug>` */
+  storySlug?: string
 }
 
 export type EventItem = {
@@ -94,6 +98,8 @@ export type EventItem = {
   tone?: BadgeTone
   points: string[]
   images?: ImageAsset[]
+  /** Opens the full story overlay at `#story/<slug>` */
+  storySlug?: string
 }
 
 export type EventStub = {
@@ -105,6 +111,8 @@ export type EventStub = {
   linkLabel?: string
   /** Optional photo set — expands inline as a slideshow */
   images?: ImageAsset[]
+  /** Opens the full story overlay at `#story/<slug>` */
+  storySlug?: string
 }
 
 export type CreativeItem = {
@@ -136,4 +144,36 @@ export type Certification = {
 export type CertificationGroup = {
   source: string
   items: Certification[]
+}
+
+export type StoryPerson = {
+  name: string
+  role?: string
+}
+
+export type StoryPartnerGroup = {
+  label?: string
+  items: string[]
+}
+
+/** Full article shown in the deep-linked reading overlay (`#story/<slug>`) */
+export type Story = {
+  slug: string
+  kind: 'experience' | 'event'
+  /** Short uppercase label above the title, e.g. "Experience · Web development" */
+  kicker: string
+  title: string
+  dateLabel?: string
+  role?: string
+  venue?: string
+  summary: string
+  paragraphs: string[]
+  takeaways?: string[]
+  quote?: { text: string; attribution?: string }
+  featuredStartups?: string[]
+  tags?: string[]
+  partnerGroups?: StoryPartnerGroup[]
+  people?: StoryPerson[]
+  links?: ProjectLink[]
+  images: ImageAsset[]
 }

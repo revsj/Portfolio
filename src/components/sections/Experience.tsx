@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { campaignFeature, experienceGroups } from '../../content/experience'
 import { cn } from '../../lib/cn'
+import { StoryLink } from '../story/StoryLink'
 import { Section } from '../layout/Section'
 import { Badge } from '../ui/Badge'
 import { Slideshow } from '../ui/Slideshow'
@@ -43,6 +44,12 @@ function CampaignFeature() {
           <blockquote className="mt-5 max-w-2xl border-l-2 border-caramel pl-4 font-serif text-xl leading-snug text-espresso italic md:text-2xl">
             {campaign.quote}
           </blockquote>
+
+          {campaign.storySlug ? (
+            <div className="mt-6">
+              <StoryLink slug={campaign.storySlug} />
+            </div>
+          ) : null}
         </div>
 
         {campaign.images ? (
@@ -199,6 +206,16 @@ export function Experience() {
                             )
                           })}
                         </ul>
+                      ) : null}
+
+                      {item.storySlug ? (
+                        <div
+                          className={cn(
+                            item.links && item.links.length > 0 ? 'mt-3' : 'mt-5',
+                          )}
+                        >
+                          <StoryLink slug={item.storySlug} />
+                        </div>
                       ) : null}
                     </div>
 

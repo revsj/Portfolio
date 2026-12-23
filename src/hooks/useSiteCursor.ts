@@ -69,6 +69,8 @@ export function useSiteCursor() {
     let pill = false
     let invert = false
     let targetText = ''
+    let lastX = 0
+    let lastY = 0
     let rafMove = 0
     let rafLabel = 0
 
@@ -133,40 +135,51 @@ export function useSiteCursor() {
       apply()
     }
 
+    /** Re-evaluate what sits under the pointer at (px, py). */
+    const refreshAt = (px: number, py: number) => {
+      moved = true
+      inside = true
+      wrapper.style.transform = `translate3d(${px}px, ${py}px, 0)`
+
+      const el = document.elementFromPoint(px, py)
+      if (!el) {
+        setTextMode(false)
+        return
+      }
+
+      invert = Boolean(el.closest('[data-cursor-invert]'))
+      const interactive = el.closest(INTERACTIVE_SELECTOR)
+
+      if (interactive) {
+        hover = true
+        const resolved = resolveLabel(interactive)
+        pill = resolved.pill
+        animateLabel(resolved.text)
+        setTextMode(false)
+      } else {
+        hover = false
+        pill = false
+        setTextMode(isOverText(px, py, el))
+        animateLabel('')
+      }
+
+      apply()
+    }
+
     const onPointerMove = (event: PointerEvent) => {
       if (!enabled || event.pointerType === 'touch') return
-      const px = event.clientX
-      const py = event.clientY
+      lastX = event.clientX
+      lastY = event.clientY
       cancelAnimationFrame(rafMove)
-      rafMove = requestAnimationFrame(() => {
-        moved = true
-        inside = true
-        wrapper.style.transform = `translate3d(${px}px, ${py}px, 0)`
+      rafMove = requestAnimationFrame(() => refreshAt(lastX, lastY))
+    }
 
-        const el = document.elementFromPoint(px, py)
-        if (!el) {
-          setTextMode(false)
-          return
-        }
-
-        invert = Boolean(el.closest('[data-cursor-invert]'))
-        const interactive = el.closest(INTERACTIVE_SELECTOR)
-
-        if (interactive) {
-          hover = true
-          const resolved = resolveLabel(interactive)
-          pill = resolved.pill
-          animateLabel(resolved.text)
-          setTextMode(false)
-        } else {
-          hover = false
-          pill = false
-          setTextMode(isOverText(px, py, el))
-          animateLabel('')
-        }
-
-        apply()
-      })
+    // Overlays and dialogs can open under a stationary pointer after a click;
+    // refresh so a stale "Read story" / "Enlarge" label doesn't float above them.
+    const onClick = () => {
+      if (!enabled || !moved) return
+      cancelAnimationFrame(rafMove)
+      rafMove = requestAnimationFrame(() => refreshAt(lastX, lastY))
     }
 
     const onPointerDown = (event: PointerEvent) => {
@@ -219,6 +232,7 @@ export function useSiteCursor() {
     document.addEventListener('pointermove', onPointerMove, { passive: true })
     document.addEventListener('pointerdown', onPointerDown, { passive: true })
     document.addEventListener('pointerup', onPointerUp, { passive: true })
+    document.addEventListener('click', onClick, { passive: true })
     document.addEventListener('mouseleave', onLeave)
     document.addEventListener('mouseenter', onEnter)
     window.addEventListener('blur', onPointerUp)
@@ -231,6 +245,7 @@ export function useSiteCursor() {
       document.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('pointerup', onPointerUp)
+      document.removeEventListener('click', onClick)
       document.removeEventListener('mouseleave', onLeave)
       document.removeEventListener('mouseenter', onEnter)
       window.removeEventListener('blur', onPointerUp)

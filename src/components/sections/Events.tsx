@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { featuredEvents, otherEvents } from '../../content/events'
 import { Section } from '../layout/Section'
+import { StoryLink } from '../story/StoryLink'
 import { Badge } from '../ui/Badge'
 import { Slideshow } from '../ui/Slideshow'
 
@@ -77,6 +78,12 @@ export function Events() {
                 />
               ) : null}
             </div>
+
+            {event.storySlug ? (
+              <div className="mt-5">
+                <StoryLink slug={event.storySlug} />
+              </div>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -121,6 +128,9 @@ export function Events() {
                         <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
                           {event.dateLabel}
                         </span>
+                      ) : null}
+                      {event.storySlug ? (
+                        <StoryLink slug={event.storySlug} variant="inline" label="Read story" />
                       ) : null}
                       {hasPhotos && event.images ? (
                         <button

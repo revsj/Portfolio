@@ -8,6 +8,7 @@ import { Hero } from './components/sections/Hero'
 import { Marquee } from './components/sections/Marquee'
 import { Projects } from './components/sections/Projects'
 import { SiteCursor } from './components/ui/SiteCursor'
+import { StoryReader } from './components/story/StoryReader'
 import { useReveal } from './hooks/useReveal'
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
       </main>
 
       <Contact />
+      <StoryReader />
     </div>
   )
 }
