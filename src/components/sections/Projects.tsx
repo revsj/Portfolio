@@ -435,6 +435,7 @@ export function Projects() {
       {/* Hover preview — follows the pointer on mouse devices, hidden from assistive tech */}
       <div
         ref={previewRef}
+        data-dot-overlay
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-0 z-40 hidden overflow-hidden border border-espresso bg-cream opacity-0 shadow-none transition-opacity duration-150 md:block"
         style={{ width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT }}

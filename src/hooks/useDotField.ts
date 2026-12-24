@@ -15,6 +15,11 @@ const DAMPING = 14
 const ACCENT_MIX = 0.65
 
 const COMPACT_WIDTH = 640
+const COMPACT_HIDE = 0.035
+const COMPACT_SHOW = 0.05
+const COMPACT_SPARSE = 0.14
+const COMPACT_DENSE = 0.28
+const COMPACT_HYSTERESIS = 0.02
 const POINTER_CLEARANCE = 0.97
 const MIN_DOT_ALPHA = 0.015
 
@@ -89,6 +94,8 @@ export function useDotField() {
     let dotRadius = 1.35
     let count = 0
     let gridCols = 0
+    let compactStride: number | null = null
+    let lastStride = 1
 
     let homeX = new Float32Array(0)
     let homeY = new Float32Array(0)
@@ -145,6 +152,8 @@ export function useDotField() {
 
       gridCols = cols
       count = cols * rows
+      compactStride = null
+      lastStride = 1
       homeX = new Float32Array(count)
       homeY = new Float32Array(count)
       phase = new Float32Array(count)
@@ -170,14 +179,47 @@ export function useDotField() {
     }
 
     const strideForViewport = () => {
-      if (width >= COMPACT_WIDTH || !mask.ready) return 1
+      if (width >= COMPACT_WIDTH) {
+        compactStride = null
+        return 1
+      }
+      if (!mask.ready) return 1
+
       // Compact screens have less open background: thin or hide the grid when
-      // very little of the viewport is free of content.
+      // very little of the viewport is free of content. Wider enter/exit bands
+      // keep the density from popping while scrolling across a threshold.
       const free = mask.freeRatio
-      if (free < 0.035) return 0
-      if (free < 0.14) return 3
-      if (free < 0.28) return 2
-      return 1
+      const current = compactStride
+      if (current === null) {
+        if (free < COMPACT_HIDE) compactStride = 0
+        else if (free < COMPACT_SPARSE) compactStride = 3
+        else if (free < COMPACT_DENSE) compactStride = 2
+        else compactStride = 1
+        return compactStride
+      }
+
+      let next = current
+      if (current === 0) {
+        if (free >= COMPACT_SHOW) {
+          if (free >= COMPACT_DENSE + COMPACT_HYSTERESIS) next = 1
+          else if (free >= COMPACT_SPARSE + COMPACT_HYSTERESIS) next = 2
+          else next = 3
+        }
+      } else if (free < COMPACT_HIDE) {
+        next = 0
+      } else if (current === 1) {
+        if (free < COMPACT_DENSE - COMPACT_HYSTERESIS) {
+          next = free < COMPACT_SPARSE - COMPACT_HYSTERESIS ? 3 : 2
+        }
+      } else if (current === 2) {
+        if (free >= COMPACT_DENSE + COMPACT_HYSTERESIS) next = 1
+        else if (free < COMPACT_SPARSE - COMPACT_HYSTERESIS) next = 3
+      } else if (free >= COMPACT_SPARSE + COMPACT_HYSTERESIS) {
+        next = free >= COMPACT_DENSE + COMPACT_HYSTERESIS ? 1 : 2
+      }
+
+      compactStride = next
+      return next
     }
 
     const dotIsKept = (index: number, stride: number) => {
@@ -217,6 +259,16 @@ export function useDotField() {
       if (count === 0) return
 
       const stride = strideForViewport()
+      if (stride !== lastStride) {
+        if (stride === 0) {
+          offsetX.fill(0)
+          offsetY.fill(0)
+          velocityX.fill(0)
+          velocityY.fill(0)
+          affected.length = 0
+        }
+        lastStride = stride
+      }
       ctx.clearRect(0, 0, width, height)
       if (stride === 0) {
         affected.length = 0
@@ -516,7 +568,18 @@ export function useDotField() {
 
     let layoutRaf = 0
     let maskRaf = 0
+    let overlayRaf = 0
     let disposed = false
+    const pendingOverlays = new Set<Element>()
+
+    const redrawMasked = () => {
+      if (reducedMotion.matches) {
+        drawStatic()
+      } else {
+        drawFrame(performance.now(), 0)
+        if (!running) startLoop()
+      }
+    }
 
     const scheduleMaskRender = () => {
       if (maskRaf) return
@@ -528,22 +591,39 @@ export function useDotField() {
       })
     }
 
+    const scheduleOverlayRefresh = (root: Element) => {
+      pendingOverlays.add(root)
+      if (overlayRaf) return
+      overlayRaf = requestAnimationFrame(() => {
+        overlayRaf = 0
+        if (disposed) return
+        // A full layout refresh in this frame will rescan these subtrees too.
+        if (layoutRaf) {
+          pendingOverlays.clear()
+          return
+        }
+        for (const overlay of pendingOverlays) mask.refreshElement(overlay)
+        pendingOverlays.clear()
+        redrawMasked()
+      })
+    }
+
     const scheduleLayoutRefresh = () => {
       if (layoutRaf) return
       layoutRaf = requestAnimationFrame(() => {
         layoutRaf = 0
         if (disposed) return
+        if (overlayRaf) {
+          cancelAnimationFrame(overlayRaf)
+          overlayRaf = 0
+        }
+        pendingOverlays.clear()
         if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
           resize()
           return
         }
         mask.refreshLayout()
-        if (reducedMotion.matches) {
-          drawStatic()
-        } else {
-          drawFrame(performance.now(), 0)
-          if (!running) startLoop()
-        }
+        redrawMasked()
       })
     }
 
@@ -571,6 +651,12 @@ export function useDotField() {
         target instanceof HTMLIFrameElement ||
         target === document
       ) {
+        const overlay =
+          target instanceof Element ? target.closest('[data-dot-overlay]') : null
+        if (overlay) {
+          scheduleOverlayRefresh(overlay)
+          return
+        }
         scheduleLayoutRefresh()
       }
     }
@@ -589,16 +675,29 @@ export function useDotField() {
           return
         }
       }
+      const overlay = target.closest('[data-dot-overlay]')
+      if (overlay) {
+        scheduleOverlayRefresh(overlay)
+        return
+      }
       scheduleLayoutRefresh()
     }
 
     const onMutations: MutationCallback = (records) => {
       for (const record of records) {
         const target = record.target
-        if (
-          target instanceof Element &&
-          target.closest('.site-cursor, .site-dots, .intro, .marquee-track')
-        ) {
+        const element =
+          target instanceof Element ? target : target.parentElement
+        if (!element) {
+          scheduleLayoutRefresh()
+          return
+        }
+        if (element.closest('.site-cursor, .site-dots, .intro, .marquee-track')) {
+          continue
+        }
+        const overlay = element.closest('[data-dot-overlay]')
+        if (overlay) {
+          scheduleOverlayRefresh(overlay)
           continue
         }
         scheduleLayoutRefresh()
@@ -665,6 +764,8 @@ export function useDotField() {
       if (resizeRaf) cancelAnimationFrame(resizeRaf)
       if (layoutRaf) cancelAnimationFrame(layoutRaf)
       if (maskRaf) cancelAnimationFrame(maskRaf)
+      if (overlayRaf) cancelAnimationFrame(overlayRaf)
+      pendingOverlays.clear()
       observer.disconnect()
       contentObserver.disconnect()
       mutationObserver.disconnect()

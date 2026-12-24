@@ -10,10 +10,13 @@
 
 const MASK_SCALE = 3
 
+// Three box-blur passes spread about 9px past the expanded blocker box, so a
+// 20px fade expands by 10px and still leaves the full clear buffer before the
+// soft edge begins (desktop ~29px clear / ~18px fade, compact ~25px clear).
 const DESKTOP_BUFFER = 28
-const DESKTOP_FADE = 28
+const DESKTOP_FADE = 20
 const COMPACT_BUFFER = 24
-const COMPACT_FADE = 24
+const COMPACT_FADE = 20
 
 const IGNORE_SUBTREE =
   '.site-dots, .site-cursor, .intro, .sr-only, .marquee-track, script, style, noscript, template, link, meta'
@@ -57,6 +60,8 @@ type StoredBox = {
   right: number
   bottom: number
   fixed: boolean
+  /** Outermost fixed/sticky subtree this box belongs to, for cheap refreshes. */
+  owner: Element | null
 }
 
 type CheckVisibility = (options?: {
@@ -70,6 +75,8 @@ export type DotMask = {
   configure: (width: number, height: number, compact: boolean) => void
   /** Re-scan page content and redraw the mask. */
   refreshLayout: () => void
+  /** Re-scan one fixed overlay subtree (e.g. a pointer-following preview). */
+  refreshElement: (root: Element) => void
   /** Redraw the mask from cached content boxes (e.g. while scrolling). */
   render: () => void
   /** Allowed alpha (0..1) at a CSS-pixel viewport coordinate. */
@@ -155,7 +162,11 @@ function isVisible(el: Element, styles: CSSStyleDeclaration): boolean {
   return true
 }
 
-function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
+function collectContentBoxes(
+  scrollX: number,
+  scrollY: number,
+  refreshRoot?: Element,
+): StoredBox[] {
   const boxes: StoredBox[] = []
   const range = document.createRange()
 
@@ -163,16 +174,18 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
   // their final position; the document does not resize, so reserve the union
   // of the current and final boxes for the whole transition.
   const revealLifts = new Map<Element, number>()
-  const revealElements = document.querySelectorAll('[data-reveal]')
-  for (let i = 0; i < revealElements.length; i += 1) {
-    const el = revealElements[i]
-    const transform = getComputedStyle(el).transform
-    if (!transform || transform === 'none') continue
-    const match = transform.match(/^matrix\(([^)]+)\)$/)
-    if (!match) continue
-    const parts = match[1].split(',').map(Number)
-    const translateY = Number.isFinite(parts[5]) ? parts[5] : 0
-    if (translateY > 0) revealLifts.set(el, translateY)
+  if (!refreshRoot) {
+    const revealElements = document.querySelectorAll('[data-reveal]')
+    for (let i = 0; i < revealElements.length; i += 1) {
+      const el = revealElements[i]
+      const transform = getComputedStyle(el).transform
+      if (!transform || transform === 'none') continue
+      const match = transform.match(/^matrix\(([^)]+)\)$/)
+      if (!match) continue
+      const parts = match[1].split(',').map(Number)
+      const translateY = Number.isFinite(parts[5]) ? parts[5] : 0
+      if (translateY > 0) revealLifts.set(el, translateY)
+    }
   }
 
   const addViewportRect = (
@@ -181,12 +194,13 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
     right: number,
     bottom: number,
     fixed: boolean,
+    owner: Element | null,
     lift = 0,
   ) => {
     const shiftedTop = top - lift
     if (right - left <= 0.25 || bottom - shiftedTop <= 0.25) return
     if (fixed) {
-      boxes.push({ left, top: shiftedTop, right, bottom, fixed: true })
+      boxes.push({ left, top: shiftedTop, right, bottom, fixed: true, owner })
     } else {
       boxes.push({
         left: left + scrollX,
@@ -194,33 +208,67 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
         right: right + scrollX,
         bottom: bottom + scrollY,
         fixed: false,
+        owner,
       })
     }
   }
 
-  const addRect = (rect: DOMRect, fixed: boolean, lift = 0) => {
-    addViewportRect(rect.left, rect.top, rect.right, rect.bottom, fixed, lift)
+  const addRect = (
+    rect: DOMRect,
+    fixed: boolean,
+    owner: Element | null,
+    lift = 0,
+  ) => {
+    addViewportRect(
+      rect.left,
+      rect.top,
+      rect.right,
+      rect.bottom,
+      fixed,
+      owner,
+      lift,
+    )
   }
 
-  const addTextNode = (node: Text, fixed: boolean, lift: number) => {
+  const addTextNode = (
+    node: Text,
+    fixed: boolean,
+    owner: Element | null,
+    lift: number,
+  ) => {
     if (!node.nodeValue || !node.nodeValue.trim()) return
     range.selectNodeContents(node)
     const rects = range.getClientRects()
     for (let i = 0; i < rects.length; i += 1) {
       const rect = rects[i]
-      addViewportRect(rect.left, rect.top, rect.right, rect.bottom, fixed, lift)
+      addViewportRect(
+        rect.left,
+        rect.top,
+        rect.right,
+        rect.bottom,
+        fixed,
+        owner,
+        lift,
+      )
     }
   }
 
-  const walk = (el: Element, fixedAncestor: boolean, revealEl: Element | null) => {
+  const walk = (
+    el: Element,
+    fixedAncestor: boolean,
+    revealEl: Element | null,
+    fixedOwner: Element | null,
+  ) => {
     if (el.matches(IGNORE_SUBTREE)) return
 
     const styles = getComputedStyle(el)
     if (styles.display === 'none') return
     if (!isVisible(el, styles)) return
 
-    const fixed =
-      fixedAncestor || styles.position === 'fixed' || styles.position === 'sticky'
+    const positionedFixed =
+      styles.position === 'fixed' || styles.position === 'sticky'
+    const fixed = fixedAncestor || positionedFixed
+    const owner = fixedOwner ?? (positionedFixed ? el : null)
     const tag = el.tagName
     const role = (el.getAttribute('role') ?? '').toLowerCase()
     const rect = el.getBoundingClientRect()
@@ -231,7 +279,7 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
     // Media, icons, controls and explicit content roles are avoided as whole
     // boxes; their children do not need separate handling.
     if (hasSize && (ATOM_TAGS.has(tag) || ATOM_ROLES.has(role))) {
-      addRect(rect, fixed, lift)
+      addRect(rect, fixed, owner, lift)
       return
     }
 
@@ -243,7 +291,7 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
       const hasShadow = Boolean(styles.boxShadow) && styles.boxShadow !== 'none'
 
       if (hasBackground || hasBackgroundImage || hasShadow) {
-        addRect(rect, fixed, lift)
+        addRect(rect, fixed, owner, lift)
       } else {
         for (const side of BORDER_SIDES) {
           const width = Number.parseFloat(
@@ -265,6 +313,7 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
               rect.right,
               rect.top + width,
               fixed,
+              owner,
               lift,
             )
           } else if (side === 'Right') {
@@ -274,6 +323,7 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
               rect.right,
               rect.bottom,
               fixed,
+              owner,
               lift,
             )
           } else if (side === 'Bottom') {
@@ -283,6 +333,7 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
               rect.right,
               rect.bottom,
               fixed,
+              owner,
               lift,
             )
           } else {
@@ -292,6 +343,7 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
               rect.left + width,
               rect.bottom,
               fixed,
+              owner,
               lift,
             )
           }
@@ -300,17 +352,21 @@ function collectContentBoxes(scrollX: number, scrollY: number): StoredBox[] {
     }
 
     for (let node = el.firstChild; node; node = node.nextSibling) {
-      if (node.nodeType === Node.TEXT_NODE) addTextNode(node as Text, fixed, lift)
+      if (node.nodeType === Node.TEXT_NODE) {
+        addTextNode(node as Text, fixed, owner, lift)
+      }
     }
 
     for (let child = el.firstElementChild; child; child = child.nextElementSibling) {
-      walk(child, fixed, activeReveal)
+      walk(child, fixed, activeReveal, owner)
     }
   }
 
-  if (document.body) {
+  if (refreshRoot) {
+    walk(refreshRoot, true, null, refreshRoot)
+  } else if (document.body) {
     for (let child = document.body.firstElementChild; child; child = child.nextElementSibling) {
-      walk(child, false, null)
+      walk(child, false, null, null)
     }
   }
 
@@ -486,6 +542,17 @@ export function createDotMask(): DotMask {
     render()
   }
 
+  const refreshElement = (root: Element) => {
+    boxes = boxes.filter((box) => box.owner !== root)
+    if (root.isConnected) {
+      const scrollX = window.scrollX || 0
+      const scrollY = window.scrollY || 0
+      const refreshed = collectContentBoxes(scrollX, scrollY, root)
+      for (let i = 0; i < refreshed.length; i += 1) boxes.push(refreshed[i])
+    }
+    render()
+  }
+
   const sample = (x: number, y: number) => {
     if (!maskReady || maskWidth <= 0 || maskHeight <= 0) return 1
     const px = clamp(Math.floor(x / MASK_SCALE), 0, maskWidth - 1)
@@ -508,6 +575,7 @@ export function createDotMask(): DotMask {
   return {
     configure,
     refreshLayout,
+    refreshElement,
     render,
     sample,
     composite,
