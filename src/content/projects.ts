@@ -18,6 +18,13 @@ export const projects: Project[] = [
     focus: ['Space technology', 'Geospatial data', 'Data visualization', 'Research & analysis'],
     contributions: ['Ideation', 'Planning', 'Data work'],
     contributionsNote: 'Development was handled by teammates.',
+    teamMembers: [
+      'John Ray Cacananta',
+      'Franco Patrick Perez',
+      'Gabriel John Solomon',
+      'Alvin Dellomas',
+      'James Fontanilla',
+    ],
     stackUsed: [],
     links: [{ label: 'Live prototype', url: 'https://terrawindow.vercel.app/' }],
     cover: {
@@ -154,6 +161,7 @@ export const projects: Project[] = [
     focus: ['Data science', 'Fuzzy decision systems', 'AI-assisted analysis', 'Food safety', 'Public health'],
     contributions: ['Ideation', 'Planning', 'Data work'],
     contributionsNote: 'Development was handled by teammates.',
+    teamMembers: ['Gabriel John Solomon', 'Alvin Dellomas', 'John Ray Cacananta'],
     stackUsed: [],
     links: [{ label: 'Live app', url: 'https://mantika-check.vercel.app/app' }],
     cover: {

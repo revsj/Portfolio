@@ -33,6 +33,7 @@ export type Project = {
   contributions: string[]
   /** Optional honest note, e.g. when teammates handled development */
   contributionsNote?: string
+  teamMembers?: string[]
   /** Only technologies confirmed as used in this project */
   stackUsed: string[]
   links: ProjectLink[]
@@ -78,6 +79,7 @@ export type CampaignFeature = {
   whatDid: string[]
   scope: string
   skills: string[]
+  links?: ProjectLink[]
   images?: ImageAsset[]
   /** Opens the full story overlay at `#story/<slug>` */
   storySlug?: string

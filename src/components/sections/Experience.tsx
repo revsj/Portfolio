@@ -48,6 +48,26 @@ function CampaignFeature() {
               <StoryLink slug={campaign.storySlug} />
             </div>
           ) : null}
+
+          {campaign.links?.length ? (
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {campaign.links.map((link) => (
+                <li key={link.url}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor-label="Visit"
+                    className="inline-flex items-center gap-2 border border-espresso bg-cream px-3 py-2 font-mono text-[10.5px] leading-none font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:bg-espresso hover:text-cream"
+                  >
+                    {link.label}
+                    <span aria-hidden>↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         {campaign.images ? (

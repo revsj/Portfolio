@@ -24,6 +24,10 @@ export const campaignFeature: CampaignFeature = {
   ],
   scope:
     'UGC contest and amplification of a KOL post featuring Nadine Lustre.',
+  links: [
+    { label: 'Campaign reel 1', url: 'https://www.facebook.com/share/r/1CfCAAydzF/' },
+    { label: 'Campaign reel 2', url: 'https://www.facebook.com/share/r/1KzzyACt7b/' },
+  ],
   skills: [
     'Project leadership',
     'Campaign planning',

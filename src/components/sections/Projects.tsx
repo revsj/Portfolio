@@ -137,6 +137,20 @@ function ProjectSheet({
             </ul>
           </div>
 
+          {project.teamMembers?.length ? (
+            <div className="mt-7">
+              <SheetLabel>Team members</SheetLabel>
+              <ul className="mt-3 grid gap-2">
+                {project.teamMembers.map((member) => (
+                  <li key={member} className="flex items-baseline gap-2.5 text-[0.95rem] text-charcoal">
+                    <span aria-hidden className="size-1.5 shrink-0 -translate-y-px bg-caramel" />
+                    {member}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           {project.links.length > 0 ? (
             <div className="mt-7">
               <SheetLabel>Links</SheetLabel>
