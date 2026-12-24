@@ -6,6 +6,7 @@ import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
 import { Marquee } from './components/sections/Marquee'
 import { Projects } from './components/sections/Projects'
+import { DotField } from './components/ui/DotField'
 import { SiteCursor } from './components/ui/SiteCursor'
 import { StoryReader } from './components/story/StoryReader'
 import { useReveal } from './hooks/useReveal'
@@ -24,6 +25,7 @@ function App() {
         Skip to projects
       </a>
 
+      <DotField />
       <SiteCursor />
       <Header />
 

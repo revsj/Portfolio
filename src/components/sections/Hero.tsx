@@ -28,8 +28,6 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20"
     >
-      <div aria-hidden className="dot-field pointer-events-none absolute inset-0" />
-
       <Container className="relative">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-espresso pb-4 font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
           <p className="text-espresso">Portfolio — 2026</p>

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { NAV_ITEMS, SECTION_IDS, site } from '../../content/site'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { cn } from '../../lib/cn'
+import { THEME_CHANGE_EVENT } from '../../lib/theme'
 import { Container } from './Section'
 
 export function Header() {
@@ -19,6 +20,7 @@ export function Header() {
 
     const updateTheme = () => {
       root.dataset.theme = next ? 'dark' : 'light'
+      window.dispatchEvent(new Event(THEME_CHANGE_EVENT))
       setDark(next)
       document
         .querySelector('meta[name="theme-color"]')

@@ -40,6 +40,12 @@
   --spacing-margin: clamp(1.25rem, 4vw, 4rem);
 }
 
+/* Dot-field colors (the canvas reads these; they follow the theme switch). */
+:root {
+  --dot-color: #4a2c1d;
+  --dot-alpha: 0.2;
+}
+
 /* Keep the same Swiss Ink palette in both modes; swap its surface and ink roles. */
 html[data-theme='dark'] {
   --color-cream: #2b2420;
@@ -49,6 +55,8 @@ html[data-theme='dark'] {
   --color-muted: #e3d2bc;
   --color-line: #4a2c1d;
   --color-line-strong: #f5ece0;
+  --dot-color: #f5ece0;
+  --dot-alpha: 0.18;
 }
 
 @layer base {
@@ -128,12 +136,14 @@ html[data-theme='dark'] {
 }
 
 @layer components {
-  .dot-field {
-    background-image: radial-gradient(var(--color-espresso) 1px, transparent 1.25px);
-    background-size: 26px 26px;
-    opacity: 0.16;
-    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 38%, #000 10%, transparent 72%);
-    mask-image: radial-gradient(ellipse 75% 75% at 72% 38%, #000 10%, transparent 72%);
+  .site-dots {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
   .sheet-in {

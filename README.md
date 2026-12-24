@@ -30,6 +30,7 @@ npm run lint     # ESLint
 - **Location and time are not displayed** — no local clock, timezone, or home city in the hero, menu, or footer. Event venues and school/organization names stay as factual context.
 - **Custom cursor** follows the pointer on fine-pointer devices, types labels next to project rows and external links, flips color over `[data-cursor-invert]` blocks, re-checks what is under a stationary pointer after clicks, and becomes a vermilion caret over selectable text. Disabled on touch and under `prefers-reduced-motion`; form controls keep native cursor behavior.
 - **Theme** has a persistent light/dark toggle in the header. Both modes use the Swiss Ink palette, with the dark theme swapping surface and ink roles. When supported, a 2.5-second circular reveal expands from the toggle; reduced-motion preferences disable the animation.
+- **Interactive dot background** is one fixed, pointer-transparent canvas behind all content. A grid of small dots drifts gently, pushes away from the pointer with a spring back, and lets nearby dots shift toward cursor vermilion. Dots are soft brown in light mode and soft cream in dark mode, switching with the theme; touch taps and swipes react without blocking scroll. Paused while the tab is hidden and rendered as a static grid under `prefers-reduced-motion`.
 - **Depth motion** adds cursor-following 3D tilt to portfolio images on mouse hover and drag-responsive tilt on touch. Images ease back over 1.5 seconds; reduced-motion preferences disable the effect.
 - **Section dividers** use dashed cut lines with a scissors mark. The custom cursor becomes an orange caret over selectable text; form controls keep their native cursor.
 - **Motion** is limited to the marquee, section reveals, sheet open, and small hover transitions, and is disabled or reduced under `prefers-reduced-motion`.
@@ -45,7 +46,7 @@ src/
 │  ├─ layout/            Header, Section + Container
 │  ├─ sections/          Hero, Marquee, Projects, Experience, Events, About, Contact
 │  ├─ story/             StoryReader (overlay + hash history), StoryGallery (grid + lightbox), StoryLink, storyEvents
-│  └─ ui/                SiteCursor, Badge + Pending, Portrait, Slideshow, CertificateGallery
+│  └─ ui/                DotField, SiteCursor, Badge + Pending, Portrait, Slideshow, CertificateGallery
 ├─ content/              ← all copy and data live here (see docs/CONTENT.md)
 │  ├─ site.ts            name, roles, hero subline, email, portraits, CV, socials, nav
 │  ├─ projects.ts        5 featured projects + "More projects" strip
@@ -56,9 +57,9 @@ src/
 │  ├─ story-images.ts    photo gallery helpers + alt/caption for all 137 story images
 │  ├─ about.ts           bio, values, education, toolkit groups, certifications
 │  └─ types.ts           shared content types
-├─ hooks/                useSiteCursor, useHashOpen, useActiveSection, useReveal
-├─ lib/cn.ts             tiny className joiner
-├─ index.css             Tailwind v4 theme tokens + base + cursor/marquee/reveal styles
+├─ hooks/                useDotField, useSiteCursor, useImageDepth, useHashOpen, useActiveSection, useReveal
+├─ lib/                  cn.ts (className joiner), theme.ts (theme-change event name)
+├─ index.css             Tailwind v4 theme tokens + base + dot-field/cursor/marquee/reveal styles
 └─ App.tsx               page composition
 docs/CONTENT.md          how to add real photos, links, and missing info
 docs/portfolio-brief.md  approved source brief (internal reference)

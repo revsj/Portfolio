@@ -245,4 +245,3 @@ export const otherEvents: EventStub[] = [
 - [ ] **Story text-only entries:** add photos to `cisco-cadet` and `kirovers-workshop` if assets become available (currently rendered without a gallery section).
 - [ ] **CV:** the current `public/cv/revo-jalandoni-cv.pdf` includes a phone number — replace with a phone-free version if desired.
 - [ ] **Canonical + Open Graph / Twitter tags + `/og.png`** in `index.html` (canonical needs the production domain; hash overlays stay UI states, not separate indexable pages).
-- [ ] **Later phase:** dark theme toggle.
