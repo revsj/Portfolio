@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createDotMask } from '../lib/dotMask'
 import { THEME_CHANGE_EVENT } from '../lib/theme'
 
 const TAU = Math.PI * 2
@@ -12,6 +13,10 @@ const TOUCH_PUSH = 16
 const SPRING = 95
 const DAMPING = 14
 const ACCENT_MIX = 0.65
+
+const COMPACT_WIDTH = 640
+const POINTER_CLEARANCE = 0.97
+const MIN_DOT_ALPHA = 0.015
 
 type RGB = readonly [number, number, number]
 
@@ -56,8 +61,11 @@ function fitByte(value: number) {
  * Interactive dot grid rendered on one fixed canvas behind the page.
  *
  * - Slow sine drift keeps the grid gently alive.
+ * - A content mask hides dots behind text, media, cards, controls and pop-ups,
+ *   leaving a clear buffer with a soft fade into open background.
  * - A damped spring pushes dots away from mouse/pen/touch points, then eases
- *   them back; nearby dots blend toward the cursor vermilion.
+ *   them back; nearby dots blend toward the cursor vermilion. Only dots in
+ *   fully open areas react, and pushes are constrained to stay in open areas.
  * - Touch listeners are passive so taps and swipes never block scrolling.
  * - Pauses while the tab is hidden and draws a single static grid under
  *   `prefers-reduced-motion: reduce`.
@@ -73,12 +81,14 @@ export function useDotField() {
 
     const root = document.documentElement
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const mask = createDotMask()
 
     let width = 0
     let height = 0
     let spacing = 28
     let dotRadius = 1.35
     let count = 0
+    let gridCols = 0
 
     let homeX = new Float32Array(0)
     let homeY = new Float32Array(0)
@@ -133,6 +143,7 @@ export function useDotField() {
       const startX = (width - (cols - 1) * spacing) / 2
       const startY = (height - (rows - 1) * spacing) / 2
 
+      gridCols = cols
       count = cols * rows
       homeX = new Float32Array(count)
       homeY = new Float32Array(count)
@@ -154,24 +165,63 @@ export function useDotField() {
           index += 1
         }
       }
+
+      mask.configure(width, height, width < COMPACT_WIDTH)
     }
+
+    const strideForViewport = () => {
+      if (width >= COMPACT_WIDTH || !mask.ready) return 1
+      // Compact screens have less open background: thin or hide the grid when
+      // very little of the viewport is free of content.
+      const free = mask.freeRatio
+      if (free < 0.035) return 0
+      if (free < 0.14) return 3
+      if (free < 0.28) return 2
+      return 1
+    }
+
+    const dotIsKept = (index: number, stride: number) => {
+      if (stride === 0) return false
+      if (stride === 1 || gridCols <= 0) return true
+      const row = Math.floor(index / gridCols)
+      const col = index - row * gridCols
+      return row % stride === 0 && col % stride === 0
+    }
+
+    const dotClearance = (x: number, y: number) => (mask.ready ? mask.sample(x, y) : 1)
+
+    const canPushTo = (x: number, y: number) =>
+      !mask.ready || mask.sample(x, y) >= POINTER_CLEARANCE
 
     const drawStatic = () => {
       if (count === 0) return
       ctx.clearRect(0, 0, width, height)
+      const stride = strideForViewport()
+      if (stride === 0) return
+
       ctx.beginPath()
       for (let i = 0; i < count; i += 1) {
+        if (!dotIsKept(i, stride)) continue
         const x = homeX[i]
         const y = homeY[i]
+        if (dotClearance(x, y) < MIN_DOT_ALPHA) continue
         ctx.moveTo(x + dotRadius, y)
         ctx.arc(x, y, dotRadius, 0, TAU)
       }
       ctx.fillStyle = `rgba(${dotColor[0]}, ${dotColor[1]}, ${dotColor[2]}, ${dotAlpha})`
       ctx.fill()
+      mask.composite(ctx)
     }
 
     const drawFrame = (now: number, dt: number) => {
       if (count === 0) return
+
+      const stride = strideForViewport()
+      ctx.clearRect(0, 0, width, height)
+      if (stride === 0) {
+        affected.length = 0
+        return
+      }
 
       const targetStrength = pointer.active ? 1 : 0
       if (dt > 0 && pointer.strength !== targetStrength) {
@@ -192,11 +242,18 @@ export function useDotField() {
       const [accentR, accentG, accentB] = accentColor
       const t = now * 0.001
 
-      ctx.clearRect(0, 0, width, height)
       ctx.beginPath()
       affected.length = 0
 
       for (let i = 0; i < count; i += 1) {
+        if (!dotIsKept(i, stride)) {
+          offsetX[i] = 0
+          offsetY[i] = 0
+          velocityX[i] = 0
+          velocityY[i] = 0
+          continue
+        }
+
         const ph = phase[i]
         const driftX =
           Math.sin(t * 0.36 + ph) * 1.35 + Math.sin(t * 0.15 + ph * 0.5) * 0.9
@@ -205,13 +262,22 @@ export function useDotField() {
         const homeDriftX = homeX[i] + driftX
         const homeDriftY = homeY[i] + driftY
 
+        const clearance = dotClearance(homeDriftX, homeDriftY)
+        if (clearance < MIN_DOT_ALPHA) {
+          offsetX[i] = 0
+          offsetY[i] = 0
+          velocityX[i] = 0
+          velocityY[i] = 0
+          continue
+        }
+
         let ox = offsetX[i]
         let oy = offsetY[i]
         let vx = velocityX[i]
         let vy = velocityY[i]
         let mix = 0
 
-        if (hasPointer) {
+        if (hasPointer && clearance >= POINTER_CLEARANCE) {
           const dx = homeDriftX - pointerX
           const dy = homeDriftY - pointerY
           const distSq = dx * dx + dy * dy
@@ -230,6 +296,30 @@ export function useDotField() {
             vy += ay * dt
             ox += vx * dt
             oy += vy * dt
+
+            // Pushed dots must stay in fully open space; back off toward the
+            // home position if the spring would carry one into the buffer.
+            if (!canPushTo(homeDriftX + ox, homeDriftY + oy)) {
+              let accepted = false
+              for (const factor of [0.66, 0.33, 0]) {
+                const candidateX = ox * factor
+                const candidateY = oy * factor
+                if (canPushTo(homeDriftX + candidateX, homeDriftY + candidateY)) {
+                  ox = candidateX
+                  oy = candidateY
+                  vx *= 0.4
+                  vy *= 0.4
+                  accepted = true
+                  break
+                }
+              }
+              if (!accepted) {
+                ox = 0
+                oy = 0
+                vx = 0
+                vy = 0
+              }
+            }
           } else if (ox !== 0 || oy !== 0 || vx !== 0 || vy !== 0) {
             const ax = -ox * SPRING - vx * DAMPING
             const ay = -oy * SPRING - vy * DAMPING
@@ -289,6 +379,8 @@ export function useDotField() {
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`
         ctx.fill()
       }
+
+      mask.composite(ctx)
     }
 
     let raf = 0
@@ -406,6 +498,7 @@ export function useDotField() {
     const resize = () => {
       resizeRaf = 0
       buildGrid()
+      mask.refreshLayout()
       if (reducedMotion.matches) {
         resetMotion()
         drawStatic()
@@ -421,8 +514,101 @@ export function useDotField() {
       resizeRaf = requestAnimationFrame(resize)
     }
 
+    let layoutRaf = 0
+    let maskRaf = 0
+    let disposed = false
+
+    const scheduleMaskRender = () => {
+      if (maskRaf) return
+      maskRaf = requestAnimationFrame(() => {
+        maskRaf = 0
+        if (disposed) return
+        mask.render()
+        if (reducedMotion.matches) drawStatic()
+      })
+    }
+
+    const scheduleLayoutRefresh = () => {
+      if (layoutRaf) return
+      layoutRaf = requestAnimationFrame(() => {
+        layoutRaf = 0
+        if (disposed) return
+        if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
+          resize()
+          return
+        }
+        mask.refreshLayout()
+        if (reducedMotion.matches) {
+          drawStatic()
+        } else {
+          drawFrame(performance.now(), 0)
+          if (!running) startLoop()
+        }
+      })
+    }
+
+    const onScroll = (event: Event) => {
+      const target = event.target
+      if (
+        target === document ||
+        target === document.documentElement ||
+        target === window
+      ) {
+        scheduleMaskRender()
+        return
+      }
+      if (target instanceof Element && target.closest('.intro, [data-story-overlay], header')) {
+        return
+      }
+      scheduleLayoutRefresh()
+    }
+
+    const onAssetLoad = (event: Event) => {
+      const target = event.target
+      if (
+        target instanceof HTMLImageElement ||
+        target instanceof HTMLVideoElement ||
+        target instanceof HTMLIFrameElement ||
+        target === document
+      ) {
+        scheduleLayoutRefresh()
+      }
+    }
+
+    const onLayoutMotionEnd = (event: Event) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      if (target.closest('.site-cursor, .site-dots, .intro, .marquee-track')) return
+      if (event instanceof TransitionEvent) {
+        const property = event.propertyName
+        if (
+          !/^(transform|translate|scale|rotate|opacity|height|max-height|min-height|width|max-width|min-width|padding|margin|top|right|bottom|left|inset|gap|grid-template|flex)/.test(
+            property,
+          )
+        ) {
+          return
+        }
+      }
+      scheduleLayoutRefresh()
+    }
+
+    const onMutations: MutationCallback = (records) => {
+      for (const record of records) {
+        const target = record.target
+        if (
+          target instanceof Element &&
+          target.closest('.site-cursor, .site-dots, .intro, .marquee-track')
+        ) {
+          continue
+        }
+        scheduleLayoutRefresh()
+        return
+      }
+    }
+
     readColors()
     buildGrid()
+    mask.refreshLayout()
     if (reducedMotion.matches) {
       drawStatic()
     } else {
@@ -433,6 +619,22 @@ export function useDotField() {
     const observer = new ResizeObserver(scheduleResize)
     observer.observe(canvas)
 
+    const contentObserver = new ResizeObserver(scheduleLayoutRefresh)
+    if (document.body) contentObserver.observe(document.body)
+    const top = document.getElementById('top')
+    if (top) contentObserver.observe(top)
+
+    const mutationObserver = new MutationObserver(onMutations)
+    if (document.body) {
+      mutationObserver.observe(document.body, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-expanded', 'aria-hidden'],
+      })
+    }
+
     window.addEventListener('resize', scheduleResize)
     window.addEventListener(THEME_CHANGE_EVENT, onThemeChange)
     window.addEventListener('pointermove', onPointerMove, { passive: true })
@@ -442,14 +644,30 @@ export function useDotField() {
     window.addEventListener('touchend', onTouchEnd, { passive: true })
     window.addEventListener('touchcancel', onTouchEnd, { passive: true })
     window.addEventListener('blur', clearPointer)
+    window.addEventListener('load', scheduleLayoutRefresh)
     document.addEventListener('mouseleave', clearPointer)
     document.addEventListener('visibilitychange', onVisibilityChange)
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true })
+    document.addEventListener('load', onAssetLoad, true)
+    document.addEventListener('transitionend', onLayoutMotionEnd, true)
+    document.addEventListener('animationend', onLayoutMotionEnd, true)
+    document.fonts.addEventListener('loadingdone', scheduleLayoutRefresh)
+    document.fonts.ready
+      .then(() => {
+        if (!disposed) scheduleLayoutRefresh()
+      })
+      .catch(() => undefined)
     reducedMotion.addEventListener('change', onMotionChange)
 
     return () => {
+      disposed = true
       stopLoop()
       if (resizeRaf) cancelAnimationFrame(resizeRaf)
+      if (layoutRaf) cancelAnimationFrame(layoutRaf)
+      if (maskRaf) cancelAnimationFrame(maskRaf)
       observer.disconnect()
+      contentObserver.disconnect()
+      mutationObserver.disconnect()
       window.removeEventListener('resize', scheduleResize)
       window.removeEventListener(THEME_CHANGE_EVENT, onThemeChange)
       window.removeEventListener('pointermove', onPointerMove)
@@ -459,8 +677,14 @@ export function useDotField() {
       window.removeEventListener('touchend', onTouchEnd)
       window.removeEventListener('touchcancel', onTouchEnd)
       window.removeEventListener('blur', clearPointer)
+      window.removeEventListener('load', scheduleLayoutRefresh)
       document.removeEventListener('mouseleave', clearPointer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
+      document.removeEventListener('scroll', onScroll, true)
+      document.removeEventListener('load', onAssetLoad, true)
+      document.removeEventListener('transitionend', onLayoutMotionEnd, true)
+      document.removeEventListener('animationend', onLayoutMotionEnd, true)
+      document.fonts.removeEventListener('loadingdone', scheduleLayoutRefresh)
       reducedMotion.removeEventListener('change', onMotionChange)
     }
   }, [])
