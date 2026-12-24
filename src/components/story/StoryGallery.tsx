@@ -118,7 +118,10 @@ function StoryLightbox({
             key={image.src}
             src={image.src}
             alt={image.alt}
-            className="depth-card max-h-[58svh] w-auto max-w-full object-contain md:max-h-[64svh]"
+            className={cn(
+              image.depth !== false && 'depth-card',
+              'max-h-[58svh] w-auto max-w-full object-contain md:max-h-[64svh]',
+            )}
           />
         </div>
 
@@ -207,15 +210,16 @@ export function StoryGallery({ images, storyTitle }: { images: ImageAsset[]; sto
                       loading="lazy"
                       decoding="async"
                       className={cn(
-                        'depth-card size-full transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none',
+                        'size-full transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none',
+                        image.depth !== false && 'depth-card',
                         image.fit === 'contain' ? 'object-contain' : 'object-cover',
                       )}
                       style={image.position ? { objectPosition: image.position } : undefined}
                     />
                   </span>
-                  <span
+                    <span
                     aria-hidden
-                    className="pointer-events-none absolute right-2.5 bottom-2.5 border border-espresso/15 bg-cream/92 px-2 py-1 font-mono text-[9.5px] leading-none tracking-[0.12em] text-espresso uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                      className="pointer-events-none absolute right-2.5 bottom-2.5 border border-espresso/15 bg-cream/92 px-2 py-1 font-mono text-xs leading-none tracking-[0.12em] text-espresso uppercase opacity-0 transition-opacity duration-200 group-focus-visible:opacity-100 motion-reduce:transition-none"
                   >
                     Enlarge ↗
                   </span>

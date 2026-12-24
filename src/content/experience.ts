@@ -105,12 +105,14 @@ export const experienceItems: ExperienceItem[] = [
     images: [
       {
         src: '/images/experience/startup-qa/01-happening-now.webp',
+        depth: false,
         alt: "Nova's Launchpad “Happening Now” graphic featuring a group on stage holding a certificate, with partner logos along the bottom.",
         caption: 'Happening now',
         fit: 'contain',
       },
       {
         src: '/images/experience/startup-qa/02-title-screen.webp',
+        depth: false,
         alt: "Stage screen displaying the Nova's Launchpad 2026 title with an astronaut mascot riding a rocket.",
         caption: 'Main stage',
       },
@@ -168,16 +170,19 @@ export const experienceItems: ExperienceItem[] = [
     images: [
       {
         src: '/images/experience/boho-haven/01-hero.webp',
+        depth: false,
         alt: 'Boho Haven website homepage showing a Taal Lake view with the headline “Open the curtain and the lake is already there,” a short description, and booking navigation.',
         caption: 'Live site — hero',
       },
       {
         src: '/images/experience/boho-haven/02-the-stay.webp',
+        depth: false,
         alt: 'Boho Haven website section titled “The stay” with a description, a “What to expect?” list, and photos labeled Bedroom and The Window.',
         caption: 'The stay',
       },
       {
         src: '/images/experience/boho-haven/03-gallery.webp',
+        depth: false,
         alt: 'Boho Haven website gallery grid with labeled photos of the building lobby, entertainment area, kitchen, billiard table, dining area, and lounge.',
         caption: 'Gallery',
       },
@@ -213,11 +218,13 @@ export const experienceItems: ExperienceItem[] = [
     images: [
       {
         src: '/images/experience/tfiore/01-home.webp',
+        depth: false,
         alt: 'T’Fiore Bouquet Shop homepage with a pink navigation bar, an order prompt, and a product grid showing rose, tulip, and sunflower bouquets with prices.',
         caption: 'Home — bouquets',
       },
       {
         src: '/images/experience/tfiore/02-flowers.webp',
+        depth: false,
         alt: 'T’Fiore Bouquet Shop product listing with tulip and sunflower bouquet arrangements, color options, and prices.',
         caption: 'Product listing',
       },
@@ -240,11 +247,13 @@ export const experienceItems: ExperienceItem[] = [
     images: [
       {
         src: '/images/experience/pahayagang/01-home.webp',
+        depth: false,
         alt: 'Pahayagang Palanyag homepage with a blue navigation bar, an introduction to the community journalism initiative, and a stories section.',
         caption: 'Home',
       },
       {
         src: '/images/experience/pahayagang/02-article.webp',
+        depth: false,
         alt: 'Pahayagang Palanyag article page titled “PULO: Tadyang ng San Dionisio” with a blue navigation bar and body text in Filipino.',
         caption: 'Article page',
       },
@@ -296,6 +305,7 @@ export const experienceItems: ExperienceItem[] = [
     images: [
       {
         src: '/images/experience/technical-head/01-console.webp',
+        depth: false,
         alt: 'Laptop screen displaying a lighting cue script beside a room lit red during a play rehearsal.',
         caption: 'Lighting cues',
       },

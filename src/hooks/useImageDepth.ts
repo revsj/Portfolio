@@ -38,6 +38,8 @@ export function useImageDepth() {
     let hoverTarget: HTMLElement | null = null
     let dragTarget: HTMLElement | null = null
     let dragPointerId: number | null = null
+    let pendingMove: PointerEvent | null = null
+    let moveRaf = 0
 
     const resetHover = () => {
       if (hoverTarget && hoverTarget !== dragTarget) resetDepth(hoverTarget)
@@ -45,18 +47,27 @@ export function useImageDepth() {
     }
 
     const onPointerMove = (event: PointerEvent) => {
-      if (dragTarget && event.pointerId === dragPointerId) {
-        setDepth(dragTarget, event.clientX, event.clientY, true)
-        return
-      }
+      pendingMove = event
+      if (moveRaf) return
+      moveRaf = requestAnimationFrame(() => {
+        moveRaf = 0
+        const next = pendingMove
+        pendingMove = null
+        if (!next) return
 
-      if (!finePointer.matches || event.pointerType !== 'mouse') return
-      const target = depthTarget(event.target)
-      if (target !== hoverTarget) {
-        resetHover()
-        hoverTarget = target
-      }
-      if (hoverTarget) setDepth(hoverTarget, event.clientX, event.clientY, true)
+        if (dragTarget && next.pointerId === dragPointerId) {
+          setDepth(dragTarget, next.clientX, next.clientY, true)
+          return
+        }
+
+        if (!finePointer.matches || next.pointerType !== 'mouse') return
+        const target = depthTarget(next.target)
+        if (target !== hoverTarget) {
+          resetHover()
+          hoverTarget = target
+        }
+        if (hoverTarget) setDepth(hoverTarget, next.clientX, next.clientY, true)
+      })
     }
 
     const onPointerDown = (event: PointerEvent) => {
@@ -104,6 +115,9 @@ export function useImageDepth() {
       document.removeEventListener('pointercancel', endDrag)
       document.removeEventListener('pointerout', onPointerOut)
       reducedMotion.removeEventListener('change', onMotionPreferenceChange)
+      if (moveRaf) cancelAnimationFrame(moveRaf)
+      moveRaf = 0
+      pendingMove = null
       resetHover()
       if (dragTarget) resetDepth(dragTarget)
     }

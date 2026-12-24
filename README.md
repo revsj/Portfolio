@@ -69,4 +69,4 @@ PLAN.md                  original design brief and research notes
 
 ## Adding content and assets
 
-Everything unfinished is intentionally marked in the UI (dashed **"to be added"** labels) instead of being faked. To replace those placeholders with real content, follow [`docs/CONTENT.md`](docs/CONTENT.md).
+Fields without confirmed content stay hidden in the UI. Add verified content using the guidance in [`docs/CONTENT.md`](docs/CONTENT.md).

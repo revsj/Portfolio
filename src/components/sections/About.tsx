@@ -60,7 +60,7 @@ export function About() {
           <p className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-charcoal md:text-[1.06rem]">
             {about.bio[1]}
           </p>
-          <p className="mt-5 max-w-xl font-serif text-xl leading-snug text-espresso italic">
+          <p className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-charcoal md:text-[1.06rem]">
             {about.philosophy}
           </p>
 

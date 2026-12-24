@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { campaignFeature, experienceItems } from '../../content/experience'
 import { cn } from '../../lib/cn'
@@ -95,6 +96,9 @@ function CampaignFeature() {
 }
 
 export function Experience() {
+  const [showAll, setShowAll] = useState(false)
+  const visibleItems = showAll ? experienceItems : experienceItems.slice(0, 4)
+
   return (
     <Section
       id="experience"
@@ -104,8 +108,8 @@ export function Experience() {
     >
       <CampaignFeature />
 
-      <ol className="mt-16 border-b border-espresso/20 md:mt-24">
-        {experienceItems.map((item, i) => {
+      <ol id="leadership-entries" className="mt-16 border-b border-espresso/20 md:mt-24">
+        {visibleItems.map((item, i) => {
           const hasImages = Boolean(item.images && item.images.length > 0)
 
           return (
@@ -215,6 +219,21 @@ export function Experience() {
           )
         })}
       </ol>
+      {experienceItems.length > 4 ? (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            aria-expanded={showAll}
+            aria-controls="leadership-entries"
+            data-cursor-label={showAll ? 'Show fewer entries' : 'Show more entries'}
+            onClick={() => setShowAll((value) => !value)}
+            className="inline-flex min-h-11 items-center gap-3 border border-espresso px-4 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:bg-espresso hover:text-cream"
+          >
+            {showAll ? 'Show fewer' : 'Show more leadership'}
+            <span aria-hidden>{showAll ? '−' : '+'}</span>
+          </button>
+        </div>
+      ) : null}
     </Section>
   )
 }

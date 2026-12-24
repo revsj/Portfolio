@@ -5,7 +5,7 @@ Two rules keep the site honest:
 1. **Files** (images, PDFs, thumbnails) go in `public/` and are referenced by root-relative paths like `/images/projects/terrawindow/cover.webp`.
 2. **Descriptions** (titles, alt text, links, contributions, dates) go in `src/content/*.ts`.
 
-Empty values render as visible dashed **"to be added"** labels — nothing is invented. Once you fill a field, the placeholder disappears automatically.
+Empty values stay hidden in the UI. Add verified content when it is available; no placeholder copy is shown to visitors.
 
 The approved source copy is kept in [`portfolio-brief.md`](portfolio-brief.md) (internal reference only).
 
@@ -131,7 +131,7 @@ socials: [
 - The Hero's primary CTA points to Projects. Contact contains the email, social links, and CV download; each social opens in a new tab.
 - `roles` renders the role row in the Hero and also feeds the static SEO title/description in `index.html` (keep them in sync).
 - The footer shows only © and Back to top — there is no framework credit line.
-- A social row with an empty `url` shows "Link to be added"; with a URL it becomes an external link with a cursor label.
+- Social rows without a `url` are hidden; rows with a URL become external links with a cursor label.
 - `portrait` feeds Hero Fig. 01 (`revo-portrait.webp`, cropped at `92% 50%` inside the 4:5 frame). `aboutPortrait` feeds About & Toolkit (`revo-about-portrait.webp`, pre-cropped to 4:5 to remove the source letterbox bars and partial bystander, centered at `50% 50%`). Both use `<Portrait />`; if a portrait has no `src`, it falls back to the typographic **RJ** placeholder frame. The About section has no slideshow controls.
 - The Hero figure keeps its “Fig. 01 — Revo Jalandoni” caption and handwritten note, with no decorative arrow. The About portrait keeps the “consistency over intensity” note and its arrow.
 - The header theme toggle saves `light` or `dark` in local storage; `index.html` applies the saved theme before the app mounts. Dark mode swaps the existing Cream/Espresso and Sand/Charcoal surface and ink roles; Caramel, Sage, and cursor vermilion remain unchanged. Supported browsers reveal the selected mode with a 2.5-second circular wipe from the toggle; reduced-motion preferences disable the animation.
@@ -152,7 +152,7 @@ socials: [
   // …
   contributions: ['Ideation', 'Planning', 'Data work'],
   contributionsNote: 'Development was handled by teammates.',
-  stackUsed: [],                     // renders "Stack — to be confirmed" while empty
+  stackUsed: [],                     // hidden while empty
   links: [{ label: 'Live prototype', url: 'https://terrawindow.vercel.app/' }],
   cover: { src: '/images/projects/terrawindow/cover.webp', alt: '…' },
   gallery: [{ src: '/images/projects/terrawindow/01-nasa-nominee.webp', alt: '…', caption: '…' }],
@@ -162,7 +162,7 @@ socials: [
 - Empty `contributions`, `stackUsed`, `links`, and gallery each show their own dashed placeholder inside the open project sheet.
 - Once a `cover` exists, hovering a project row shows the real image in the preview card (instead of the Espresso typographic card).
 - Guessing Game uses the logo as `cover` and five supplied screenshots as its gallery. Use `position` to keep the mobile portrait screenshot's name form readable in the 16:10 frame.
-- `moreProjects` renders in the compact strip under the featured list; entries with a `url` show a **Visit ↗** link, otherwise a "Link to be added" placeholder.
+- `moreProjects` renders in the compact strip under the featured list; entries with a `url` show a **Visit ↗** link, and entries without a URL omit that link.
 - Don't rename `slug` casually — slugs are `#work/<slug>` deep links (for example `#work/terrawindow`).
 
 ### `experience.ts` — featured campaign + Leadership & community
@@ -238,8 +238,8 @@ export const otherEvents: EventStub[] = [
 ## 3. Still-pending checklist
 
 - [ ] **Guessing Game screenshots:** the 6 supplied images are in use (logo cover + 5 gallery screenshots); review the visible browser/phone chrome, taskbar, localhost URL, and leaderboard usernames if any should be cropped or swapped later.
-- [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used (currently "Stack — to be confirmed"); optional repo/Devpost links.
-- [ ] **Car Rental System:** repo or demo link (currently "Repo / live links — to be added").
+- [ ] **TERRAWINDOW & Mantika Check:** confirm the tech stack each used; optional repo/Devpost links.
+- [ ] **Car Rental System:** repo or demo link.
 - [ ] **"Also in the room":** exact dates for AWS Student Community Day Mega Manila 2026 and Founders Live in Manila (both currently labeled 2026; the Agentic Football Cup is June 12, 2026 from its poster); a distinct Founders Live Facebook post if the supplied ComDay URL wasn't intended; add any further per-event documentation links to `documentation.ts`.
 - [ ] **Story galleries:** all 137 images from the Assets folders are included by design (including badges and pitch slides). Review `#story/enovassador`, `#story/novas-launchpad-2026`, `#story/aws-student-community-day`, `#story/founders-live-manila`, and the other galleries if any visible name should be blurred or removed later; alt text stays descriptive and never transcribes contact details.
 - [ ] **Story text-only entries:** add photos to `cisco-cadet` and `kirovers-workshop` if assets become available (currently rendered without a gallery section).

@@ -54,11 +54,13 @@ export const featuredEvents: EventItem[] = [
     images: [
       {
         src: '/images/events/buildspace-2-0/01-speaker-poster.webp',
+        depth: false,
         alt: "Buildspace 2.0 Day 2 speaker graphic reading 'Awsug e:Novators PH Buildspace 2.0 — Philippine Start-Up Launchpad: From Ideas to Impact' and 'From Zero to eNovassador', featuring Revo Jalandoni giving a thumbs-up.",
         caption: 'Day 2 speaker graphic',
       },
       {
         src: '/images/certificates/buildspace-2-0-speaker.webp',
+        depth: false,
         alt: "e:Novators Certificate of Recognition presented to Revo Marcial Jalandoni as a speaker at BuildSpace 2.0, with the theme 'Start-Up Launchpad: From Ideas to Impact.'",
         caption: 'Speaker recognition',
       },
@@ -81,11 +83,13 @@ export const featuredEvents: EventItem[] = [
     images: [
       {
         src: '/images/events/novas-launchpad/01-title-screen.webp',
+        depth: false,
         alt: "Stage screen displaying the Nova's Launchpad 2026 title with an astronaut mascot riding a rocket.",
         caption: 'Main stage',
       },
       {
         src: '/images/events/novas-launchpad/02-happening-now.webp',
+        depth: false,
         alt: "Nova's Launchpad “Happening Now” graphic featuring a group on stage holding a certificate, with partner logos along the bottom.",
         caption: 'Happening now',
       },
@@ -166,7 +170,7 @@ export const otherEvents: EventStub[] = [
     name: 'FIFA × AFC Agentic Football Cup Workshop',
     storySlug: 'agentic-football-cup',
     role: 'Participant',
-    note: 'Team eNovabytes · explored Amazon Bedrock AgentCore; did not win',
+    note: 'Team eNovabytes · explored Amazon Bedrock AgentCore',
     links: documentationLinks['agentic-football-cup'],
     images: [
       {
@@ -187,6 +191,7 @@ export const otherEvents: EventStub[] = [
       },
       {
         src: '/images/events/agentic-football-cup/04-stage-slide.webp',
+        depth: false,
         alt: 'Revo Jalandoni standing in front of a projected “Agentic Football Cup” title slide.',
         caption: 'Main stage',
       },

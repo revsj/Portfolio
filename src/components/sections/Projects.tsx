@@ -1,67 +1,9 @@
-import { useRef, useState } from 'react'
-import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { PROJECT_SLUGS, moreProjects, projects } from '../../content/projects'
 import type { Project } from '../../content/types'
 import { useHashOpen } from '../../hooks/useHashOpen'
 import { cn } from '../../lib/cn'
 import { Section } from '../layout/Section'
-import { Pending } from '../ui/Badge'
-
-const PREVIEW_WIDTH = 300
-const PREVIEW_HEIGHT = 210
-
-const PREVIEW_OFFSET = 138
-
-function clampPreview(x: number, y: number) {
-  const pad = 16
-  const vw = window.innerWidth
-  const vh = window.innerHeight
-  // Sit to the right of the pointer, clear of the cursor square + typed label.
-  let left = x + PREVIEW_OFFSET
-  if (left + PREVIEW_WIDTH > vw - pad) left = x - PREVIEW_WIDTH - PREVIEW_OFFSET
-  left = Math.max(pad, left)
-  const top = Math.max(76, Math.min(vh - PREVIEW_HEIGHT - pad, y - PREVIEW_HEIGHT / 2))
-  return { left, top }
-}
-
-function PreviewContent({ project }: { project: Project }) {
-  if (project.cover) {
-    return (
-      <div className="flex size-full flex-col">
-        <img
-          src={project.cover.src}
-          alt=""
-          className={cn(
-            'depth-card min-h-0 w-full flex-1',
-            project.cover.fit === 'contain' ? 'object-contain' : 'object-cover',
-          )}
-          style={project.cover.position ? { objectPosition: project.cover.position } : undefined}
-        />
-        <div className="flex items-center justify-between gap-3 border-t border-espresso/15 bg-cream px-3 py-2.5 font-mono text-[10px] font-medium tracking-[0.14em] text-espresso uppercase">
-          <span>
-            {project.index} — {project.name}
-          </span>
-          <span>Preview</span>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="flex size-full flex-col justify-between bg-espresso p-4">
-      <div className="flex items-center justify-between font-mono text-[10px] font-medium tracking-[0.14em] text-sand uppercase">
-        <span>{project.index} — Preview</span>
-        <span>Project</span>
-      </div>
-      <p className="font-display text-[2rem] leading-[0.92] font-semibold tracking-[-0.03em] text-cream">
-        {project.name}
-      </p>
-      <p className="font-mono text-[10px] tracking-[0.14em] text-sand uppercase">
-        {project.focus.slice(0, 2).join(' · ')}
-      </p>
-    </div>
-  )
-}
 
 function SheetLabel({ children }: { children: ReactNode }) {
   return (
@@ -144,53 +86,42 @@ function ProjectSheet({
             </div>
           ) : null}
 
-          <div className="mt-7">
-            <SheetLabel>My contribution</SheetLabel>
-            {project.contributions.length > 0 ? (
-              <>
-                <ul className="mt-3 grid gap-2">
-                  {project.contributions.map((point) => (
-                    <li key={point} className="flex items-baseline gap-2.5 text-[0.95rem] text-charcoal">
-                      <span aria-hidden className="size-1.5 shrink-0 -translate-y-px bg-sage" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                {project.contributionsNote ? (
-                  <p className="mt-3 border-l-2 border-espresso/25 pl-3 text-sm leading-relaxed text-charcoal/85">
-                    {project.contributionsNote}
-                  </p>
-                ) : null}
-              </>
-            ) : (
-              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <Pending>Contribution details — to be added</Pending>
-                <span className="text-sm text-charcoal">
-                  What I personally built will be listed here once confirmed.
-                </span>
-              </p>
-            )}
-          </div>
+          {project.contributions.length > 0 ? (
+            <div className="mt-7">
+              <SheetLabel>My contribution</SheetLabel>
+              <ul className="mt-3 grid gap-2">
+                {project.contributions.map((point) => (
+                  <li key={point} className="flex items-baseline gap-2.5 text-[0.95rem] text-charcoal">
+                    <span aria-hidden className="size-1.5 shrink-0 -translate-y-px bg-sage" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              {project.contributionsNote ? (
+                <p className="mt-3 border-l-2 border-espresso/25 pl-3 text-sm leading-relaxed text-charcoal/85">
+                  {project.contributionsNote}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <div className="col-span-12 md:col-span-5">
-          <SheetLabel>Tech used</SheetLabel>
           {project.stackUsed.length > 0 ? (
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {project.stackUsed.map((tech) => (
-                <li
-                  key={tech}
-                  className="inline-flex items-center border border-espresso/25 bg-cream px-2.5 py-1.5 font-mono text-[10.5px] leading-none tracking-[0.12em] text-espresso uppercase"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-3">
-              <Pending>Stack — to be confirmed</Pending>
-            </p>
-          )}
+            <>
+              <SheetLabel>Tech used</SheetLabel>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {project.stackUsed.map((tech) => (
+                  <li
+                    key={tech}
+                    className="inline-flex items-center border border-espresso/25 bg-cream px-2.5 py-1.5 font-mono text-[10.5px] leading-none tracking-[0.12em] text-espresso uppercase"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
 
           <div className="mt-7">
             <SheetLabel>Focus areas</SheetLabel>
@@ -206,9 +137,9 @@ function ProjectSheet({
             </ul>
           </div>
 
-          <div className="mt-7">
-            <SheetLabel>Links</SheetLabel>
-            {project.links.length > 0 ? (
+          {project.links.length > 0 ? (
+            <div className="mt-7">
+              <SheetLabel>Links</SheetLabel>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {project.links.map((link) => (
                   <li key={link.url}>
@@ -225,17 +156,13 @@ function ProjectSheet({
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="mt-3">
-                <Pending>Repo / live links — to be added</Pending>
-              </p>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
 
-        <div className="col-span-12">
-          <SheetLabel>Gallery</SheetLabel>
-          {images.length > 0 ? (
+        {images.length > 0 ? (
+          <div className="col-span-12">
+            <SheetLabel>Gallery</SheetLabel>
             <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {images.map((image) => (
                 <li key={image.src}>
@@ -245,7 +172,7 @@ function ProjectSheet({
                       alt={image.alt}
                       loading="lazy"
                       className={cn(
-                        'depth-card aspect-[16/10] w-full border border-espresso/15 bg-cream',
+                        'aspect-[16/10] w-full border border-espresso/15 bg-cream',
                         image.fit === 'contain' ? 'object-contain' : 'object-cover',
                       )}
                       style={image.position ? { objectPosition: image.position } : undefined}
@@ -259,12 +186,8 @@ function ProjectSheet({
                 </li>
               ))}
             </ul>
-          ) : (
-            <div className="mt-3 flex min-h-28 items-center justify-center border border-dashed border-espresso/30 px-4 py-8">
-              <Pending>Screenshots &amp; documentation — to be added</Pending>
-            </div>
-          )}
-        </div>
+          </div>
+        ) : null}
       </div>
     </div>
   )
@@ -272,26 +195,6 @@ function ProjectSheet({
 
 export function Projects() {
   const { openSlug, toggle, close } = useHashOpen(PROJECT_SLUGS)
-  const previewRef = useRef<HTMLDivElement>(null)
-  const [previewProject, setPreviewProject] = useState<Project | null>(null)
-
-  const hidePreview = () => {
-    const el = previewRef.current
-    if (el) el.style.opacity = '0'
-  }
-
-  const showPreview = (project: Project, event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType !== 'mouse' || openSlug === project.slug) {
-      hidePreview()
-      return
-    }
-    const el = previewRef.current
-    if (!el) return
-    const { left, top } = clampPreview(event.clientX, event.clientY)
-    el.style.transform = `translate3d(${left}px, ${top}px, 0)`
-    el.style.opacity = '1'
-    setPreviewProject((current) => (current?.slug === project.slug ? current : project))
-  }
 
   return (
     <Section
@@ -300,7 +203,7 @@ export function Projects() {
       label="Projects"
       meta={`Selected work — ${String(projects.length).padStart(2, '0')} projects`}
     >
-      <ul className="border-y border-espresso/20" onPointerLeave={hidePreview}>
+      <ul className="border-y border-espresso/20">
         {projects.map((project) => {
           const isOpen = openSlug === project.slug
           return (
@@ -312,12 +215,7 @@ export function Projects() {
                   aria-expanded={isOpen}
                   aria-controls={`work-${project.slug}`}
                   data-cursor-label={isOpen ? 'Close project' : 'Open project'}
-                  onClick={() => {
-                    hidePreview()
-                    toggle(project.slug)
-                  }}
-                  onPointerMove={(event) => showPreview(project, event)}
-                  onPointerLeave={hidePreview}
+                  onClick={() => toggle(project.slug)}
                   className={cn(
                     'group flex w-full items-start gap-4 px-2 py-6 text-left transition-colors duration-200 md:grid md:grid-cols-12 md:items-center md:gap-x-gutter md:px-4 md:py-8',
                     isOpen ? 'bg-sand' : 'hover:bg-sand/60',
@@ -327,7 +225,7 @@ export function Projects() {
                     {project.index}
                   </span>
 
-                  <span className="min-w-0 flex-1 md:col-span-5">
+                  <span className="min-w-0 flex-1 md:col-span-4">
                     <span className="block font-mono text-[10.5px] leading-relaxed tracking-[0.13em] text-muted uppercase md:hidden">
                       {project.index} — {project.meta}
                     </span>
@@ -339,7 +237,7 @@ export function Projects() {
                     </span>
                   </span>
 
-                  <span className="hidden md:col-span-4 md:block">
+                  <span className="hidden md:col-span-3 md:block">
                     <span className="block font-mono text-[10.5px] leading-relaxed tracking-[0.13em] text-muted uppercase">
                       {project.meta}
                     </span>
@@ -348,7 +246,30 @@ export function Projects() {
                     </span>
                   </span>
 
-                  <span className="flex shrink-0 justify-end md:col-span-2">
+                  <span
+                    aria-hidden="true"
+                    className="hidden min-w-0 overflow-hidden border border-transparent bg-transparent transition-colors duration-200 group-hover:border-espresso/15 group-hover:bg-cream md:col-span-3 md:block"
+                  >
+                    {!openSlug && project.cover ? (
+                      <span className="block aspect-[16/10] w-full overflow-hidden">
+                        <img
+                          src={project.cover.src}
+                          alt=""
+                          className={cn(
+                            'size-full object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100',
+                            project.cover.fit === 'contain' && 'object-contain',
+                          )}
+                          style={
+                            project.cover.position
+                              ? { objectPosition: project.cover.position }
+                              : undefined
+                          }
+                        />
+                      </span>
+                    ) : null}
+                  </span>
+
+                  <span className="flex shrink-0 justify-end md:col-span-1">
                     <span
                       aria-hidden
                       className={cn(
@@ -424,24 +345,12 @@ export function Projects() {
                   <span aria-hidden>↗</span>
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
-              ) : (
-                <Pending>Link to be added</Pending>
-              )}
+              ) : null}
             </li>
           ))}
         </ul>
       </div>
 
-      {/* Hover preview — follows the pointer on mouse devices, hidden from assistive tech */}
-      <div
-        ref={previewRef}
-        data-dot-overlay
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-40 hidden overflow-hidden border border-espresso bg-cream opacity-0 shadow-none transition-opacity duration-150 md:block"
-        style={{ width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT }}
-      >
-        {previewProject ? <PreviewContent project={previewProject} /> : null}
-      </div>
     </Section>
   )
 }

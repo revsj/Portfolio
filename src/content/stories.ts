@@ -482,7 +482,7 @@ export const stories: Story[] = [
     paragraphs: [
       'At the FIFA × AFC Agentic Football Cup Workshop hosted by AWS User Group Philippines at AWS Headquarters in BGC, Taguig, I worked with Team eNovabytes — “Trust the Prompt” — alongside Vince Anjo Villar, Alvin Dellomas, and Gabriel John Solomon.',
       'We explored building AI agents with Amazon Bedrock AgentCore. I learned how much thoughtful, simple, structured prompting matters. We worked through latency issues and ARN-related problems, with help from Sir Kishor Sawant to fix and improve our agents.',
-      'I connected with builders including Gaile Espinosa, Sir Isaeus Guiang, and Sir Mark Achiles Flores Jr. We did not win, but Bedrock AgentCore was new to me and I showed up anyway. Showing up, learning, and growing is the real win.',
+      'I connected with builders including Gaile Espinosa, Sir Isaeus Guiang, and Sir Mark Achiles Flores Jr. Bedrock AgentCore was new to me and I showed up anyway. Showing up, learning, and growing is the real win.',
     ],
     tags: ['Amazon Bedrock AgentCore', 'AI agents', 'Prompting', 'Teamwork'],
     partnerGroups: [

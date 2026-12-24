@@ -4,6 +4,8 @@ export type ImageAsset = {
   src: string
   alt: string
   caption?: string
+  /** Disable image tilt for UI captures, certificates, and event graphics. */
+  depth?: boolean
   /** "contain" keeps full artwork visible inside the frame (posters, graphics, portraits) */
   fit?: 'cover' | 'contain'
   /** CSS object-position for cover crops, e.g. "50% 30%" */

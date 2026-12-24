@@ -2,11 +2,10 @@ import type { CertificationGroup, ToolkitGroup } from './types'
 
 export const about = {
   bio: [
-    "Through freelance and volunteer work, I've built websites with React JS, Tailwind CSS, and Bootstrap.",
+    "Through freelance and volunteer work, I've built websites for businesses and communities.",
     'I care about connecting students with learning opportunities, workshops, and mentorship, and using technology to solve real-world problems.',
   ],
-  philosophy:
-    "Document the things you love. Share what you learn. Start before you're ready, experiment, and let your experiences tell your story.",
+  philosophy: "I document what I love, share what I learn",
   values: ['Collaboration', 'Continuous learning', 'Growing together'],
   education: {
     qualification: 'BS Information Technology',
@@ -47,7 +46,7 @@ export const toolkit: ToolkitGroup[] = [
         items: [
           'PostgreSQL',
           'Amazon Bedrock AgentCore',
-          'AI-Assisted Development (OpenCode, ollama, codex)',
+          'AI-Assisted Development (OpenCode, Ollama, Codex)',
           'Large Language Models (LLMs)',
           'Machine Learning',
           'Modern AI (Cisco)',

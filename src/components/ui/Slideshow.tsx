@@ -10,7 +10,7 @@ type SlideshowProps = {
   /** Frame ratio: 16:10 landscape (default) or 4:5 portrait */
   aspect?: 'landscape' | 'portrait'
   className?: string
-  /** Hide captions and counter text (e.g. portrait gallery) */
+  /** Use icon-only previous and next controls (e.g. portrait gallery) */
   minimal?: boolean
 }
 
@@ -59,11 +59,6 @@ export function Slideshow({
             style={current.position ? { objectPosition: current.position } : undefined}
           />
         </div>
-        {!minimal && current.caption ? (
-          <figcaption className="mt-2.5 font-mono text-[10.5px] leading-relaxed tracking-[0.12em] text-muted uppercase">
-            {current.caption}
-          </figcaption>
-        ) : null}
       </figure>
     )
   }
@@ -139,16 +134,7 @@ export function Slideshow({
         </div>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
-        <figcaption className="min-w-0 flex-1 basis-40 font-mono text-[10.5px] leading-relaxed tracking-[0.12em] text-muted uppercase">
-          {!minimal ? (
-            <>
-              <span className="text-espresso">{current.caption ?? label}</span>
-              <span className="sr-only">{` — photo ${safeIndex + 1} of ${count}`}</span>
-            </>
-          ) : null}
-        </figcaption>
-
+      <div className="mt-2.5 flex flex-wrap items-center justify-end gap-x-4 gap-y-2.5">
         <div className="flex items-center gap-2">
           <button
             type="button"

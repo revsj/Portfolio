@@ -8,6 +8,20 @@ import { Slideshow } from '../ui/Slideshow'
 
 export function Events() {
   const [openPhotos, setOpenPhotos] = useState<string | null>(null)
+  const [showAllOtherEvents, setShowAllOtherEvents] = useState(false)
+  const priorityIds = ['kirovers-workshop', 'aws-student-community-day']
+  const priorityOtherEvents = otherEvents
+    .filter((event) => priorityIds.includes(event.storySlug ?? ''))
+    .sort(
+      (first, second) =>
+        priorityIds.indexOf(first.storySlug ?? '') - priorityIds.indexOf(second.storySlug ?? ''),
+    )
+  const remainingOtherEvents = otherEvents.filter(
+    (event) => !priorityOtherEvents.some((priority) => priority.storySlug === event.storySlug),
+  )
+  const visibleOtherEvents = showAllOtherEvents
+    ? [...priorityOtherEvents, ...remainingOtherEvents]
+    : priorityOtherEvents
 
   return (
     <Section
@@ -120,8 +134,8 @@ export function Events() {
         <h3 className="col-span-12 font-mono text-[10.5px] leading-none font-medium tracking-[0.16em] text-espresso uppercase md:col-span-3">
           Also in the room
         </h3>
-        <ul className="col-span-12 md:col-span-9">
-          {otherEvents.map((event, i) => {
+        <ul id="other-event-list" className="col-span-12 md:col-span-9">
+          {visibleOtherEvents.map((event, i) => {
             const hasPhotos = Boolean(event.images && event.images.length > 0)
             const isOpen = openPhotos === event.name
             const panelId = `other-event-photos-${i}`
@@ -226,6 +240,21 @@ export function Events() {
             )
           })}
         </ul>
+        {remainingOtherEvents.length > 0 ? (
+          <div className="col-span-12 mt-6 flex justify-start md:col-span-9 md:col-start-4">
+            <button
+              type="button"
+              aria-expanded={showAllOtherEvents}
+              aria-controls="other-event-list"
+              data-cursor-label={showAllOtherEvents ? 'Show fewer events' : 'Show more events'}
+              onClick={() => setShowAllOtherEvents((value) => !value)}
+              className="inline-flex min-h-11 items-center gap-3 border border-espresso px-4 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-espresso uppercase transition-colors hover:bg-espresso hover:text-cream"
+            >
+              {showAllOtherEvents ? 'Show fewer' : 'Show more events'}
+              <span aria-hidden>{showAllOtherEvents ? '−' : '+'}</span>
+            </button>
+          </div>
+        ) : null}
       </div>
     </Section>
   )

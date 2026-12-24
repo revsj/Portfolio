@@ -4,10 +4,14 @@ type GalleryEntry = Omit<ImageAsset, 'src'> & { n: number }
 
 /** Build a gallery from files named `01.webp`, `02.webp`, ... in a story folder */
 function gallery(set: string, entries: GalleryEntry[]): ImageAsset[] {
-  return entries.map(({ n, ...rest }) => ({
-    src: `/images/stories/${set}/${String(n).padStart(2, '0')}.webp`,
-    ...rest,
-  }))
+  return entries.map(({ n, ...rest }) => {
+    const depth = rest.depth ?? rest.fit !== 'contain'
+    return {
+      src: `/images/stories/${set}/${String(n).padStart(2, '0')}.webp`,
+      ...rest,
+      depth,
+    }
+  })
 }
 
 /**
@@ -38,7 +42,7 @@ export const storyGalleries = {
       alt: 'Pahayagang Palanyag homepage with a blue navigation bar, an introduction to the community journalism initiative, and a stories section.',
       caption: 'Homepage',
     },
-  ]),
+  ]).map((image) => ({ ...image, depth: false })),
 
   enovassador: gallery('enovassador', [
     {

@@ -2,6 +2,8 @@ import { site } from '../../content/site'
 import { Container, CutDivider } from '../layout/Section'
 
 export function Contact() {
+  const socialLinks = site.socials.filter((social) => social.url)
+
   return (
     <footer id="contact" data-cursor-invert className="bg-espresso text-cream" aria-labelledby="contact-heading">
       <Container className="pt-section pb-10 md:pb-12">
@@ -23,8 +25,8 @@ export function Contact() {
               open.
             </p>
 
-            <div className="mt-9">
-              {site.email ? (
+            {site.email ? (
+              <div className="mt-9">
                 <a
                   href={`mailto:${site.email}`}
                   data-cursor-label="Email"
@@ -38,28 +40,19 @@ export function Contact() {
                     ↗
                   </span>
                 </a>
-              ) : (
-                <div className="inline-flex flex-col gap-2.5 border border-dashed border-cream/40 px-4 py-3.5">
-                  <span className="font-mono text-[10.5px] tracking-[0.14em] text-sand uppercase">
-                    Email
-                  </span>
-                  <span className="font-display text-xl font-semibold tracking-[-0.02em] text-cream md:text-2xl">
-                    Address to be added
-                  </span>
-                </div>
-              )}
-            </div>
+              </div>
+            ) : null}
           </div>
 
-          <div className="col-span-12 lg:col-span-3 lg:col-start-10">
-            <p className="font-mono text-[10.5px] font-medium tracking-[0.16em] text-sand uppercase">
-              Elsewhere
-            </p>
-            <ul className="mt-4 border-t border-cream/25">
-              {site.socials.map((social) => (
+          {socialLinks.length > 0 || site.cv ? (
+            <div className="col-span-12 lg:col-span-3 lg:col-start-10">
+              <p className="font-mono text-[10.5px] font-medium tracking-[0.16em] text-sand uppercase">
+                Elsewhere
+              </p>
+              <ul className="mt-4 border-t border-cream/25">
+                {socialLinks.map((social) => (
                 <li key={social.label} className="border-b border-cream/25">
-                  {social.url ? (
-                    <a
+                  <a
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -74,20 +67,10 @@ export function Contact() {
                         ↗
                       </span>
                       <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <span className="font-display text-xl font-medium tracking-[-0.01em] text-cream">
-                        {social.label}
-                      </span>
-                      <span className="font-mono text-[10px] tracking-[0.14em] text-sand uppercase">
-                        Link to be added
-                      </span>
-                    </div>
-                  )}
+                  </a>
                 </li>
-              ))}
-              {site.cv ? (
+                ))}
+                {site.cv ? (
                 <li className="border-b border-cream/25">
                   <a
                     href={site.cv}
@@ -105,9 +88,10 @@ export function Contact() {
                     <span className="sr-only">(PDF download)</span>
                   </a>
                 </li>
-              ) : null}
-            </ul>
-          </div>
+                ) : null}
+              </ul>
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-16 flex flex-col gap-3.5 border-t border-cream/25 pt-5 font-mono text-[10.5px] tracking-[0.14em] text-sand uppercase md:mt-24 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">

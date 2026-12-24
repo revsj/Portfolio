@@ -2,7 +2,7 @@ import type { MoreProject, Project } from './types'
 
 /**
  * Only facts from Revo's own brief and verified live sites are written here.
- * Empty arrays / missing covers render as clearly labelled "to be added" states.
+ * Empty arrays / missing covers are omitted from the visitor-facing UI.
  */
 export const projects: Project[] = [
   {
