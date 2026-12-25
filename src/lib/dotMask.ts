@@ -5,7 +5,7 @@
  * surfaces, borders) and rasterised into a small off-screen alpha mask:
  * 0 = inside content or its clear buffer, 1 = open background. A short blur
  * creates a soft fade between the two. The dot field composites against this
- * mask every frame and samples it for pointer eligibility.
+ * mask every frame.
  */
 
 const MASK_SCALE = 3

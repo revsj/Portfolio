@@ -7,7 +7,6 @@ import { Hero } from './components/sections/Hero'
 import { Marquee } from './components/sections/Marquee'
 import { Projects } from './components/sections/Projects'
 import { DotField } from './components/ui/DotField'
-import { OpeningIntro } from './components/ui/OpeningIntro'
 import { SiteCursor } from './components/ui/SiteCursor'
 import { StoryReader } from './components/story/StoryReader'
 import { useOpeningIntro } from './hooks/useOpeningIntro'
@@ -17,7 +16,7 @@ import { useImageDepth } from './hooks/useImageDepth'
 function App() {
   useReveal()
   useImageDepth()
-  const { playing, finish } = useOpeningIntro()
+  const { playing } = useOpeningIntro()
 
   return (
     <>
@@ -50,8 +49,6 @@ function App() {
         <Contact />
         <StoryReader />
       </div>
-
-      {playing ? <OpeningIntro onFinish={finish} /> : null}
     </>
   )
 }

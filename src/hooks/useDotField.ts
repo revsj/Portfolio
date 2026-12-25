@@ -20,7 +20,6 @@ const COMPACT_SHOW = 0.05
 const COMPACT_SPARSE = 0.14
 const COMPACT_DENSE = 0.28
 const COMPACT_HYSTERESIS = 0.02
-const POINTER_CLEARANCE = 0.97
 const MIN_DOT_ALPHA = 0.015
 
 type RGB = readonly [number, number, number]
@@ -68,9 +67,8 @@ function fitByte(value: number) {
  * - Slow sine drift keeps the grid gently alive.
  * - A content mask hides dots behind text, media, cards, controls and pop-ups,
  *   leaving a clear buffer with a soft fade into open background.
- * - A damped spring pushes dots away from mouse/pen/touch points, then eases
- *   them back; nearby dots blend toward the cursor vermilion. Only dots in
- *   fully open areas react, and pushes are constrained to stay in open areas.
+ * - A damped spring pushes every visible dot away from mouse/pen/touch points,
+ *   then eases them back; nearby dots blend toward the cursor vermilion.
  * - Touch listeners are passive so taps and swipes never block scrolling.
  * - Pauses while the tab is hidden and draws a single static grid under
  *   `prefers-reduced-motion: reduce`.
@@ -232,9 +230,6 @@ export function useDotField() {
 
     const dotClearance = (x: number, y: number) => (mask.ready ? mask.sample(x, y) : 1)
 
-    const canPushTo = (x: number, y: number) =>
-      !mask.ready || mask.sample(x, y) >= POINTER_CLEARANCE
-
     const drawStatic = () => {
       if (count === 0) return
       ctx.clearRect(0, 0, width, height)
@@ -329,7 +324,7 @@ export function useDotField() {
         let vy = velocityY[i]
         let mix = 0
 
-        if (hasPointer && clearance >= POINTER_CLEARANCE) {
+        if (hasPointer) {
           const dx = homeDriftX - pointerX
           const dy = homeDriftY - pointerY
           const distSq = dx * dx + dy * dy
@@ -348,30 +343,6 @@ export function useDotField() {
             vy += ay * dt
             ox += vx * dt
             oy += vy * dt
-
-            // Pushed dots must stay in fully open space; back off toward the
-            // home position if the spring would carry one into the buffer.
-            if (!canPushTo(homeDriftX + ox, homeDriftY + oy)) {
-              let accepted = false
-              for (const factor of [0.66, 0.33, 0]) {
-                const candidateX = ox * factor
-                const candidateY = oy * factor
-                if (canPushTo(homeDriftX + candidateX, homeDriftY + candidateY)) {
-                  ox = candidateX
-                  oy = candidateY
-                  vx *= 0.4
-                  vy *= 0.4
-                  accepted = true
-                  break
-                }
-              }
-              if (!accepted) {
-                ox = 0
-                oy = 0
-                vx = 0
-                vy = 0
-              }
-            }
           } else if (ox !== 0 || oy !== 0 || vx !== 0 || vy !== 0) {
             const ax = -ox * SPRING - vx * DAMPING
             const ay = -oy * SPRING - vy * DAMPING

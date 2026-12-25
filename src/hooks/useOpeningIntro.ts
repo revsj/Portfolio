@@ -1,41 +1,46 @@
 import { useCallback, useEffect, useState } from 'react'
-import { INTRO_DURATION_MS, markIntroSeen, shouldPlayIntro } from '../lib/intro'
+
+type IntroWindow = Window & {
+  __introActive?: boolean
+  __skipIntro?: () => void
+}
+
+function isIntroActive() {
+  return typeof window !== 'undefined' && Boolean((window as IntroWindow).__introActive)
+}
 
 /**
- * Decides whether the opening sequence should play, locks scrolling while it
- * is active, and ends it on timeout, Escape, Skip, or reduced motion.
+ * Mirrors the inline boot intro's state into React so the page stays inert and
+ * scroll-locked until the opening sequence completes or is skipped.
  */
 export function useOpeningIntro() {
-  const [playing, setPlaying] = useState(() => shouldPlayIntro())
-  const finish = useCallback(() => setPlaying(false), [])
+  const [playing, setPlaying] = useState(isIntroActive)
+  const finish = useCallback(() => {
+    const introWindow = window as IntroWindow
+    if (typeof introWindow.__skipIntro === 'function') introWindow.__skipIntro()
+    else setPlaying(false)
+  }, [])
 
   useEffect(() => {
     if (!playing) return
 
-    markIntroSeen()
     const root = document.documentElement
+    const introWindow = window as IntroWindow
+    const onFinished = () => setPlaying(false)
+
+    window.addEventListener('portfolio-intro-finished', onFinished)
     root.classList.add('intro-playing')
 
-    const timer = window.setTimeout(finish, INTRO_DURATION_MS)
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    const onMotionChange = () => {
-      if (reducedMotion.matches) finish()
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') finish()
-    }
-
-    reducedMotion.addEventListener('change', onMotionChange)
-    window.addEventListener('keydown', onKeyDown)
+    // Catch the narrow window where the boot intro finishes before this effect subscribes.
+    queueMicrotask(() => {
+      if (!introWindow.__introActive) setPlaying(false)
+    })
 
     return () => {
-      window.clearTimeout(timer)
-      reducedMotion.removeEventListener('change', onMotionChange)
-      window.removeEventListener('keydown', onKeyDown)
-      root.classList.remove('intro-playing')
+      window.removeEventListener('portfolio-intro-finished', onFinished)
+      if (!introWindow.__introActive) root.classList.remove('intro-playing')
     }
-  }, [playing, finish])
+  }, [playing])
 
   return { playing, finish }
 }
