@@ -46,7 +46,7 @@ Bachelor of Science in Information Technology (expected graduation: March 2028)
 ## Technical skills
 
 - **Built With:** React, Vite, Tailwind CSS, Bootstrap, HTML, CSS, JavaScript, Responsive Design, Supabase, C#, Windows Forms, Microsoft Access, Vercel, Git & GitHub
-- **Learning & Familiar With:** PostgreSQL, Amazon Bedrock AgentCore, AI-Assisted Development (OpenCode, ollama, codex), Large Language Models (LLMs), Machine Learning, Modern AI (Cisco), Cisco Packet Tracer, Enterprise Networking Fundamentals
+- **Learning & Familiar With:** PostgreSQL, AI-Assisted Development (OpenCode, ollama, codex), Large Language Models (LLMs), Machine Learning, Modern AI (Cisco)
 - **Leadership & Community:** Leadership, Team Collaboration, Problem Solving, Adaptability, Project & Partnership Coordination, Campaign Planning, Content Strategy & Creation, Community Engagement, Event Documentation, Video Storytelling, Public Speaking & Hosting
 
 ## Work experience

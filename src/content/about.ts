@@ -45,13 +45,10 @@ export const toolkit: ToolkitGroup[] = [
       {
         items: [
           'PostgreSQL',
-          'Amazon Bedrock AgentCore',
           'AI-Assisted Development (OpenCode, Ollama, Codex)',
           'Large Language Models (LLMs)',
           'Machine Learning',
           'Modern AI (Cisco)',
-          'Cisco Packet Tracer',
-          'Enterprise Networking Fundamentals',
         ],
       },
     ],
